@@ -22,6 +22,10 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/classroom/tools/privacy_check.py\" --hook",
             "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/no-model-name-in-commit.sh"
           }
         ]
       }
