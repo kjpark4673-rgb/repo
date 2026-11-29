@@ -19,8 +19,9 @@ DAYS = {
  23:('11/25(수)','멀티모달 AI Ⅱ · 성과 데이터로 광고 시안 라인 만들기'),
  24:('11/26(목)','에이전틱 코딩 입문 · 설계서로 만드는 AI 버튼'),
  25:('11/27(금)','에이전틱 코딩 실전 Ⅰ · AI 버튼 다듬기(써 본 사람 말로 고치기)'),
+ 26:('11/30(월)','빌드 데이 · 두 번째 리서치(지난주와 바뀐 것 3줄)'),
 }
-UPCOMING_FROM = 21
+UPCOMING_FROM = 26
 
 CATS = [
  ('course','과정과 수업'), ('research','리서치와 자료'), ('customer','고객과 브랜드'), ('biz','사업과 기획'),
@@ -711,10 +712,20 @@ add('inputcheck','입력 검사(입력 검증)','Input validation','tools',[25],
     '일정표 Day 25 · 보안도 스펙에(입력 검증). Day 25 가이드 · 14:00 D 카드(테크 트랙)에서 서버 함수 site/api/check.js가 글과 기준 사실이 글자인지, 길이가 정한 것을 넘지 않는지, 같은 곳에서 1분에 10번 넘게 부르지 않는지 봐요. 키 없이 돌리는 시험(scripts/test_check.mjs)으로 400·429가 나오는지 확인해요.',
     ['serverfn','reviewagent'],
     '택배 접수대에서 크기와 무게를 먼저 재는 것과 같아요. 너무 크거나 이상한 것은 받지 않아요.')
-add('collectloop','리서치 고리','Research loop','tools',[22],
+add('collectloop','리서치 고리','Research loop','tools',[22,26],
     '내 루프의 첫 칸 ① 리서치하기예요. 이번 주 동향과 자료를 찾아 표에 더하고 지난번과 견줘 NEW, 바뀜, 사라짐을 붙여요.',
-    'Day 22 가이드 · 조사형 MVP는 웹 리서치(검색, Claude in Chrome)로 경쟁사·업계 동향(신제품, 캠페인, 기사)을 research.csv에, 운영형은 구글 시트·폼에 쌓인 기록을 records.csv로 모아 이번 주를 요약해요. weekly-research 스킬로 만들어 한 번 돌리고 run_log.md에 "수동 1회"로 기록해요(P5).',
-    ['growthloop','skill','schedule','chrome','manualrun'])
+    'Day 22 가이드 · 조사형 MVP는 웹 리서치(검색, Claude in Chrome)로 경쟁사·업계 동향(신제품, 캠페인, 기사)을 research.csv에, 운영형은 구글 시트·폼에 쌓인 기록을 records.csv로 모아 이번 주를 요약해요. weekly-research 스킬로 만들어 한 번 돌리고 run_log.md에 "수동 1회"로 기록해요(P5). Day 26 가이드 · 같은 스킬을 두 번째로 돌려(P22) 처음으로 지난주와 바뀐 것을 봐요. 스킬이 없는 사람은 상자 하나로 만들고 그날이 1회차예요.',
+    ['growthloop','skill','schedule','chrome','manualrun','delta'])
+add('delta','바뀐 것(NEW · 바뀜 · 사라짐)','Week-over-week change','research',[22,26],
+    '같은 출처를 두 번 보고 견줬을 때 줄마다 붙이는 표시예요. NEW는 지난번에 없던 것, 바뀜은 같은 것의 값이 달라진 것, 사라짐은 같은 출처를 다시 열었는데 없는 것이에요. 출처가 바뀌었거나 못 찾음↔값이거나 검색 요약끼리라 같은 소식인지 모르면 확인 필요로 둬요.',
+    'Day 22 가이드 · 리서치 스킬이 research.csv의 줄마다 상태를 붙여요(첫 리서치는 모두 NEW). Day 26 가이드 · 두 번째 리서치(P22)에서 처음으로 바뀜·사라짐이 나오고, P23이 팀장이 이번 주에 알아야 할 3개를 골라 changes_1130.md와 링크 한 장으로 남겨요. 3줄의 출처는 사람이 열어 확인해요(A 카드). 회사에서는 주간 변동 리포트, 지난주 대비라고 불러요.',
+    ['collectloop','notfound','source'],
+    '체중계예요. 한 번 재면 숫자 하나, 한 주 뒤에 같은 체중계로 다시 재야 몇 kg 바뀌었는지 보여요.')
+add('aside','Aside(AI 브라우저)','Aside','tools',[26],
+    '내가 로그인해 둔 사이트에서 AI가 대신 클릭하고 입력하며 일하는 AI 브라우저예요. 윈도우와 macOS 15 이상 맥에 깔려요.',
+    'Day 26 가이드 · 아침에 내 노트북 종류(윈도우 / 맥 macOS 15 이상 / 14 이하)를 점검해 CLAUDE.md에 적어요. 12/2에 월요일의 모으기를 실제 사이트에서 대신하게 하고, 깔리지 않는 맥은 Claude in Chrome으로 같은 일을 해요. 보내기·결제·지우기 전에는 사람이 승인해요.',
+    ['chrome','collectloop'],
+    '내 자리에 앉아 내 브라우저로 심부름하는 신입이에요. 로그인은 내가 해 두고, 보내기 직전에는 나를 불러요.')
 add('ghactions','GitHub Actions','GitHub Actions','tools',[22],
     '깃허브 저장소에 올린 스크립트를 정해진 시각이나 버튼 한 번에 깃허브가 대신 돌려 주는 기능이에요. 설정은 저장소의 .github/workflows 폴더에 있는 .yml 파일에 적어요.',
     'Day 22 가이드 · 14:00 A 카드(상위)에서 API 키 없이 열리는 공개 RSS와 "웹에 게시"한 구글 시트 CSV만 모으는 scripts/research.py를 매주 월요일 08:30(한국 시간)에 돌려요. 시각은 UTC로 적어서 cron이 "30 23 * * 0"(일요일 23:30 UTC)이에요. 로그인이나 자바스크립트가 필요한 곳(메타 광고 라이브러리, 쇼핑몰 화면)은 못 가져와요. 실패하면 Actions 탭에 빨간 X와 로그가 남아요.',
@@ -885,7 +896,7 @@ for x in E:
     for r in x['r']:
         assert r in ids, (x['id'], r)
     assert re.fullmatch(r'[a-z0-9-]+', x['id']), x['id']
-    assert all(1<=d<=25 for d in x["days"]), x["id"]
+    assert all(1<=d<=max(DAYS) for d in x["days"]), x["id"]
 names={x['id']:x['t'] for x in E}
 
 esc=html.escape
@@ -1033,7 +1044,7 @@ JS=r'''
   chips.forEach(function(b){ b.addEventListener('click', function(){ setCat(b.dataset.cat); }); });
   q.addEventListener('input', apply); day.addEventListener('change', apply);
   reset.addEventListener('click', function(){ clearAll(); q.focus(); });
-  document.getElementById('today').addEventListener('click', function(){ q.value=''; setCat('all'); day.value='23'; apply(); });
+  document.getElementById('today').addEventListener('click', function(){ q.value=''; setCat('all'); day.value='26'; apply(); });
   function show(id){
     var el=document.getElementById(id); if(!el||!el.classList.contains('entry')) return;
     if(el.hidden) clearAll();
@@ -1061,15 +1072,15 @@ page='''<meta name="claude:viewport-fit-sides" content="cover">
 <style>%s</style>
 <div class="wrap">
 <header class="top">
-<span class="eyebrow">Day 1–24 · 52일 과정</span>
+<span class="eyebrow">Day 1–26 · 52일 과정</span>
 <h1>AX 수업 용어 사전</h1>
-<p class="lead">Day 1부터 Day 24까지 수업에 나오는 말 %d개를 모았어요. 모르는 말은 검색창에 쳐 보세요.</p>
+<p class="lead">Day 1부터 Day 26까지 수업에 나오는 말 %d개를 모았어요. 모르는 말은 검색창에 쳐 보세요.</p>
 <p class="note">Day는 그 말이 공식 일정표나 수업 가이드에 나온 날이에요. 실제 수업 순서와 다를 수 있어요. "예정"은 아직 하지 않은 날이에요.</p>
 </header>
 <div class="bar">
 <div class="find"><label for="q" class="sr">말 찾기</label><input id="q" type="search" placeholder="예: MVP, 페르소나, 스킬" autocomplete="off"><label for="day" class="sr">날짜</label><select id="day">%s</select></div>
 <div class="chips" role="group" aria-label="분류">%s</div>
-<div class="status"><span id="count"></span><span><button type="button" class="today" id="today">Day 24에 나오는 말</button> <button type="button" id="reset" hidden>처음으로</button></span></div>
+<div class="status"><span id="count"></span><span><button type="button" class="today" id="today">Day 26에 나오는 말</button> <button type="button" id="reset" hidden>처음으로</button></span></div>
 </div>
 <main>
 <section id="results" hidden><h2>찾은 말</h2></section>
