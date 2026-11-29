@@ -1,7 +1,7 @@
 # Day 26 강사 시연 카드 (11/30 월, 26회차 · 공식 "빌드 데이" 자리 · "두 번째 리서치 · 지난주와 바뀐 것 3줄")
 
 > 학생용 자료가 아닙니다. 공개 저장소라 학생 이름, 드라이브 식별자는 적지 않습니다.
-> 학생용 가이드: https://claude.ai/artifact/SEjLv7BKZvZNYs1MBzcGJv (아티팩트 이름 "Day 26 · 두 번째 리서치", Version 1). 새 링크라 비공개로 올라가요. Share에서 "링크가 있는 사람"으로 바꿔야 학생이 엽니다.
+> 학생용 가이드: https://claude.ai/artifact/SEjLv7BKZvZNYs1MBzcGJv (아티팩트 이름 "Day 26 · 두 번째 리서치", Version 2 · 11/29 밤 심화 구간을 더함). 새 링크라 비공개로 올라가요. Share에서 "링크가 있는 사람"으로 바꿔야 학생이 엽니다.
 > **아침에 보여 줄 링크:** ① 이 가이드 ② 용어 사전 https://claude.ai/artifact/EFCtEa6VMwL22xNHEPqHBm (이번 창에서는 다시 올리지 못해 Day 25 판 그대로예요. 저장소 판은 Day 26 말 둘을 더함) ③ 다음 주 큐시트 https://claude.ai/artifact/BwJXC68e4SYToULUV24Yj9 (새 링크, 비공개라 강사님만 열림)
 > **단톡방에 올릴 파일:** 없음. 운영형 학생은 각자 구글 시트를 CSV로 내려받아 records.csv로 넣어요.
 > 예상 대화와 수강생 눈 검토는 `day26-모의수업.md`, 시험 결과는 `classroom/tests/day26-test-results.md`, 빌더는 `classroom/tools/build_day26.py`, 계획은 `2주-완료기준.md` 1-8절.
