@@ -1,66 +1,86 @@
-<title>컬리 경쟁사 주간 변화</title>
+<title>컬리 이번 주 바뀐 것</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* 한 줄 머리 + 세로로 쌓이는 카드 3장, 폰 폭 한 칸 */
+/* 한 장 브리핑: 위에 결론 줄, 고른 것 카드 세로로, 아래 확인할 것 */
 :root{
-  --bg:#f7f8f6; --fg:#1c211e; --mute:#5d6660; --line:#dfe3df; --card:#ffffff;
-  --new:#1f6f4a; --newbg:#e3f2ea; --chk:#8a5a00; --chkbg:#fbefd5; --link:#1d5d8f;
+  --bg:#fbfafc; --fg:#1f1a24; --mute:#6a6170; --line:#e4dfe8;
+  --card:#ffffff; --accent:#5f0080; --new:#0b6b4f; --newbg:#e3f4ec; --chk:#8a5a00; --chkbg:#fbf0d9;
   --sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141816; --fg:#eef1ee; --mute:#a3ada6; --line:#2e3531; --card:#1c211e;
-  --new:#7fd3a6; --newbg:#1d3328; --chk:#f0c46c; --chkbg:#3a2f17; --link:#8cc3ef; color-scheme:dark}}
+  --bg:#151218; --fg:#f1edf4; --mute:#a69dad; --line:#332d3a;
+  --card:#1e1a23; --accent:#d5a2ec; --new:#7fd8b5; --newbg:#163428; --chk:#f0c870; --chkbg:#382c12; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141816; --fg:#eef1ee; --mute:#a3ada6; --line:#2e3531; --card:#1c211e;
-  --new:#7fd3a6; --newbg:#1d3328; --chk:#f0c46c; --chkbg:#3a2f17; --link:#8cc3ef; color-scheme:dark}
+  --bg:#151218; --fg:#f1edf4; --mute:#a69dad; --line:#332d3a;
+  --card:#1e1a23; --accent:#d5a2ec; --new:#7fd8b5; --newbg:#163428; --chk:#f0c870; --chkbg:#382c12; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans);overflow-wrap:anywhere;
-  padding-block:24px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:640px;margin:0 auto;display:grid;gap:14px}
-.co{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin:0}
-h1{font-size:22px;line-height:1.35;margin:0;text-wrap:balance}
-.dates{margin:0;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;min-width:0}
-.tag{justify-self:start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
-.tag.new{color:var(--new);background:var(--newbg)}
-.tag.chk{color:var(--chk);background:var(--chkbg)}
-.name{font-size:17px;font-weight:700;margin:0}
-.what{margin:0}
-.say{margin:0;font-size:14px;color:var(--mute)}
-.say b{color:var(--fg);font-weight:600}
-.src{margin:0;font-size:14px}
-.src a{color:var(--link)}
-.src a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.foot{margin:6px 0 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--sans);overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.wrap{max-width:680px;margin:0 auto;display:grid;gap:16px}
+.co{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin:0}
+h1{font-size:22px;line-height:1.3;margin:2px 0 0;text-wrap:balance}
+.dates{font-size:14px;color:var(--mute);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--newbg);color:var(--new);margin-right:6px;vertical-align:2px}
+.card h2{font-size:17px;line-height:1.45;margin:0}
+dl{margin:0;display:grid;gap:8px}
+dt{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+dd{margin:0}
+ul.opts{margin:0;padding-left:0;list-style:none;display:grid;gap:4px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trust{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:0}
+h3{font-size:16px;margin:8px 0 0}
+.chk{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.chk li{background:var(--chkbg);color:var(--fg);border-radius:8px;padding:10px 12px;font-size:14px}
+.chk b{color:var(--chk)}
+.who{font-size:14px;margin:0}
+.draft{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin:0}
 </style>
+
 <div class="wrap">
-  <p class="co">컬리 · 새벽배송 경쟁 5곳</p>
-  <h1>지난주와 바뀐 것 3줄</h1>
-  <p class="dates">2026-11-22 → 2026-11-29</p>
+  <header>
+    <p class="co">컬리 · 새벽배송 경쟁 5곳</p>
+    <h1>지난주와 바뀐 것</h1>
+    <p class="dates">2026-11-22 → 2026-11-29</p>
+  </header>
 
   <article class="card">
-    <span class="tag new">NEW</span>
-    <p class="name">네이버 N배송</p>
-    <p class="what">새벽배송을 25일부터 네이버플러스 멤버십(월 4,900원) 회원 전용으로 전환, 비회원은 내일배송 (검색 요약)</p>
-    <p class="say"><b>우리에게:</b> 네이버 비회원 새벽배송 고객이 다른 곳을 찾을 수 있어, 이번 주부터 컬리 신규 유입을 지켜볼 만해요 (가정)</p>
-    <p class="src"><a href="http://www.newstomato.com/ReadNews.aspx?no=1319920" rel="noopener">출처 링크</a></p>
+    <h2><span class="tag">NEW</span>홈플러스: 상품 수급 차질로 11/26부터 온라인 배송 중단, 재개 날짜 미정 (소식 날짜 2026-11-24)</h2>
+    <dl>
+      <div><dt>왜 우리에게 중요한가</dt><dd>홈플러스 온라인으로 장을 보던 고객이 다른 장보기 배송을 찾게 돼요. 마트 장보기 품목(신선식품·생필품)이 우리 상품과 그대로 겹치고, 퇴근 뒤 온라인으로 장을 보던 맞벌이 직장인이 새벽배송으로 옮겨 올 수 있어요 (가정).</dd></div>
+      <div><dt>이번 주 보기</dt><dd><ul class="opts">
+        <li>ⓐ 경쟁사 이름은 쓰지 않고 "처음 장보기 하는 분" 안내(첫 주문 가이드·장바구니 쉽게 담기)를 앱 첫 화면에 올려 보기</li>
+        <li>ⓑ 당장 움직이지 않고 2주 동안 신규 가입·첫 주문 수가 평소와 다른지 숫자로 지켜본 뒤 정하기</li>
+      </ul></dd></div>
+      <div><dt>출처 · 믿을 정도</dt><dd><a href="https://www.g-enews.com/article/Distribution/2026/11/202611241321281964056c162803_1" rel="noopener">글로벌이코노믹 기사</a> <span class="trust">· 검색 요약</span></dd></div>
+    </dl>
   </article>
 
   <article class="card">
-    <span class="tag chk">확인 필요</span>
-    <p class="name">SSG닷컴</p>
-    <p class="what">출처 못 찾음 → 쓱세븐클럽(월 2,900원, 쓱배송 상품 7% SSG머니 적립) 기사 링크 찾음 (검색 요약)</p>
-    <p class="say"><b>우리에게:</b> 네이버와 함께 장보기 멤버십 경쟁이 겹쳐요. 우리 멤버십 혜택과 나란히 놓고 볼 때예요 (가정)</p>
-    <p class="src"><a href="https://www.insight.co.kr/news/537312" rel="noopener">출처 링크</a></p>
+    <h2><span class="tag">NEW</span>쿠팡 로켓프레시: 3분기 실적 발표에서 "로켓프레시 취급 물량이 쿠팡 상품 판매 전체보다 두 배 넘게 빨리 늘었다"고 설명 (보도 2026-11-29)</h2>
+    <dl>
+      <div><dt>왜 우리에게 중요한가</dt><dd>신선식품 새벽배송은 우리 중심 상품이라 가장 바로 부딪혀요. 유료 회원에게 신선식품 배송을 묶어 주는 곳이 커지면, 같은 맞벌이 직장인 고객이 한곳으로 모일 수 있어요 (가정).</dd></div>
+      <div><dt>이번 주 보기</dt><dd><ul class="opts">
+        <li>ⓐ 우리 신선식품 주문 수·재구매율을 지난달 같은 주와 견줘 고객이 빠지는 신호가 있는지 보기</li>
+        <li>ⓑ 기사가 옮긴 말이라 회사 실적 자료 원문에서 확인될 때까지 보고서에 숫자로 인용하지 않고 지켜보기</li>
+      </ul></dd></div>
+      <div><dt>출처 · 믿을 정도</dt><dd><a href="https://www.ajunews.com/view/20261129145350754" rel="noopener">아주경제 기사</a> <span class="trust">· 검색 요약</span></dd></div>
+    </dl>
   </article>
 
-  <article class="card">
-    <span class="tag chk">확인 필요</span>
-    <p class="name">홈플러스</p>
-    <p class="what">합배송 기사(온라인 고객 4명 중 1명 이용) 소식 날짜 2026-11-19 → 같은 제목 기사가 2024-05-16자로도 있어 날짜 다시 확인 (검색 요약)</p>
-    <p class="say"><b>우리에게:</b> 날짜를 확인하기 전에는 보고서에 "최근 소식"으로 쓰지 않아요 (가정)</p>
-    <p class="src"><a href="https://byline.network/?p=9004111222535251" rel="noopener">출처 링크</a></p>
-  </article>
+  <p class="note">바뀜·사라짐은 0줄이라 NEW 2개만 골랐어요. 확인 필요 줄로 칸을 채우지 않았어요.</p>
 
-  <p class="foot">고른 사람: Claude · 출처를 사람이 열어 확인하기 전 초안이에요</p>
+  <section>
+    <h3>확인할 것</h3>
+    <ul class="chk">
+      <li><b>SSG닷컴 2시간 배송 제주 확대·연내 55곳</b> · <a href="https://sateconomy.co.kr/news/view/1065595208263423" rel="noopener">이번 기사</a>를 열어 날짜를 보고, <a href="https://www.insight.co.kr/news/575827" rel="noopener">지난번 33곳 기사</a>와 같은 계획인지 견주기</li>
+      <li><b>오아시스마켓 3분기 실적</b> · <a href="https://news.mtn.co.kr/article/2026111313504638807" rel="noopener">지난 링크</a>와 <a href="https://zdnet.co.kr/view/?no=20261113151018" rel="noopener">이번 링크</a>를 열어 영업이익 65억 / 65억 2000만원이 같은 숫자인지 보기</li>
+      <li><b>오아시스마켓 '클럽 오아시스'</b> · 이번에 못 찾음. <a href="https://www.tech42.co.kr/?p=118637" rel="noopener">지난 링크</a>와 오아시스마켓 앱 멤버십 화면을 열어 지금도 월 2,000원인지 보기</li>
+    </ul>
+  </section>
+
+  <p class="who">고른 사람: Claude (꼭 넣고 싶은 것: 적지 않음)</p>
+  <p class="draft">출처를 사람이 열어 확인하기 전 초안이에요</p>
 </div>

@@ -1,7 +1,7 @@
 #!/bin/bash
 # 11/30(Day 26)을 끝낸 시험용 학생 폴더를 되살린다.
 # 사용: classroom/tests/fixtures/day26_end/restore.sh <이름> <빈 폴더>
-#   이름: fx_md / fx_content / fx_ops / fx_tech / fx_firstrun (README.md 표 참고)
+#   이름: fx_md / fx_content / fx_ops / fx_tech / fx_firstrun / fx_tour / fx_popup / fx_ops_adv (README.md 표 참고)
 # 저장소에 둘 때 CLAUDE.md는 _CLAUDE.md로, .claude는 _claude로 이름을 바꿔 두었다(저장소 안에서 스킬·규칙 파일로 읽히지 않게).
 # 되살릴 때 원래 이름으로 돌려놓고, 그 폴더에서 runchain.py를 돌릴 때 쓸 입력 칸 값(TOK)을 알려 준다.
 set -e
