@@ -16,7 +16,7 @@
 | `fx_firstrun` | 콘텐츠 마케터 · 라네즈 | day26_end/fx_firstrun(11/30 1회차) | P0 → 아침 한 줄 "이번 주 리서치해줘" → P24 → P25 → 확인 글(버튼 없음) → P26 | research.csv 12/1 줄(바뀐 것 0), 보고(제안 1줄), check_log.csv(보류) |
 | `fx_content` | 콘텐츠 마케터 · 라네즈 | day26_end/fx_content(예전 모양 changes) | P0 → P24 → P25 → AI 버튼 → P26 | 보고와 광고 문구, check_log.csv |
 | `fx_absent` | MD · 라라스윗(11/30 결석 흉내) | day26_end/fx_md에서 changes_1130.md·html을 _gone_으로 바꿈 | P0 → 아침 한 줄 → P24(견준 날짜 11/30 → 12/1) → P25 → AI 버튼 → P26 | 보고, check_log.csv(고쳐서 다시 · ✓ · 없음) |
-| `fx_tour`·`fx_popup`·`fx_ops_adv` | 심화 3갈래 | day26_end의 같은 이름 | 심화 카드(hs → 심화 A → (빨간펜) → B → C) | insight.html 둘째 판, insight_1130.html, insight_test_1201.md (시험이 끝난 뒤 더함, 아래 표 참고) |
+| `fx_tour`·`fx_popup`·`fx_ops_adv` | 심화 3갈래 | day26_end의 같은 이름 | 심화 카드(hs → 심화 A → (빨간펜) → B → C) | insight.html 둘째 판, insight_1130.html, insight_test_1201.md(점수 빵투어 3 → 4, 팝업 3 → 4, 국비 운영 3 → 3), 국비 운영은 report_1201.md도 |
 
 ## 저장소에 두면서 뺀 것과 바꾼 것
 

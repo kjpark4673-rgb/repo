@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insight · 이번 주 문의</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#ffffff; --ink:#1d2330; --sub:#5b6474; --line:#e3e6eb; --blue:#2f5bea; --blue-soft:#e8eefe; --red:#c4372d; --red-soft:#fdecea; --amber:#9a6200; --amber-soft:#fff4dc; --green:#1f7a4d; --green-soft:#e6f4ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171d; --card:#1d222b; --ink:#e8ebf0; --sub:#a3acba; --line:#313846; --blue:#8aa8ff; --blue-soft:#25304f; --red:#ff8a80; --red-soft:#3d2321; --amber:#f2c46b; --amber-soft:#3a2f17; --green:#6fd0a0; --green-soft:#1c3a2c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 48px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; color:var(--amber); background:var(--amber-soft); border:1px solid #f0d9a6; border-radius:999px; padding:3px 10px; }
+  h1 { font-size: 21px; line-height:1.35; margin: 10px 0 2px; word-break: keep-all; }
+  h2 { font-size: 16px; margin: 24px 0 8px; word-break: keep-all; }
+  .base { color: var(--sub); font-size: 13px; margin: 0 0 12px; overflow-wrap:anywhere; }
+  .decide { background:var(--blue-soft); border:1px solid var(--blue); border-radius:14px; padding:12px 14px; word-break: keep-all; overflow-wrap:anywhere; }
+  .decide .k { font-size:12px; font-weight:700; color:var(--blue); margin-bottom:2px; }
+  .decide .q { font-size:17px; font-weight:800; line-height:1.45; }
+  .decide .s { font-size:13px; color:var(--sub); margin-top:6px; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; background:var(--card); border:1px solid var(--line); font-size:13px; }
+  th, td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--bg); font-size:12px; color:var(--sub); font-weight:700; }
+  td.n, th.n { text-align:right; width:19%; }
+  td.al, th.al { width:27%; }
+  tr.sum td { font-weight:700; background:var(--bg); }
+  .ok { color:var(--green); font-weight:700; }
+  .bad { color:var(--red); font-weight:700; }
+  .note { font-size:12.5px; color:var(--sub); margin:8px 0 0; line-height:1.6; overflow-wrap:anywhere; word-break: keep-all; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:0 0 12px; word-break: keep-all; overflow-wrap:anywhere; }
+  .card.alert { border-color:var(--red); }
+  .card h3 { font-size:16px; margin:0 0 6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 7px; white-space:nowrap; }
+  .b-alert { color:var(--red); background:var(--red-soft); }
+  .b-down { color:var(--green); background:var(--green-soft); }
+  .b-flat { color:var(--amber); background:var(--amber-soft); }
+  .b-state { color:var(--blue); background:var(--blue-soft); }
+  .row { margin:8px 0 0; }
+  .row .lab { display:block; font-size:12px; font-weight:700; color:var(--sub); }
+  .row p { margin:2px 0 0; font-size:14px; }
+  .row ul, .row ol { margin:2px 0 0; padding-left:20px; font-size:14px; }
+  .row li { margin:2px 0; }
+  .check { margin-top:8px; background:var(--amber-soft); border-radius:8px; padding:6px 10px; font-size:13px; }
+  .nodata { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:8px 14px 8px 30px; font-size:13.5px; margin:0; }
+  .nodata li { margin:4px 0; }
+  .todo { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 14px 8px 32px; font-size:14px; margin:0; }
+  .todo li { margin:5px 0; }
+  .decide .opt { margin:8px 0 0; padding:0; list-style:none; font-size:14px; }
+  .decide .opt li { margin:4px 0; }
+  .decide .due { font-size:14px; margin-top:6px; }
+  .one { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 14px 8px 32px; font-size:14px; margin:0; word-break:keep-all; overflow-wrap:anywhere; }
+  .one li { margin:6px 0; }
+  .one .sm { display:block; font-size:12.5px; color:var(--sub); margin-top:2px; }
+  .warn { display:inline; font-size:12.5px; font-weight:700; color:var(--red); }
+  a.ev { color:var(--blue); font-weight:700; text-decoration:none; white-space:nowrap; }
+  a.ev:hover { text-decoration:underline; }
+  .foot { margin-top:16px; font-size:12px; color:var(--sub); line-height:1.6; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">가상 회사 · 예시 데이터 · 묶음 숫자만</span>
+  <h1>insight · 이번 주 무엇이 늘었나?</h1>
+  <p class="base" id="ins-base"></p>
+
+  <div class="decide" id="ins-decide"></div>
+
+  <h2>숫자</h2>
+  <ol class="one" id="ins-nums"></ol>
+
+  <h2>제안</h2>
+  <ol class="one" id="ins-props"></ol>
+
+  <h2>결정 전에 확인할 것</h2>
+  <ol class="one" id="ins-pre"></ol>
+  <p class="note" id="ins-from"></p>
+
+  <h2 id="ins-table">문의 갈래별 앞 7일 → 최근 7일</h2>
+  <table>
+    <thead><tr><th>갈래</th><th class="n" id="ins-ph"></th><th class="n" id="ins-rh"></th><th class="al">견줘서</th></tr></thead>
+    <tbody id="ins-rows"></tbody>
+  </table>
+  <p class="note" id="ins-rule"></p>
+  <p class="note" id="ins-skip"></p>
+
+  <h2>근거 카드</h2>
+  <div id="ins-cards"></div>
+
+  <h2>데이터 없음</h2>
+  <ul class="nodata">
+    <li><b>경쟁·업계 기준</b> — 데이터 없음: 같은 업종 문의 비율이나 지난 학기 같은 시기 문의 건수가 있으면 견줄 기준이 생겨요.</li>
+    <li><b>문의가 늘어난 이유</b> — 데이터 없음: 문의 사유 칸이나 과정 일정표(수료일·환불 규정 안내일)가 있으면 근거가 돼요.</li>
+    <li><b>처리한 날짜·걸린 시간</b> — 데이터 없음: 처리일 칸이 있으면 얼마나 오래 쌓였는지 셀 수 있어요.</li>
+    <li><b>마지막 기록일 이후 처리 여부</b> — 데이터 없음: 최신 시트를 다시 내려받으면 미처리가 풀렸는지 알 수 있어요.</li>
+    <li><b>등록 인원 대비 비율</b> — 데이터 없음: 등록 인원(묶음 숫자)이 있으면 건수를 비율로 바꿀 수 있어요.</li>
+  </ul>
+
+  <h2>사람이 정할 것</h2>
+  <ol class="todo" id="ins-todo"></ol>
+
+  <p class="foot" id="ins-foot"></p>
+</div>
+<script>
+(function insMain() {
+  // 출처: records.csv(폴더 파일) 가운데 문의 줄의 네 칸 [날짜, 구분, 내용, 상태]만 복사. 사람을 알 수 있는 칸은 복사하지 않음.
+  var insRec = [
+    ["2026-11-02","문의","수업 자료: 첫 수업 준비물 문의","처리 완료"],
+    ["2026-11-02","문의","기타: 주차 등록 가능 여부 문의","처리 완료"],
+    ["2026-11-03","문의","수업 자료: 1회차 실습 파일 다시 요청","처리 완료"],
+    ["2026-11-04","문의","수강 변경: 목요반만 온라인으로 들을 수 있는지 문의","처리 완료"],
+    ["2026-11-05","문의","기타: 수료 기준 문의","처리 완료"],
+    ["2026-11-06","문의","수업 자료: 2회차 녹화본 요청","처리 완료"],
+    ["2026-11-07","문의","수강 변경: 다음 기수로 연기 가능 여부 문의","처리 완료"],
+    ["2026-11-09","문의","수업 자료: 실습 계정 로그인이 안 됨","처리 완료"],
+    ["2026-11-10","문의","기타: 강의실 와이파이 접속 문의","처리 완료"],
+    ["2026-11-11","문의","수강 변경: 화요반에서 목요반으로 이동 요청","처리 완료"],
+    ["2026-11-11","문의","수업 자료: 3회차 프롬프트 예시 요청","처리 완료"],
+    ["2026-11-12","문의","환불: 중도 환불 기준 문의","처리 완료"],
+    ["2026-11-13","문의","수업 자료: 4회차 녹화본 요청","처리 완료"],
+    ["2026-11-13","문의","기타: 영수증 다시 발급 요청","처리 완료"],
+    ["2026-11-14","문의","환불: 남은 회차 환불 절차 문의","미처리"],
+    ["2026-11-16","문의","수강 변경: 수강 일시 중지 가능 여부 문의","처리 완료"],
+    ["2026-11-16","문의","수업 자료: 5회차 실습 파일 다시 요청","처리 완료"],
+    ["2026-11-17","문의","기타: 수료증 발급 일정 문의","처리 완료"],
+    ["2026-11-18","문의","환불: 결석 회차 보강 또는 환불 문의","처리 완료"],
+    ["2026-11-18","문의","수업 자료: 6회차 녹화본 요청","처리 완료"],
+    ["2026-11-19","문의","수강 변경: 다음 주 온라인 참여 요청","미처리"],
+    ["2026-11-20","문의","수업 자료: 녹화본 링크가 열리지 않음","처리 완료"],
+    ["2026-11-20","문의","환불: 환불 처리 진행 상황 다시 문의","미처리"],
+    ["2026-11-21","문의","수강 변경: 남은 수업 연기 요청","미처리"],
+    ["2026-11-21","문의","기타: 마지막 주 수업 시간 변경 여부 문의","처리 완료"],
+    ["2026-11-24","문의","수업 자료: 녹화본 링크 다시 요청","처리 완료"],
+    ["2026-11-25","문의","환불: 남은 수업 환불 기준 문의","미처리"],
+    ["2026-11-25","문의","수료: 수료증 발급 날짜 문의","미처리"],
+    ["2026-11-26","문의","수료: 수료 기준 출석률 문의","미처리"],
+    ["2026-11-27","문의","수료: 수료증 발급 방법 문의","미처리"],
+    ["2026-11-27","문의","기타: 마지막 날 주차 가능 여부","처리 완료"],
+    ["2026-11-28","문의","환불: 결석한 날 환불 가능 여부","미처리"]
+  ];
+  var insTotal = 96;
+  var insKinds = ['수업 자료', '수강 변경', '환불', '수료', '기타'];
+  var insMin = 3;   // (가정) 경보 최소 건수
+  var insTimes = 2; // (가정) 경보 배수
+  var insHumanOk = { '수료': true }; // 사람이 시트에서 다시 세어 확인한 갈래(changes_1130.md, 11/30)
+  // 팀장 보고 한 장: report_1201.md의 글을 그대로 복사(고치지 않음). 보고서가 없는 주에는 insReport = null로 두면 화면이 insight 데이터로 같은 순서를 채워요.
+  // nums의 chk는 화면이 센 값과 맞춰 보는 열쇠: total(문의 수) / 갈래 이름 / open(구간 안 미처리). ev는 근거 카드 열쇠(갈래 이름, open) 또는 table(갈래별 표).
+  var insReport = {
+    from: 'report_1201.md · 12/1 팀장 보고 (견준 날짜: 지난 조사일 2026-11-24 → 오늘 조사일 2026-11-30, 재료: changes_1130.md)',
+    q: '미처리 문의 5건 가운데 무엇부터 답할까요?',
+    opts: [
+      'ⓐ 수료 문의 3건부터: 수료증 발급 일정·수료 기준 안내 문자를 먼저 준비해 한 번에 답한다 (changes_1130.md 2번 한 마디, 가정)',
+      'ⓑ 들어온 날짜 순서대로: 가장 오래된 11/25 문의(환불·수료)부터 담당자를 정해 차례로 답한다 (changes_1130.md 3번 한 마디, 가정)'
+    ],
+    due: '12/4(금) (가정: 가장 오래된 미처리가 11/25라 이번 주 안에 답하려면)',
+    strength: '사람이 확인함 (숫자 3줄 모두 "사람 확인: 맞음")',
+    nums: [
+      { t: '문의 수: 10건(11/15~11/21) → 7건(11/22~11/28) · 출처 records.csv(changes_1130.md 1번) · 파일에서 셈, 사람 확인 했음', chk: 'total', p: 10, c: 7 },
+      { t: '수료 문의(NEW): 0건 → 3건(11/25·11/26·11/27, 전부 미처리) · 출처 records.csv(changes_1130.md 2번) · 파일에서 셈, 사람 확인 했음', chk: '수료', p: 0, c: 3 },
+      { t: '미처리 문의: 3건 → 5건(수료 3·환불 2, 가장 오래된 것 11/25) · 출처 records.csv(changes_1130.md 3번) · 파일에서 셈, 사람 확인 했음', chk: 'open', p: 3, c: 5 }
+    ],
+    props: [
+      { t: '수료증 발급 일정·수료 기준 안내 문자 초안을 만든다 / 근거: 숫자 2 / 이번 주: 운영 담당 (고객 글)', num: 2, ev: '수료' },
+      { t: '미처리 5건에 담당자를 정해 오래된 것부터 답한다 / 근거: 숫자 3 / 이번 주: 팀장님(배정)·운영 담당', num: 3, ev: 'open' },
+      { t: '주간 보고에서 문의를 건수보다 종류별로 본다 / 근거: 숫자 1 / 이번 주: 운영 담당', num: 1, ev: 'table' }
+    ],
+    pre: [
+      '11/17 "기타: 수료증 발급 일정 문의" 1건이 수료 문의와 같은 종류인지 → records.csv 11/17 문의 줄을 열어 봄 (확인 전, changes_1130.md 2번)',
+      '앞 기간 미처리 3건(11/19 수강 변경·11/20 환불·11/21 수강 변경)이 지금도 미처리인지 → records.csv 상태 칸을 열어 봄 (확인 전)'
+    ],
+    by: '초안: Claude · 고른 사람: Claude'
+  };
+
+  function insKind(r) { return r[2].split(':')[0]; }
+  function insWhat(r) { var i = r[2].indexOf(':'); return i < 0 ? r[2] : r[2].slice(i + 1).replace(/^\s+/, ''); }
+  function insMd(d) { return d.slice(5).replace('-', '/'); }
+  function insAdd(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function insEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function insEl(id) { return document.getElementById(id); }
+
+  var base = insRec.reduce(function (m, r) { return r[0] > m ? r[0] : m; }, insRec[0][0]);
+  var rStart = insAdd(base, -6), pEnd = insAdd(base, -7), pStart = insAdd(base, -13);
+  function insWin(r, a, b) { return r[0] >= a && r[0] <= b; }
+  var recent = insRec.filter(function (r) { return insWin(r, rStart, base); });
+  var prev = insRec.filter(function (r) { return insWin(r, pStart, pEnd); });
+  function insCount(list, k) { return list.filter(function (r) { return insKind(r) === k; }).length; }
+  function insOpen(list) { return list.filter(function (r) { return r[3] === '미처리'; }); }
+  function insLines(list) {
+    return list.slice().sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }).map(function (r) {
+      return '<li>' + insMd(r[0]) + ' · ' + insEsc(insKind(r)) + ' · ' + insEsc(insWhat(r)) + (r[3] === '미처리' ? ' · <b class="bad">미처리</b>' : '') + '</li>';
+    }).join('');
+  }
+  function insAlert(p, c) { if (c < insMin) return ''; if (p === 0) return '신규 경보'; return c >= p * insTimes ? '경보' : ''; }
+  // 작은 숫자 경고: 경보가 결론이 아니라 사람이 볼 신호라는 것을 숫자와 같이 보임
+  function insWarn(p, c) { return '앞 7일 ' + p + '건 · 구간 문의 ' + prev.length + '·' + recent.length + '건 중 ' + c + '건 · 결정 전에 사람이 볼 신호'; }
+  function insBadge(p, c) {
+    var a = insAlert(p, c);
+    if (a) return '<span class="badge b-alert">' + a + '</span> <span class="warn">' + insEsc(insWarn(p, c)) + '</span>';
+    if (c > p) return '<span class="badge b-flat">늘었지만 경보 아님</span>';
+    if (c < p) return '<span class="badge b-down">줄어듦</span>';
+    return '<span class="badge b-flat">그대로</span>';
+  }
+
+  var pc = {}, rc = {}, i;
+  for (i = 0; i < insKinds.length; i++) { pc[insKinds[i]] = insCount(prev, insKinds[i]); rc[insKinds[i]] = insCount(recent, insKinds[i]); }
+  var pSum = insKinds.reduce(function (s, k) { return s + pc[k]; }, 0);
+  var rSum = insKinds.reduce(function (s, k) { return s + rc[k]; }, 0);
+  var sumOk = (pSum === prev.length) && (rSum === recent.length);
+  var openAll = insOpen(insRec);
+  var openRecent = insOpen(recent), openPrev = insOpen(prev);
+  var oldestOpen = openAll.map(function (r) { return r[0]; }).sort()[0];
+  var pLab = insMd(pStart) + '~' + insMd(pEnd), rLab = insMd(rStart) + '~' + insMd(base);
+
+  insEl('ins-base').textContent = '기준일 ' + insMd(base) + ' · 마지막 기록일 · 쓴 기록 문의 ' + insRec.length + '줄(records.csv ' + insTotal + '줄 가운데) · 조사일 2026-11-30(가정: 수업 날짜 기준) · ' + insMd(base) + ' 이후와 처리 여부 변화는 파일에 없음';
+  insEl('ins-ph').innerHTML = '앞 7일<br><small>' + pLab + '</small>';
+  insEl('ins-rh').innerHTML = '최근 7일<br><small>' + rLab + '</small>';
+
+  // 갈래별 표
+  var rowsHtml = insKinds.map(function (k) {
+    var p = pc[k], c = rc[k], a = insAlert(p, c);
+    var cmp = a ? '<span class="bad">' + a + '</span>' : (c > p ? '늘어남(경보 아님)' : (c < p ? '줄어듦' : '그대로'));
+    return '<tr><td>' + k + '</td><td class="n">' + p + '</td><td class="n">' + c + '</td><td class="al">' + cmp + '</td></tr>';
+  }).join('');
+  rowsHtml += '<tr class="sum"><td>합계</td><td class="n">' + pSum + '</td><td class="n">' + rSum + '</td><td class="al">' + (sumOk ? '<span class="ok">합계 ✓</span>' : '<span class="bad">합계 안 맞음</span>') + '</td></tr>';
+  insEl('ins-rows').innerHTML = rowsHtml;
+  insEl('ins-rule').innerHTML = '<b>경보 기준 (가정)</b>: 최근 7일이 ' + insMin + '건 이상이면서 앞 7일의 ' + insTimes + '배 이상. 앞 7일이 0건이면 ' + insMin + '건 이상일 때 "신규 경보". 건수가 적은 갈래는 두 배가 되기 쉬워 최소 건수와 같이 써요. 합계 확인: 앞 7일 갈래 합 ' + pSum + ' = 문의 ' + prev.length + '줄, 최근 7일 갈래 합 ' + rSum + ' = 문의 ' + recent.length + '줄.';
+  var carded = { '수료': 1, '수강 변경': 1, '환불': 1 };
+  var skipped = insKinds.filter(function (k) { return !carded[k] && pc[k] !== rc[k]; }).map(function (k) { return k + ' ' + pc[k] + '→' + rc[k] + '건'; });
+  insEl('ins-skip').textContent = skipped.length ? '카드 없이 표에만: ' + skipped.join(' · ') + ' (바뀌었지만 경보가 아니고 건수가 작아 카드까지는 만들지 않았어요).' : '';
+
+  // 카드
+  var cards = [];
+  var anyChange = insKinds.some(function (k) { return pc[k] !== rc[k]; });
+
+  if (!anyChange && openAll.length === 0) {
+    cards.push({ title: '바뀐 것 없음', badge: '<span class="badge b-state">바뀐 것 없음</span>', human: false,
+      fact: '갈래마다 앞 7일과 최근 7일 건수가 같고 미처리 문의도 없어요.',
+      cmp: '앞 7일(' + pLab + ') 문의 ' + prev.length + '건, 최근 7일(' + rLab + ') ' + recent.length + '건. 경쟁·기준은 데이터 없음: 같은 업종 문의 비율이 있으면 견줄 수 있어요.',
+      why: '<p>근거 파일: records.csv 문의 줄(위 표).</p>',
+      opts: ['지켜보기만 한다', '다음 주에 같은 방법으로 다시 본다'],
+      src: '파일에서 셈', check: '' });
+  } else {
+    // 수료
+    var kk = '수료', p1 = pc[kk], c1 = rc[kk], l1 = recent.filter(function (r) { return insKind(r) === kk; });
+    var o1 = l1.filter(function (r) { return r[3] === '미처리'; }).length;
+    var etc = insRec.filter(function (r) { return insKind(r) === '기타' && r[2].indexOf('수료') >= 0; });
+    cards.push({ key: kk, title: '수료 문의', alert: !!insAlert(p1, c1), badge: insBadge(p1, c1), human: !!insHumanOk[kk],
+      fact: '수료 문의가 최근 7일 ' + c1 + '건이에요(앞 7일 ' + p1 + '건). 이 ' + c1 + '건 가운데 미처리 ' + o1 + '건.',
+      cmp: '앞 7일 ' + p1 + '건 → 최근 7일 ' + c1 + '건. 기준 "' + insMin + '건 이상이면서 두 배(가정)"를 ' + (insAlert(p1, c1) ? '넘었어요' : '넘지 않았어요') + (p1 === 0 ? '(앞이 0건이라 신규로 봄)' : '') + '. 경쟁·기준은 데이터 없음.' + (insAlert(p1, c1) ? ' 경보는 결론이 아니라 결정 전에 사람이 볼 신호예요(' + insWarn(p1, c1).replace(' · 결정 전에 사람이 볼 신호', '') + ').' : ''),
+      why: '<ul>' + insLines(l1) + '</ul><p>(가정) 과정이 끝나 가는 때라 수료 문의가 늘었을 수 있어요. 일정표가 없어 확인은 못 했어요.</p>',
+      opts: ['수료증 발급 일정과 수료 기준을 안내 문자로 미리 보낸다', '문의가 오는 대로 답하고, 미처리 ' + o1 + '건부터 먼저 답한다', '자주 묻는 답을 한 장으로 정리해 두고 문의 때 붙여 쓴다'],
+      src: '파일에서 셈', check: '기타로 적힌 수료 관련 문의 ' + etc.length + '건(' + etc.map(function (r) { return insMd(r[0]); }).join('·') + ')이 같은 종류인지는 사람이 정해야 해요. 합쳐도 앞 7일 1건 → 3건이라 경보 결과는 같아요.' });
+
+    // 수강 변경
+    kk = '수강 변경';
+    var p2 = pc[kk], c2 = rc[kk];
+    var l2 = insRec.filter(function (r) { return insKind(r) === kk && r[3] === '미처리'; });
+    cards.push({ key: kk, title: '수강 변경 문의', alert: !!insAlert(p2, c2), badge: insBadge(p2, c2), human: false,
+      fact: '수강 변경 문의가 최근 7일 ' + c2 + '건으로 줄었어요(앞 7일 ' + p2 + '건). 다만 파일에는 미처리로 남은 수강 변경 문의가 ' + l2.length + '건 있어요.',
+      cmp: '앞 7일 ' + p2 + '건 → 최근 7일 ' + c2 + '건. 줄어든 것은 경보 대상이 아니에요(경보는 늘어난 것만). 경쟁·기준은 데이터 없음.',
+      why: '<ul>' + insLines(l2) + '</ul><p>(가정) 수업이 끝나 가면서 변경 요청이 줄었을 수 있어요. 일정표가 없어 확인은 못 했어요.</p>',
+      opts: ['미처리 ' + l2.length + '건이 지금도 열려 있는지 시트에서 먼저 확인한다', '줄었으니 이번 주는 지켜보기만 한다', '다음 기수 변경·연기 안내를 미리 정리해 둔다'],
+      src: '파일에서 셈', check: '시트에서 다시 세어 보지 않았고, 미처리 ' + l2.length + '건이 ' + insMd(base) + ' 이후 처리됐는지 파일에 없어요.' });
+
+    // 환불
+    kk = '환불';
+    var p3 = pc[kk], c3 = rc[kk];
+    var pp3 = insCount(insRec.filter(function (r) { return insWin(r, insAdd(base, -20), insAdd(base, -14)); }), kk);
+    var all3 = insRec.filter(function (r) { return insKind(r) === kk; });
+    var open3 = all3.filter(function (r) { return r[3] === '미처리'; });
+    var l3 = recent.filter(function (r) { return insKind(r) === kk; });
+    cards.push({ key: kk, title: '환불 문의', alert: !!insAlert(p3, c3), badge: insBadge(p3, c3), human: false,
+      fact: '환불 문의가 최근 7일 ' + c3 + '건이에요(앞 7일 ' + p3 + '건, 그 앞 7일 ' + pp3 + '건). 파일 전체 환불 문의 ' + all3.length + '건 가운데 미처리 ' + open3.length + '건.',
+      cmp: '앞 7일 ' + p3 + '건 → 최근 7일 ' + c3 + '건(그대로). 최소 ' + insMin + '건에 못 미쳐 경보 아님. 경쟁·기준은 데이터 없음.',
+      why: '<ul>' + insLines(l3) + '</ul><p>(가정) 같은 질문(환불 기준·절차)이 반복되는 것일 수 있어요. 문의 사유 칸이 없어 확인은 못 했어요.</p>',
+      opts: ['환불 기준·절차 안내를 한 장으로 만들어 먼저 보낸다', '미처리 ' + open3.length + '건부터 담당자를 정해 답한다', '건수가 그대로라 이번 주는 지켜본다'],
+      src: '파일에서 셈', check: '환불 미처리 ' + open3.length + '건이 지금도 열려 있는지(' + insMd(base) + ' 이후 처리 여부)와 각 문의의 답변 규정은 파일에 없어요.' });
+
+    // 미처리 누적
+    var byKind = insKinds.filter(function (k) { return insOpen(insRec.filter(function (r) { return insKind(r) === k; })).length > 0; }).map(function (k) {
+      return k + ' ' + insOpen(insRec.filter(function (r) { return insKind(r) === k; })).length;
+    });
+    var winSum = openRecent.length + openPrev.length;
+    cards.push({ key: 'open', title: '미처리 문의(쌓인 것)', badge: '<span class="badge b-state">지금 상태</span>', human: false,
+      fact: '구간 안 미처리(최근 7일) ' + openRecent.length + '건 · 파일 전체 미처리 ' + openAll.length + '건, 가장 오래된 것은 ' + insMd(oldestOpen) + '.',
+      cmp: '구간 안 미처리는 앞 7일 ' + openPrev.length + '건 → 최근 7일 ' + openRecent.length + '건. 파일 전체 ' + openAll.length + '건은 갈래별 ' + byKind.join(' + ') + ' = ' + openAll.length + '. 두 숫자는 센 범위가 달라요.',
+      why: '<p>근거: records.csv 문의 줄 가운데 상태가 "미처리"인 줄(위 카드의 줄 포함). 두 구간(앞 7일·최근 7일) 밖에도 ' + (openAll.length - winSum) + '건이 더 있어요.</p><p>(가정) 오래된 것이 처리됐는데 시트에 반영이 안 됐을 수 있어요.</p>',
+      opts: ['오래된 것부터 담당자와 기한을 정해 이번 주 안에 답한다', '갈래별로 묶어 한꺼번에 안내 문자를 보낸다', '먼저 최신 시트를 받아 아직 열린 것만 센다'],
+      src: '파일에서 셈', check: insMd(base) + ' 이후 처리 여부가 파일에 없어요. 최신 시트를 다시 받아 미처리를 다시 세어야 해요.' });
+  }
+
+  var humanN = cards.filter(function (c) { return c.human; }).length;
+  insEl('ins-cards').innerHTML = cards.map(function (c, n) {
+    function opts(list) { return '<ol>' + list.map(function (o) { return '<li>' + insEsc(o) + '</li>'; }).join('') + '</ol>'; }
+    function ul(list) { return '<ul>' + list.map(function (o) { return '<li>' + insEsc(o) + '</li>'; }).join('') + '</ul>'; }
+    return '<section class="card' + (c.alert ? ' alert' : '') + '" id="ins-ev-' + (n + 1) + '"><h3>근거 카드 ' + (n + 1) + '. ' + insEsc(c.title) + ' ' + c.badge + '</h3>' +
+      '<div class="row"><span class="lab">① 사실</span><p>' + insEsc(c.fact) + '</p></div>' +
+      '<div class="row"><span class="lab">② 무엇과 견줘서 얼마나</span><p>' + insEsc(c.cmp) + '</p></div>' +
+      '<div class="row"><span class="lab">③ 왜 그런지(근거 줄)</span>' + c.why + '</div>' +
+      '<div class="row"><span class="lab">④ 고를 보기</span>' + opts(c.opts) + '</div>' +
+      '<div class="row"><span class="lab">⑤ 믿을 정도</span><p>출처: ' + insEsc(c.src) + ' · 사람 확인: <b>' + (c.human ? '했음' : '전') + '</b>' + (c.human ? '(11/30 시트에서 다시 세어 확인)' : '') + ' · 작은 숫자(구간당 문의 ' + prev.length + '·' + recent.length + '건)라 한두 건 차이에 흔들려요</p>' +
+      (c.check ? '<div class="check"><b>결정 전에 확인할 것</b>: ' + insEsc(c.check) + '</div>' : '') + '</div></section>';
+  }).join('');
+
+  // 이번 주 정할 것
+  var alerts = insKinds.filter(function (k) { return insAlert(pc[k], rc[k]); });
+  var q;
+  if (alerts.length) {
+    q = alerts.map(function (k) { return k + ' 문의 ' + pc[k] + '→' + rc[k] + '건 늘어남'; }).join(', ') + ', 그리고 쌓인 미처리 ' + openAll.length + '건 가운데 이번 주 어디에 먼저 일손을 쓸까요?';
+  } else if (anyChange || openAll.length) {
+    q = '경보 기준을 넘은 갈래는 없어요. 바뀐 갈래와 쌓인 미처리 ' + openAll.length + '건 가운데 무엇을 먼저 볼까요?';
+  } else {
+    q = '이번 주는 바뀐 것이 없어요. 그대로 지켜볼까요?';
+  }
+  // 팀장 보고 한 장: 이번 주 정할 것 → 숫자 → 제안 → 결정 전에 확인할 것
+  function insEvIdx(key) { for (var j = 0; j < cards.length; j++) { if (cards[j].key === key) return j + 1; } return 0; }
+  function insEvLink(key) {
+    if (key === 'table') return ' <a class="ev" href="#ins-table">← 갈래별 표</a>';
+    var n = insEvIdx(key);
+    return n ? ' <a class="ev" href="#ins-ev-' + n + '">← 근거 카드 ' + n + '</a>' : '';
+  }
+  function insNow(chk) { // 화면이 센 값 [앞 7일, 최근 7일]
+    if (chk === 'total') return [prev.length, recent.length];
+    if (chk === 'open') return [openPrev.length, openRecent.length];
+    return [pc[chk], rc[chk]];
+  }
+  var warnTxt = alerts.map(function (k) { return k + ' ' + pc[k] + '→' + rc[k] + '은 결정 전에 사람이 볼 신호'; }).join(' · ');
+  var addStr = '작은 숫자(구간 문의 ' + prev.length + '·' + recent.length + '건)' + (warnTxt ? ' · ' + warnTxt : '') + ' · 근거 카드 ' + cards.length + '장 가운데 사람 확인 ' + humanN + '장 · 갈래 합계 ' + (sumOk ? '✓' : '안 맞음');
+  var rep = insReport, dq, dOpts, dDue, dStr, nums, props, pres;
+  if (rep) {
+    dq = rep.q; dOpts = rep.opts; dDue = rep.due;
+    dStr = rep.strength + ' · 덧붙임: ' + addStr;
+    nums = rep.nums; props = rep.props; pres = rep.pre;
+  } else {
+    // 보고서가 없는 주: insight 데이터로 같은 순서를 채움(근거 없는 칸은 채우지 않음)
+    dq = q;
+    var oc = cards.filter(function (c) { return c.alert || c.key === 'open'; });
+    dOpts = oc.slice(0, 2).map(function (c, j) { return (j ? 'ⓑ ' : 'ⓐ ') + c.title + ': ' + c.opts[0]; });
+    dDue = '데이터 없음: 사람이 정함';
+    dStr = '파일에서 센 값 · ' + addStr + ' · 이유는 (가정)';
+    nums = [{ t: '문의 수: ' + prev.length + '건(' + pLab + ') → ' + recent.length + '건(' + rLab + ') · 출처 records.csv · 파일에서 셈', chk: 'total', p: prev.length, c: recent.length, ev: 'table' }];
+    alerts.forEach(function (k) { nums.push({ t: k + ' 문의: ' + pc[k] + '건 → ' + rc[k] + '건 · 출처 records.csv · 파일에서 셈', chk: k, p: pc[k], c: rc[k], ev: k }); });
+    nums.push({ t: '미처리 문의(구간 안): ' + openPrev.length + '건 → ' + openRecent.length + '건 · 출처 records.csv · 파일에서 셈', chk: 'open', p: openPrev.length, c: openRecent.length, ev: 'open' });
+    nums = nums.slice(0, 3);
+    props = [];
+    nums.forEach(function (m, j) { var n = insEvIdx(m.ev); if (n && m.p !== m.c) props.push({ t: cards[n - 1].opts[0] + ' / 근거: 숫자 ' + (j + 1), num: j + 1, ev: m.ev }); });
+    pres = cards.filter(function (c) { return c.check; }).slice(0, 3).map(function (c) { return c.title + ': ' + c.check; });
+  }
+  if (!dOpts.length) dOpts = ['데이터 없음: 고를 보기가 없어요'];
+  insEl('ins-decide').innerHTML = '<div class="k">이번 주 정할 것</div><div class="q">' + insEsc(dq) + '</div>' +
+    '<ul class="opt">' + dOpts.map(function (o) { return '<li>' + insEsc(o) + '</li>'; }).join('') + '</ul>' +
+    '<div class="due"><b>언제까지</b>: ' + insEsc(dDue) + '</div>' +
+    '<div class="s">근거의 세기: ' + insEsc(dStr) + '</div>';
+
+  insEl('ins-nums').innerHTML = nums.map(function (m) {
+    var now = insNow(m.chk), extra = '';
+    if (now[0] !== m.p || now[1] !== m.c) extra += '<span class="sm bad">보고서와 다름: 화면이 센 값 ' + now[0] + ' → ' + now[1] + '건</span>';
+    if (insAlert(now[0], now[1]) && m.chk !== 'total' && m.chk !== 'open') extra += '<span class="sm warn">' + insEsc(insWarn(now[0], now[1])) + '</span>';
+    if (m.chk === 'open' && openAll.length) extra += '<span class="sm">최근 7일 안 · 파일 전체 미처리 ' + openAll.length + '건(가장 오래된 것 ' + insMd(oldestOpen) + ')은' + insEvLink('open') + '</span>';
+    return '<li>' + insEsc(m.t) + extra + '</li>';
+  }).join('');
+
+  insEl('ins-props').innerHTML = props.length ? props.slice(0, 3).map(function (pr) {
+    return '<li>' + insEsc(pr.t) + insEvLink(pr.ev) + '</li>';
+  }).join('') : '<li>근거 있는 제안 없음</li>';
+
+  insEl('ins-pre').innerHTML = pres.length ? pres.map(function (t) { return '<li>' + insEsc(t) + '</li>'; }).join('') : '<li>데이터 없음: 확인할 것이 없어요</li>';
+  insEl('ins-from').textContent = rep ? '위 한 장의 글은 ' + rep.from + '에서 그대로 가져왔어요(덧붙인 작은 숫자 경고·근거 카드 이음 빼고). ' + rep.by + '.' : '이번 주 보고서가 없어 insight 데이터로 채웠어요.';
+
+  // 사람이 정할 것
+  insEl('ins-todo').innerHTML = [
+    '경보 기준 "' + insMin + '건 이상이면서 두 배, 앞이 0건이면 ' + insMin + '건 이상은 신규"(가정)를 그대로 쓸까요? (4건으로 올리면 수료 ' + rc['수료'] + '건은 안 울려요)',
+    '기타로 적힌 수료 관련 문의 ' + (etc || []).length + '건을 수료로 볼까요? (보기: 그대로 기타 / 수료로 옮겨 다시 세기)',
+    '파일 전체 미처리 ' + openAll.length + '건(가장 오래된 것 ' + insMd(oldestOpen) + ')의 담당과 기한을 정할까요?',
+    '최신 시트를 다시 받아 ' + insMd(base) + ' 이후 처리 여부를 반영할까요?',
+    '수료 문의에 안내 문자를 미리 보낼지, 문의 때 답할지 정할까요? (보내기 전에는 mvp.html의 AI 보내기 전 확인을 쓸 수 있어요)'
+  ].map(function (t) { return '<li>' + insEsc(t) + '</li>'; }).join('');
+
+  insEl('ins-foot').textContent = '구간 규칙: 마지막 기록일(' + insMd(base) + ')부터 거꾸로 7일씩(최근 7일 ' + rLab + ', 앞 7일 ' + pLab + '). weekly.html·changes_1130.md와 같은 구간이에요. 갈래는 내용 글의 ":" 앞 말 그대로 세요. 출처: 폴더의 records.csv(읽기만 함), 문의 ' + insRec.length + '줄만 복사했고 사람을 알 수 있는 칸은 가져오지 않았어요.';
+})();
+</script>
+</body>
+</html>

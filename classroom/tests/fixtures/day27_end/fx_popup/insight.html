@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP 순위 인사이트</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mute:#5c5c5c;--line:#ccc;--card:#f6f6f8;--accent:#1d4ed8;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16161a;--fg:#ececec;--mute:#a8a8b0;--line:#3a3a42;--card:#202026;--accent:#8ab4ff;--warn:#f0b35a}}
+:root[data-theme="dark"]{--bg:#16161a;--fg:#ececec;--mute:#a8a8b0;--line:#3a3a42;--card:#202026;--accent:#8ab4ff;--warn:#f0b35a}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0 auto;background:var(--bg);color:var(--fg);font-family:sans-serif;line-height:1.55;padding:16px;max-width:760px;overflow-wrap:anywhere}
+h1{font-size:1.25rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:0 0 8px}
+h3{font-size:.95rem;margin:12px 0 4px}
+p{margin:6px 0}
+a{color:var(--accent)}
+.mute{color:var(--mute);font-size:.88rem}
+.sheet{border:2px solid var(--accent);border-radius:8px;padding:12px;margin:12px 0}
+.decide b.lead{color:var(--accent)}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:8px 0;font-size:.95rem}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.datewarn{color:var(--warn);font-size:.9rem;border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nums li,.props li{margin:4px 0}
+.nums .v{white-space:nowrap;font-weight:bold}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{border:1px solid var(--line);padding:5px 6px;text-align:left}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:14px 0}
+.row{margin:8px 0}
+.row>b{display:block;font-size:.85rem;color:var(--mute)}
+.from{font-size:.88rem;border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
+ul,ol{margin:4px 0;padding-left:20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.85rem;margin:3px 0}
+.bar i{display:block;height:10px;background:var(--accent);border-radius:2px}
+.bar i.old{background:var(--mute)}
+.warn{color:var(--warn)}
+.nodata{color:var(--warn)}
+.divider{margin:20px 0 4px;padding-top:10px;border-top:2px solid var(--line)}
+#check{font-size:.88rem;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}}
+</style>
+</head>
+<body>
+<h1>IP 순위 변동 인사이트</h1>
+<p class="mute">예시 캐릭터 스토어(가상) · 시험용 가상 데이터 · 쓰는 사람: 팝업 기획 팀장 · 원래 화면은 mvp.html (그대로 둠) · 둘째 판(12-01)</p>
+
+<!-- 맨 위 한 장: 정할 것 → 날짜 주의 → 숫자 → 제안 → 확인할 것 -->
+<section class="sheet decide">
+<b class="lead">이번 주 정할 것</b>
+<p>"이번 주 어느 IP에 먼저 연락하지?" 순위가 바뀐 IP는 가·다·마 세 곳이고, 근거는 점수표와 건수뿐이라 약해요(후기·공지 원문 없음, 사람 확인 전). 연락 순서는 팀장이 정해요.</p>
+<dl class="kv">
+<dt>질문</dt><dd>IP 가에 이번 주 먼저 연락할까?</dd>
+<dt>보기</dt><dd>ⓐ 품절 공지 5건을 열어 본 뒤 이번 주 가에 먼저 연락<br>ⓑ 한 주 더 보고 다음 주(12-08)에 다시 정함</dd>
+<dt>언제까지</dt><dd>12-04(금) (가정)</dd>
+<dt>근거의 세기</dt><dd>약함: 파일에서 센 숫자뿐, 후기·공지 원문 없음, 사람 확인 전</dd>
+</dl>
+<p class="datewarn">날짜 주의: 점수는 11-22 → 11-29(ip_scores.csv), 품절 공지 기록은 11-22 → 11-30(research.csv, changes_1130.md)에 센 것. 같은 조사인지 확인 전이에요.</p>
+
+<h3>숫자 (이전 → 지금)</h3>
+<ol class="nums">
+<li id="num1" data-ip="가" data-kind="total" data-old="21" data-cur="24">IP 가 보수 점수 <span class="v">21 → 24</span> (순위 공동2 → 1) <span class="mute">· 출처: ip_scores.csv 11-22·11-29 IP 가 줄, 파일에서 셈</span></li>
+<li id="num2" data-ip="가" data-kind="sold" data-old="2" data-cur="5">IP 가 품절 공지 <span class="v">2 → 5건</span> <span class="mute">· 출처: ip_scores.csv 같은 줄, research.csv 11-30 줄</span></li>
+<li id="num3" data-ip="다" data-kind="total" data-old="23" data-cur="19">IP 다 보수 점수 <span class="v">23 → 19</span> (가격 부담 4 → 2가 가장 큼) <span class="mute">· 출처: ip_scores.csv 11-22·11-29 IP 다 줄</span></li>
+</ol>
+
+<h3>제안</h3>
+<ol class="props">
+<li id="prop1">가에 연락하기 전에 품절 공지 5건을 사람이 열어 본다. <span class="mute">(근거: 숫자 ①②, <a href="#card-ga">근거 카드 1</a>)</span></li>
+<li id="prop2">다는 순서를 정하기 전에 가격 조건부터 묻는다. <span class="mute">(근거: 숫자 ③, <a href="#card-da">근거 카드 2</a>)</span></li>
+</ol>
+<p class="mute">셋째 줄은 채우지 않음: IP 마(+2)는 위 숫자 셋에 들지 않아 근거 숫자가 없어요. <a href="#card-ma">근거 카드 3</a>에는 남겨 뒀어요.</p>
+
+<h3>결정 전에 확인할 것</h3>
+<ul class="warn">
+<li>가 품절 공지 5건의 실제 내용과 링크 (근거 카드 1 ⑤)</li>
+<li>다 점수 칸 변경이 실제 가격·후기 변화인지, 채점 기준이 바뀐 것은 아닌지 (근거 카드 2 ⑤)</li>
+<li>점수 날짜 11-29와 공지 날짜 11-30이 같은 조사인지</li>
+</ul>
+<p id="topcheck" class="mute">맨 위 숫자 대조 중…</p>
+</section>
+
+<p class="divider mute">아래는 근거예요: <a href="#summary">순위 변동 요약</a> · <a href="#card-ga">근거 카드 1</a> · <a href="#card-da">2</a> · <a href="#card-ma">3</a> · <a href="#sums">숫자 맞춰 보기</a> · <a href="#todo">사람이 정할 것</a></p>
+
+<h2 id="summary">순위 변동 요약</h2>
+<p class="mute">점수 날짜 11-22 → 11-29 (ip_scores.csv). 보수 점수 = 숫자 칸 합(보류 칸 제외). 동점은 같은 순위로 표시 (가정).</p>
+<div class="tablewrap">
+<table>
+<tr><th>IP</th><th>지난주</th><th>이번 주</th><th>차이</th><th>순위</th></tr>
+<tr><td>가</td><td>21</td><td>24</td><td>+3</td><td>공동2 → 1</td></tr>
+<tr><td>다</td><td>23</td><td>19</td><td>-4</td><td>1 → 공동3</td></tr>
+<tr><td>마</td><td>17</td><td>19</td><td>+2</td><td>4 → 공동3</td></tr>
+<tr><td>라</td><td>21</td><td>21</td><td>0</td><td>공동2 → 2 (점수 그대로)</td></tr>
+<tr><td>나</td><td>16</td><td>16</td><td>0</td><td>5 → 5 (보류 2칸 그대로)</td></tr>
+</table>
+</div>
+
+<p class="mute"><b>기준 (가정, Claude가 정함):</b> ⓐ 순위가 바뀌면서 점수 차 ±2 이상 ⓑ 품절 공지가 3건 이상 늘면서 지난주의 두 배 이상. 근거 카드는 3장까지만 (내가 정함).</p>
+
+<!-- 근거 카드 1: 가 -->
+<section class="card" id="card-ga">
+<h2>근거 카드 1 · IP 가: 오름 (ⓐ 해당, ⓑ 해당)</h2>
+<div class="row"><b>① 사실</b>보수 점수 21 → 24(+3), 순위 공동2 → 1. 굿즈 판매력 4 → 5, 최근 화제 3 → 5. 후기 언급 12 → 15건, 품절 공지 2 → 5건.</div>
+<div class="row"><b>② 견줘서 얼마나</b>
+<div class="bar"><span>점수 지난주</span><i class="old" style="width:84px"></i>21</div>
+<div class="bar"><span>점수 이번 주</span><i style="width:96px"></i>24</div>
+지난주 대비 점수 +3(기준 ⓐ ±2 이상), 품절 공지 +3건이고 2배 이상(기준 ⓑ 3건 이상이면서 두 배, 5 ≥ 2×2). 경쟁 비교: <span class="nodata">데이터 없음: 경쟁 팝업의 같은 IP 진행 여부 표가 있으면 됨.</span></div>
+<div class="row"><b>③ 왜 그런지</b>근거: ip_scores.csv 2026-11-29 IP 가 줄(품절 공지 5, 후기 15), research.csv 11-30 "품절 공지 5건 바뀜" 줄. "수요가 올라 품절 공지가 늘었다"는 해석은 (가정). 붙이려던 후기·공지 두 개: <span class="nodata">데이터 없음: 후기·공지 한 건마다 날짜·요약·열어 볼 링크가 한 줄씩 있는 표가 있으면 됨.</span></div>
+<div class="row"><b>④ 고를 보기</b><ol>
+<li>이번 주 먼저 연락 (점수와 품절 공지가 같이 올랐으니)</li>
+<li>한 주 더 보고 연락 (한 주치 변화만 있음)</li>
+<li>품절 공지 내용부터 사람이 열어 확인한 뒤 정하기</li></ol></div>
+<div class="row"><b>⑤ 믿을 정도</b>출처: 파일에서 셈 / 사람 확인: 전<br>
+<span class="warn">결정 전에 확인할 것: 품절 공지 5건의 실제 내용과 링크(지금은 "예시 공지 모음(가상)" 문구뿐).</span></div>
+<p class="from">이 카드에서 나온 제안: <a href="#prop1">제안 1</a> (숫자 ①②)</p>
+</section>
+
+<!-- 근거 카드 2: 다 -->
+<section class="card" id="card-da">
+<h2>근거 카드 2 · IP 다: 내림 (ⓐ 해당)</h2>
+<div class="row"><b>① 사실</b>보수 점수 23 → 19(-4), 순위 1 → 공동3. 굿즈 판매력 4 → 3, 최근 화제 4 → 3, 가격 부담 4 → 2. 후기 언급 8 → 8건, 품절 공지 0 → 0건.</div>
+<div class="row"><b>② 견줘서 얼마나</b>
+<div class="bar"><span>점수 지난주</span><i class="old" style="width:92px"></i>23</div>
+<div class="bar"><span>점수 이번 주</span><i style="width:76px"></i>19</div>
+점수 -4(기준 ⓐ 해당), 가격 부담 칸이 -2로 가장 크게 내려감(-1 -1 -2 = -4). 경쟁 비교: <span class="nodata">데이터 없음: 경쟁 팝업의 같은 IP 진행 여부 표가 있으면 됨.</span></div>
+<div class="row"><b>③ 왜 그런지</b>근거: ip_scores.csv 11-22와 11-29의 IP 다 줄, changes_1130.md 2번 줄. "가격 불만이 늘었다"는 해석은 (가정). 점수가 왜 내렸는지 설명하는 후기·공지: <span class="nodata">데이터 없음: 가격·판매력에 관한 후기·공지 한 건마다 날짜·요약·링크가 있는 표가 있으면 됨.</span> 후기·공지 건수는 그대로(8, 0)라 건수로는 이유를 못 찾음.</div>
+<div class="row"><b>④ 고를 보기</b><ol>
+<li>연락 순서를 뒤로 미루기</li>
+<li>순서는 유지하고 가격 조건을 확인하는 연락부터 하기</li>
+<li>한 주 더 보고 다시 내리는지 확인</li></ol></div>
+<div class="row"><b>⑤ 믿을 정도</b>출처: 파일에서 셈 / 사람 확인: 전<br>
+<span class="warn">결정 전에 확인할 것: 점수 칸 변경이 실제 후기·가격 변화에서 온 것인지, 채점 기준이 바뀐 것은 아닌지.</span></div>
+<p class="from">이 카드에서 나온 제안: <a href="#prop2">제안 2</a> (숫자 ③)</p>
+</section>
+
+<!-- 근거 카드 3: 마 -->
+<section class="card" id="card-ma">
+<h2>근거 카드 3 · IP 마: 오름 (ⓐ 해당, ⓑ 미달)</h2>
+<div class="row"><b>① 사실</b>보수 점수 17 → 19(+2), 순위 4 → 공동3. 최근 화제 2 → 4. 후기 언급 8 → 8건, 품절 공지 0 → 1건.</div>
+<div class="row"><b>② 견줘서 얼마나</b>
+<div class="bar"><span>점수 지난주</span><i class="old" style="width:68px"></i>17</div>
+<div class="bar"><span>점수 이번 주</span><i style="width:76px"></i>19</div>
+점수 +2(기준 ⓐ 최소 ±2에 딱 걸림). 품절 공지 +1건이라 기준 ⓑ(3건 이상) 미달: 참고로만. 경쟁 비교: <span class="nodata">데이터 없음: 경쟁 팝업의 같은 IP 진행 여부 표가 있으면 됨.</span></div>
+<div class="row"><b>③ 왜 그런지</b>근거: ip_scores.csv IP 마 두 줄, changes_1130.md 3번 줄(화제 2 → 4). 화제가 오른 이유: <span class="nodata">데이터 없음: 화제가 된 계기를 보여 주는 후기·공지 표가 있으면 됨.</span> "다음 주에도 오르는지 지켜보자"는 changes_1130.md의 (가정) 한 줄을 따름.</div>
+<div class="row"><b>④ 고를 보기</b><ol>
+<li>이번 주 연락 후보에 넣기</li>
+<li>다음 주에도 오르는지 한 주 더 보기</li>
+<li>화제의 계기부터 확인한 뒤 정하기</li></ol></div>
+<div class="row"><b>⑤ 믿을 정도</b>출처: 파일에서 셈 / 사람 확인: 전<br>
+<span class="warn">결정 전에 확인할 것: 화제 칸 2 → 4가 일시적인 것인지(점수 차 +2는 기준 경계값이고 한 주치).</span></div>
+<p class="from">이 카드에서 나온 제안: 없음 (근거 숫자가 맨 위 숫자 셋에 들지 않음)</p>
+</section>
+
+<h2>참고</h2>
+<ul>
+<li>IP 라: 점수 21 그대로, 동점이 풀려 순위 숫자만 공동2 → 2. IP 나: 점수 16 그대로, 보류 2칸 그대로.</li>
+<li>참고: 마의 품절 공지 0 → 1은 1건이라 경보 아님(기준 ⓑ 미달).</li>
+<li>이번 주 바뀐 IP는 셋이라 3장 상한으로 뺀 카드는 없어요.</li>
+</ul>
+
+<h2 id="sums">숫자 맞춰 보기</h2>
+<div class="tablewrap">
+<table id="sumtable"><tr><th>종류</th><th>지난주 합</th><th>이번 주 합</th></tr></table>
+</div>
+<p id="check" class="mute">계산 중…</p>
+
+<h2 id="todo">사람이 정할 것</h2>
+<ol>
+<li>이번 주 먼저 연락할 IP와 순서 (가·다·마 중 누구, 또는 아무도 아님).</li>
+<li>순위 동점은 같은 순위로 볼지, 다른 기준으로 가를지.</li>
+<li>경보 기준 ⓐ(순위 변동 + 점수 차 ±2 이상), ⓑ(공지 3건 이상 + 두 배)를 그대로 쓸지.</li>
+<li>후기·공지 원문 표를 누가 채울지(없으면 카드의 "왜 그런지"는 계속 비어 있음).</li>
+<li>점수 날짜(11-29)와 공지 날짜(11-30)가 같은 조사인지 확인.</li>
+</ol>
+
+<script>
+function buildCheck(){
+  var rows=[
+    {ip:'가',old:[4,3,4,4,3,3],cur:[4,5,5,4,3,3],oldTotal:21,curTotal:24,oldReview:12,curReview:15,oldSold:2,curSold:5},
+    {ip:'나',old:[5,4,0,4,0,3],cur:[5,4,0,4,0,3],oldTotal:16,curTotal:16,oldReview:8,curReview:8,oldSold:1,curSold:1},
+    {ip:'다',old:[4,4,4,3,4,4],cur:[4,3,3,3,4,2],oldTotal:23,curTotal:19,oldReview:8,curReview:8,oldSold:0,curSold:0},
+    {ip:'라',old:[3,3,3,4,4,4],cur:[3,3,3,4,4,4],oldTotal:21,curTotal:21,oldReview:8,curReview:8,oldSold:0,curSold:0},
+    {ip:'마',old:[3,2,3,3,3,3],cur:[3,4,3,3,3,3],oldTotal:17,curTotal:19,oldReview:8,curReview:8,oldSold:0,curSold:1}
+  ];
+  function sum(list){var s=0;for(var i=0;i<list.length;i++){s+=list[i];}return s;}
+  var ok=true,badIp=[];
+  var t={oT:0,cT:0,oR:0,cR:0,oS:0,cS:0};
+  rows.forEach(function(r){
+    if(sum(r.old)!==r.oldTotal||sum(r.cur)!==r.curTotal){ok=false;badIp.push(r.ip);}
+    t.oT+=r.oldTotal;t.cT+=r.curTotal;t.oR+=r.oldReview;t.cR+=r.curReview;t.oS+=r.oldSold;t.cS+=r.curSold;
+  });
+  var tb=document.getElementById('sumtable');
+  [['보수 점수 합(5개 IP)',t.oT,t.cT],['후기 언급 수 합',t.oR,t.cR],['품절 공지 수 합',t.oS,t.cS]].forEach(function(x){
+    var tr=document.createElement('tr');
+    x.forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+    tb.appendChild(tr);
+  });
+  var el=document.getElementById('check');
+  el.textContent=(ok?'계산이 맞음(사실 확인은 아님): 여섯 기준 칸의 합이 IP 5개 모두 보수 점수 칸과 같아요. ':'맞지 않음: '+badIp.join(', ')+' ')+
+    '점수 합 '+t.oT+' → '+t.cT+', 후기 '+t.oR+' → '+t.cR+', 품절 공지 '+t.oS+' → '+t.cS+'. (보류 칸은 합에서 뺌, 위 값은 ip_scores.csv에서 옮긴 것)';
+  var items=document.querySelectorAll('.nums li'),miss=[];
+  for(var k=0;k<items.length;k++){
+    var d=items[k].dataset,r=null;
+    rows.forEach(function(x){if(x.ip===d.ip){r=x;}});
+    var o=d.kind==='sold'?r.oldSold:r.oldTotal,c=d.kind==='sold'?r.curSold:r.curTotal;
+    if(String(o)!==d.old||String(c)!==d.cur){miss.push(k+1);}
+  }
+  document.getElementById('topcheck').textContent=miss.length?'맨 위 숫자 '+miss.join(', ')+'번이 점수표와 다름: 고친 뒤 보세요.':'계산이 맞음(사실 확인은 아님): 맨 위 숫자 '+items.length+'개가 아래 점수표 값과 같아요.';
+}
+buildCheck();
+</script>
+</body>
+</html>

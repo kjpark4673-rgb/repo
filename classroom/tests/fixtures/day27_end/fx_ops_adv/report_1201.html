@@ -1,0 +1,98 @@
+<title>팀장 보고 12/1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, 팀장에게 내는 한 장 보고
+   IDEA 회의 전에 책상에 올리는 결재 메모 한 장: 질문이 맨 위, 근거는 아래
+   PICTURE 이전 → 지금 막대 세 줄(숫자 칸)
+   COLOUR 돌색 바탕, 검정 글자, 벽돌색 강조, 흰 판; 밤에는 짙은 갈색
+   TYPE Noto Sans KR 900 + Noto Sans KR
+   LAYOUT 한 단, 폰과 노트북 모두 위에서 아래로 */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#22201d);--ink:light-dark(#141210,#eeebe6);--muted:light-dark(#5b5650,#b3ada5);--line:light-dark(#d3cec7,#3a3631);--brick:light-dark(#c8371e,#ff6a4d);--old:light-dark(#b9b3ab,#5d5852)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.co{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.dates{font-size:14px;color:var(--muted);margin:0 0 18px}
+.ask{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--brick);padding:20px clamp(16px,4vw,28px);margin-bottom:28px}
+.ask .k{font-size:14px;font-weight:700;color:var(--brick);margin:0}
+.ask h1{font-size:clamp(28px,7vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:900;margin:6px 0 16px;word-break:keep-all}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0 0 10px}
+.opt b{font-size:20px;color:var(--brick);line-height:1.4}
+.opt p{margin:0}
+.opt small{display:block;font-size:13px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px 20px;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px}
+.meta span{color:var(--muted)}
+h2{font-size:22px;letter-spacing:-.01em;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.num{padding:12px 0;border-bottom:1px solid var(--line)}
+.num .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:700}
+.num .v{white-space:nowrap;font-size:20px}
+.num .v em{font-style:normal;color:var(--brick)}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
+.bar i{display:block;height:12px;background:var(--old)}
+.bar.now i{background:var(--brick)}
+.src{font-size:13px;color:var(--muted);margin:6px 0 0}
+ol{margin:0;padding-left:1.4em}
+ol li{margin-bottom:10px}
+.who{display:block;font-size:14px;color:var(--muted)}
+.tag{font-size:13px;font-weight:700;color:var(--brick);white-space:nowrap}
+.foot{margin-top:28px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.foot p{margin:0 0 4px}
+</style>
+
+<div class="wrap">
+  <p class="co">예시 교육센터(가상) · 팀장님께 드리는 보고 12/1</p>
+  <p class="dates">견준 날짜: 2026-11-24 → 2026-11-30 · 재료 changes_1130.md</p>
+
+  <section class="ask">
+    <p class="k">이번 주 정할 것</p>
+    <h1>미처리 문의 5건 가운데 무엇부터 답할까요?</h1>
+    <div class="opt"><b>ⓐ</b><p>수료 문의 3건부터: 수료증 발급 일정·수료 기준 안내 문자를 먼저 준비해 한 번에 답한다<small>changes_1130.md 2번 한 마디 (가정)</small></p></div>
+    <div class="opt"><b>ⓑ</b><p>들어온 날짜 순서대로: 가장 오래된 11/25 문의(환불·수료)부터 담당자를 정해 차례로 답한다<small>changes_1130.md 3번 한 마디 (가정)</small></p></div>
+    <div class="meta">
+      <div><span>언제까지</span><br>12/4(금) (가정: 가장 오래된 미처리가 11/25)</div>
+      <div><span>근거의 세기</span><br>사람이 확인함 (숫자 3줄 모두 "맞음")</div>
+    </div>
+  </section>
+
+  <h2>숫자</h2>
+  <div class="num">
+    <div class="t"><span>1. 문의 수</span><span class="v">10건 → <em>7건</em></span></div>
+    <div class="bar"><span>11/15~</span><i style="width:100%"></i></div>
+    <div class="bar now"><span>11/22~</span><i style="width:70%"></i></div>
+    <p class="src">records.csv (changes_1130.md 1번) · 파일에서 셈, 사람 확인 했음</p>
+  </div>
+  <div class="num">
+    <div class="t"><span>2. 수료 문의 (NEW)</span><span class="v">0건 → <em>3건</em></span></div>
+    <div class="bar"><span>11/15~</span><i style="width:0"></i></div>
+    <div class="bar now"><span>11/22~</span><i style="width:30%"></i></div>
+    <p class="src">11/25·11/26·11/27, 전부 미처리 · records.csv (changes_1130.md 2번) · 파일에서 셈, 사람 확인 했음</p>
+  </div>
+  <div class="num">
+    <div class="t"><span>3. 미처리 문의</span><span class="v">3건 → <em>5건</em></span></div>
+    <div class="bar"><span>11/15~</span><i style="width:30%"></i></div>
+    <div class="bar now"><span>11/22~</span><i style="width:50%"></i></div>
+    <p class="src">수료 3·환불 2, 가장 오래된 것 11/25 · records.csv (changes_1130.md 3번) · 파일에서 셈, 사람 확인 했음</p>
+  </div>
+
+  <h2>제안</h2>
+  <ol>
+    <li>수료증 발급 일정·수료 기준 안내 문자 초안을 만든다 <span class="tag">(고객 글)</span><span class="who">근거: 숫자 2 · 이번 주: 운영 담당</span></li>
+    <li>미처리 5건에 담당자를 정해 오래된 것부터 답한다<span class="who">근거: 숫자 3 · 이번 주: 팀장님(배정)·운영 담당</span></li>
+    <li>주간 보고에서 문의를 건수보다 종류별로 본다<span class="who">근거: 숫자 1 · 이번 주: 운영 담당</span></li>
+  </ol>
+
+  <h2>결정 전에 확인할 것</h2>
+  <ol>
+    <li>11/17 "기타: 수료증 발급 일정 문의" 1건이 수료 문의와 같은 종류인지<span class="who">records.csv 11/17 문의 줄을 열어 봄 · 확인 전</span></li>
+    <li>앞 기간 미처리 3건(11/19 수강 변경·11/20 환불·11/21 수강 변경)이 지금도 미처리인지<span class="who">records.csv 상태 칸을 열어 봄 · 확인 전</span></li>
+  </ol>
+
+  <div class="foot">
+    <p>초안: Claude · 고른 사람: Claude</p>
+    <p>출처 확인: 숫자 3줄은 사람이 확인함(맞음 3줄), 확인할 것 2줄은 확인 전</p>
+  </div>
+</div>
