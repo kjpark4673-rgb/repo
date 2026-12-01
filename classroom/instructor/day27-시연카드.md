@@ -1,7 +1,7 @@
 # Day 27 강사 시연 카드 (12/1 화, 27회차 · "팀장 보고 한 장 · 홍보 글을 확인하고 한 줄 남기기")
 
 > 학생용 자료가 아닙니다. 공개 저장소라 학생 이름, 드라이브 식별자는 적지 않습니다.
-> 학생용 가이드: [발행 링크는 HANDOFF 7-55] (아티팩트 이름 "Day 27 · 팀장 보고 한 장"). 새 링크라 비공개로 올라가요. **Share에서 "링크가 있는 사람"으로 바꿔야 학생이 엽니다.**
+> 학생용 가이드: https://claude.ai/artifact/2C8enh4mychrU9CnseFQef (아티팩트 이름 "Day 27 · 팀장 보고 한 장"). 새 링크라 비공개로 올라가요. **Share에서 "링크가 있는 사람"으로 바꿔야 학생이 엽니다.**
 > **아침에 보여 줄 링크:** ① 이 가이드 ② 반 시트(강사님이 만든 구글 시트) ③ 용어 사전 https://claude.ai/artifact/EFCtEa6VMwL22xNHEPqHBm (12/1 새벽 Version 31, Day 26까지) ④ 다음 주 큐시트 https://claude.ai/artifact/BwJXC68e4SYToULUV24Yj9 (12/1 줄을 채움, 비공개)
 > 예상 대화와 수강생 눈 검토는 `day27-모의수업.md`, 시험 결과는 `classroom/tests/day27-test-results.md`, 빌더는 `classroom/tools/build_day27.py`, 계획은 `2주-완료기준.md` 1-8절.
 
