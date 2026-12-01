@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이번 주 바뀐 것</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mute:#6b6b70;--line:#e2e2e6;--accent:#5f0080;--card:#f6f3f8;--warn:#fff4d6;--warnfg:#5c4300}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#f2f2f4;--mute:#a0a0a8;--line:#333338;--accent:#d9a3ee;--card:#222226;--warn:#3a3016;--warnfg:#f3deaa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:16px;max-width:720px;margin-inline:auto;overflow-wrap:anywhere}
+h1{font-size:22px;margin:0 0 4px;color:var(--accent)}
+h2{font-size:18px;margin:26px 0 8px;color:var(--accent)}
+.sub,.note{font-size:13px;color:var(--mute);margin:4px 0}
+.concl{background:var(--warn);color:var(--warnfg);border-radius:8px;padding:10px 12px;font-weight:700;margin:12px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;min-width:520px;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.12);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr[hidden]{display:none}
+a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<h1>이번 주 바뀐 것</h1>
+<p class="sub">컬리 새벽배송 경쟁 5곳 · 지난 조사일 2026-11-22 → 오늘 조사일 2026-11-29 · 출처: research.csv, run_log.md · 지난 판: <a href="weekly_v1.html">weekly_v1.html</a></p>
+<div class="concl">두 번째 조사: NEW 2 · 바뀜 0 · 같음 3 · 사라짐 0 · 확인 필요 10. 가장 큰 소식은 홈플러스가 상품 수급 차질로 11/26부터 온라인 배송을 멈춘 것(2026-11-24, 검색 요약). 지난 출처 링크 8개가 이번에 하나도 안 열려 대부분 "확인 필요"예요.</div>
+<h2>Top 5 바뀐 것</h2>
+<p class="note">NEW를 먼저, 그다음 지난번과 내용이 달라 보이는 확인 필요 순. 값은 모두 검색 요약이라 원문 확인이 필요해요.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>무엇이</th><th>이전 → 지금</th><th>출처 링크</th><th>조사일</th></tr></thead><tbody>
+<tr><td>1</td><td>홈플러스 · 기사·보도자료 (NEW)</td><td>합배송 이용 고객 4명 중 1명, 합배송 늘릴 준비 → 상품 수급 차질로 11/26부터 온라인 배송 중단, 재개 날짜 미정(2026-11-24)</td><td><a href="https://www.g-enews.com/article/Distribution/2026/11/202611241321281964056c162803_1" rel="noopener">출처</a></td><td>2026-11-29</td></tr>
+<tr><td>2</td><td>쿠팡 로켓프레시 · 기사·보도자료 (NEW)</td><td>로켓나우 일본 배달비 0엔 → 3분기 실적 발표에서 로켓프레시 취급 물량이 쿠팡 상품 판매 전체보다 두 배 넘게 빨리 늘었다고 설명(2026-11-29)</td><td><a href="https://www.ajunews.com/view/20261129145350754" rel="noopener">출처</a></td><td>2026-11-29</td></tr>
+<tr><td>3</td><td>SSG닷컴 · 기사·보도자료 (확인 필요)</td><td>2시간 배송 전국 33곳 → 제주 3개 점포로 확대, 연내 55곳 계획(소식 날짜 못 찾음)</td><td><a href="https://sateconomy.co.kr/news/view/1065595208263423" rel="noopener">출처</a></td><td>2026-11-29</td></tr>
+<tr><td>4</td><td>SSG닷컴 · 캠페인·프로모션 (확인 필요)</td><td>쓱 장보기 페스타(2만원 무료배송) → 2026 쓱데이 10/30~11/8, 최대 12% 쿠폰(지난 소식은 다시 못 찾음)</td><td><a href="https://www.ssg.com/hub/ssgday-2026-info" rel="noopener">출처</a></td><td>2026-11-29</td></tr>
+<tr><td>5</td><td>홈플러스 · 캠페인·프로모션 (확인 필요)</td><td>BLACK 홈플런 11/6~11/12 → 못 찾음(출처 링크가 있는 행사 소식 없음)</td><td>출처 못 찾음</td><td>2026-11-29</td></tr>
+</tbody></table></div>
+<h2>전체 줄 표 (오늘 조사일)</h2>
+<div class="bar" id="bar"><button type="button" data-f="전체">전체 15</button><button type="button" data-f="NEW">NEW 2</button><button type="button" data-f="바뀜">바뀜 0</button><button type="button" data-f="사라짐">사라짐 0</button><button type="button" data-f="같음">같음 3</button><button type="button" data-f="확인 필요">확인 필요 10</button></div>
+<div class="scroll"><table><thead><tr><th>이름</th><th>항목</th><th>값</th><th>출처 링크</th><th>조사일</th><th>상태</th></tr></thead><tbody id="rows">
+<tr data-s="같음"><td>쿠팡 로켓프레시</td><td>신제품</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>같음</td></tr>
+<tr data-s="확인 필요"><td>쿠팡 로켓프레시</td><td>캠페인·프로모션</td><td>와우 멤버스데이 11/2~11/8 회원 전용 할인(로켓프레시 신선식품 포함), 소식 날짜 2026-11-04 (검색 요약)</td><td><a href="https://www.insight.co.kr/news/580171" rel="noopener">출처</a></td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="NEW"><td>쿠팡 로켓프레시</td><td>기사·보도자료</td><td>3분기 실적 발표에서 '로켓프레시 취급 물량이 쿠팡 상품 판매 전체보다 두 배 넘게 빨리 늘었다'고 설명(대형마트 장보기 배송 경쟁 기사), 소식 날짜 2026-11-29 (검색 요약)</td><td><a href="https://www.ajunews.com/view/20261129145350754" rel="noopener">출처</a></td><td>2026-11-29</td><td>NEW</td></tr>
+<tr data-s="확인 필요"><td>오아시스마켓</td><td>신제품</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>오아시스마켓</td><td>캠페인·프로모션</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>오아시스마켓</td><td>기사·보도자료</td><td>3분기 영업이익 65억 2000만원, 전년 대비 143% 증가, 매출은 10% 감소, 소식 날짜 2026-11-13 (검색 요약)</td><td><a href="https://zdnet.co.kr/view/?no=20261113151018" rel="noopener">출처</a></td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>SSG닷컴</td><td>신제품</td><td>유료 멤버십 쓱세븐클럽 출시, 소식 날짜 2025-12-09 (30일 넘음) (검색 요약)</td><td><a href="https://www.khan.co.kr/article/202512091610001/" rel="noopener">출처</a></td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>SSG닷컴</td><td>캠페인·프로모션</td><td>2026 쓱데이 10/30~11/8, 최대 12% 쿠폰·장보기 지원금 최대 3만원, 소식 날짜 못 찾음 (검색 요약)</td><td><a href="https://www.ssg.com/hub/ssgday-2026-info" rel="noopener">출처</a></td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>SSG닷컴</td><td>기사·보도자료</td><td>이마트 점포 기반 '2시간 배송'을 제주 3개 점포로 확대('지난 20일부터'), 연내 55곳 계획, 소식 날짜 못 찾음 (검색 요약)</td><td><a href="https://sateconomy.co.kr/news/view/1065595208263423" rel="noopener">출처</a></td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>네이버 N배송</td><td>신제품</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="확인 필요"><td>네이버 N배송</td><td>캠페인·프로모션</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="같음"><td>네이버 N배송</td><td>기사·보도자료</td><td>새벽배송을 11월 말부터 멤버십 전용으로 전환, 비회원은 내일배송, 소식 날짜 2026-09-07 (30일 넘음) (검색 요약)</td><td><a href="https://www.ceoscoredaily.com/page/view/2026090714101692649" rel="noopener">출처</a></td><td>2026-11-29</td><td>같음</td></tr>
+<tr data-s="같음"><td>홈플러스</td><td>신제품</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>같음</td></tr>
+<tr data-s="확인 필요"><td>홈플러스</td><td>캠페인·프로모션</td><td>못 찾음</td><td>출처 못 찾음</td><td>2026-11-29</td><td>확인 필요</td></tr>
+<tr data-s="NEW"><td>홈플러스</td><td>기사·보도자료</td><td>상품 수급 차질로 11/26부터 온라인 배송 중단, 이후 예약 주문은 자동 취소·환불, 재개 날짜 미정, 소식 날짜 2026-11-24 (검색 요약)</td><td><a href="https://www.g-enews.com/article/Distribution/2026/11/202611241321281964056c162803_1" rel="noopener">출처</a></td><td>2026-11-29</td><td>NEW</td></tr>
+</tbody></table></div>
+<h2>팩트체크</h2>
+<div class="scroll"><table><thead><tr><th>확인</th><th>결과</th><th>계산·근거 (조사일 2026-11-29)</th></tr></thead><tbody>
+<tr><td>중복 줄 수</td><td>0</td><td>오늘 15줄 − 서로 다른 (조사일, 이름, 항목) 15개 = 0. 오늘 조사일 줄은 이번에 처음 더함</td></tr>
+<tr><td>다시 센 줄 수</td><td>15</td><td>5곳 × 3항목 = 15, 상태 합 NEW 2 + 바뀜 0 + 같음 3 + 사라짐 0 + 확인 필요 10 = 15, run_log.md 더한 줄 15</td></tr>
+<tr><td>지난 출처 다시 열기</td><td>0 / 8 열림</td><td>지난 링크 8개 모두 이번 환경에서 접속이 막힘. 안 열린 것만으로 사라짐이라고 하지 않음</td></tr>
+<tr><td>지난번보다 두 배 넘게 바뀐 숫자</td><td>없음</td><td>같은 출처에서 값이 달라진 줄(바뀜)이 0. 오아시스마켓 영업이익은 65억 → 65억 2000만원(출처가 바뀌어 확인 필요)</td></tr>
+<tr><td>못 찾음 수</td><td>값 7 · 출처 링크 7</td><td>값이 "못 찾음"인 줄 7개(지난번 2개)</td></tr>
+<tr><td>확인 필요 수</td><td>10</td><td>출처 바뀜 5(쿠팡 캠페인, 오아시스 기사, SSG 신제품·캠페인·기사), 값↔못 찾음 5(오아시스 신제품·캠페인, 네이버 신제품·캠페인, 홈플러스 캠페인)</td></tr>
+<tr><td>(30일 넘음) 줄 수</td><td>2</td><td>SSG 신제품, 네이버 기사</td></tr>
+</tbody></table></div>
+<h2>자동 여부</h2>
+<p>수동 1회 실행(2026-11-29 16:23). 자동 예약 없음.</p>
+<p class="note"><a href="loop.html">내 루프로 돌아가기</a></p>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var body=document.getElementById('rows');
+  function show(f){
+    var rs=body.rows,i;
+    for(i=0;i<rs.length;i++){rs[i].hidden=!(f==='전체'||rs[i].getAttribute('data-s')===f);}
+    var bs=bar.querySelectorAll('button');
+    for(i=0;i<bs.length;i++){bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-f')===f?'true':'false');}
+  }
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(b){show(b.getAttribute('data-f'));}
+  });
+  show('전체');
+})();
+</script>
+</body>
+</html>

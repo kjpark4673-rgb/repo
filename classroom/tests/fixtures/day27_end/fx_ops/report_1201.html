@@ -1,0 +1,119 @@
+<title>팀장 보고 12/1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a one-page status report to a team lead
+   IDEA a transit-board notice: the one question on a green board, figures ruled below
+   PICTURE before → after bars for the three counts
+   COLOUR deep green #00463c ground on top, white, lime-white #e6f5c8, coral #ff6f59 for unresolved
+   TYPE Inter Tight 700 for figures + Noto Sans KR
+   LAYOUT question across the top band, then numbers / proposals / checks stacked; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#14201d,#e8efec);--mute:light-dark(#4d5c58,#a9b8b3);--line:light-dark(#d5ded9,#2a3a35);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bar:light-dark(#00463c,#7fd3b8);--barold:light-dark(#b9c9c3,#3d524b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+.top{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.co{font-weight:700;font-size:15px;color:var(--lime);margin:0}
+.dates{font-size:14px;color:#cfe3dc;margin:4px 0 18px}
+.lab{font-size:15px;color:var(--lime);margin:0 0 4px}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.2;letter-spacing:-.02em;margin:0 0 20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 18px;padding:0;list-style:none}
+.opts li{background:rgba(255,255,255,.08);border:1px solid rgba(230,245,200,.35);border-radius:8px;padding:12px 14px}
+.opts b{color:var(--lime);margin-right:6px}
+.opts small{display:block;color:#cfe3dc;font-size:13px;margin-top:4px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;font-size:15px;margin:0}
+.meta dt{color:var(--lime);font-size:13px}
+.meta dd{margin:0}
+.warn{color:#ffd3cb}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.rt{font-weight:700}
+.fig{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:24px;white-space:nowrap}
+.fig .arr{color:var(--mute);font-weight:400;margin:0 4px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.bar i{display:block;height:10px;border-radius:2px;background:var(--barold)}
+.bar.now i{background:var(--bar)}
+.src{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;background:color-mix(in srgb,var(--coral) 22%,transparent);color:light-dark(#9a2b1a,#ffb3a6)}
+.ok{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 6px;background:light-dark(#e6f5c8,#1d3a2f);color:light-dark(#00463c,#bfe8d6)}
+ol{margin:0;padding-left:1.3em}
+ol li{padding:10px 0;border-top:1px solid var(--line)}
+ol li:first-child{border-top:0}
+.who{font-size:14px;color:var(--mute)}
+.cust{font-size:13px;font-weight:700;color:light-dark(#00463c,#9fe0c8)}
+.foot{font-size:14px;color:var(--mute);border-top:2px solid var(--green)}
+.foot p{margin:4px 0}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <p class="co">예시 교육센터(가상) · 팀장 보고 12/1</p>
+    <p class="dates">견준 날짜: 지난 조사일 2026-11-24 → 오늘 조사일 2026-11-30 (앞 7일 11/15~11/21 → 최근 7일 11/22~11/28)</p>
+    <p class="lab">이번 주 정할 것</p>
+    <h1>팀장님, 수료 위험 인원 상담을 누가 맡을까요?</h1>
+    <ul class="opts">
+      <li><b>ⓐ</b>미처리 문의처럼 담당자 한 명에게 넘겨, 오래된 것부터 한 명씩 답한다.<small>changes_1130.md 2번 보기 ⓐ</small></li>
+      <li><b>ⓑ</b>수료 질문은 공통 안내 글 하나로 먼저 한 번에 답하고, 남는 질문만 상담한다.<small>changes_1130.md 2번 보기 ⓑ</small></li>
+    </ul>
+    <dl class="meta">
+      <div><dt>언제까지</dt><dd>12/4(금)까지 (가정: 수료 미처리 문의가 11/25부터 쌓여 있어 이번 주 안에)</dd></div>
+      <div><dt>근거의 세기</dt><dd>숫자는 사람이 확인함 · <span class="warn">수료 위험 인원이 몇 명인지는 데이터 없음(확인 전)</span></dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>숫자</h2>
+    <div class="row">
+      <div class="rh"><span class="rt">1. 문의 수</span><span class="fig">10<span class="arr">→</span>7건</span></div>
+      <div class="bars"><div class="bar"><span>지난주</span><i style="width:100%"></i></div><div class="bar now"><span>이번 주</span><i style="width:70%"></i></div></div>
+      <div class="src">수강 변경 3→0, 수료 0→3 · records.csv, 파일에서 셈 · <span class="ok">사람 확인 했음(맞음)</span></div>
+    </div>
+    <div class="row">
+      <div class="rh"><span class="rt">2. 미처리 문의</span><span class="fig">3<span class="arr">→</span>5건</span></div>
+      <div class="bars"><div class="bar"><span>지난주</span><i style="width:30%"></i></div><div class="bar now"><span>이번 주</span><i style="width:50%"></i></div></div>
+      <div class="src">이번 5건은 환불 2·수료 3 · records.csv, 파일에서 셈 · <span class="ok">사람 확인 했음(맞음)</span></div>
+    </div>
+    <div class="row">
+      <div class="rh"><span class="rt"><span class="tag">확인 필요</span>3. 수료 문의 (새 종류)</span><span class="fig">0<span class="arr">→</span>3건</span></div>
+      <div class="bars"><div class="bar"><span>지난주</span><i style="width:0"></i></div><div class="bar now"><span>이번 주</span><i style="width:30%"></i></div></div>
+      <div class="src">records.csv, 파일에서 셈 · <span class="ok">사람 확인 했음(맞음, 시트에서 다시 세어 봄)</span> · 11/17 "기타" 1건이 같은 종류인지는 확인 전</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>제안</h2>
+    <ol>
+      <li>미처리 5건(11/25~11/28)을 오래된 것부터 담당자에게 넘긴다.<div class="who">근거: 숫자 2 · 이번 주: [운영 담당]</div></li>
+      <li>수료증 발급 날짜·방법·수료 기준을 묻는 수료 질문 3건에 답할 안내 글 하나를 준비하고, 보내기 전에 AI 버튼으로 확인한다. <span class="cust">(고객 글)</span><div class="who">근거: 숫자 2·3 · 이번 주: [운영 담당]</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>결정 전에 확인할 것</h2>
+    <ol>
+      <li>"수료"와 "기타"를 나누는 기준이 바뀌었는지<div class="who">구글 시트 원본의 구분 칸과 records.csv 11/17 가명4 줄을 열어 본다.</div></li>
+      <li>수료 위험 인원 수: 데이터 없음<div class="who">폴더에 수강생별 출석률과 수료 기준 표가 없음. 구글 시트 원본의 출결 기록과 수료 기준 안내를 열어 본다 (가정).</div></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>초안: Claude · 고른 사람: 나(정할 질문) / Claude(숫자·제안·확인할 것)</p>
+    <p>출처 확인: 숫자 1~3은 사람이 출처를 열어 확인함(11/30). 확인할 것 1·2는 확인 전.</p>
+    <p>수업용 예시 데이터(가상 회사·가명)</p>
+  </div>
+</footer>

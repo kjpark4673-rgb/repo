@@ -1,0 +1,96 @@
+<title>컬리 주간 보고 12/1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 팀장에게 내는 한 장 보고
+   IDEA 약 상자 라벨처럼 칸이 나뉜 결재 한 장
+   PICTURE 맨 위 "이번 주 정할 것" 큰 질문과 보기 두 칸
+   COLOUR white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d
+   TYPE Noto Sans KR 800 + Noto Sans KR
+   LAYOUT 한 줄 세로 흐름, 넓으면 숫자·제안이 두 칸 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111111,#eef5f1);--sub:light-dark(#4a4f4c,#a9bcb2);--green:light-dark(#00a86b,#2fd496);--pink:light-dark(#ffd6e0,#3a1d26);--line:light-dark(#d9dedb,#1f3a2e);--card:light-dark(#f4faf7,#0a2219)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+.top{background:var(--green);color:#04140d;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.co{font-size:15px;font-weight:600;margin:0 0 4px}
+.top h1{font-size:clamp(26px,6vw,42px);line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:6px 0 18px;overflow-wrap:anywhere}
+.lab{font-size:14px;font-weight:600;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:0 0 14px}
+.opt{background:#ffffff;color:#111;padding:14px 16px;border-radius:6px}
+.opt b{font-size:20px;margin-right:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+.tag{display:inline-block;background:var(--pink);color:var(--ink);font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.top .tag{background:#ffd6e0;color:#111}
+h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:760px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ol{margin:0;padding-left:1.3em}
+li{margin-bottom:12px}
+li:last-child{margin-bottom:0}
+.src{display:block;font-size:14px;color:var(--sub)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+a{color:var(--green);overflow-wrap:anywhere}
+.foot{font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+.foot p{margin:4px 0}
+</style>
+
+<header class="band top">
+<div class="wrap">
+<p class="co">컬리 · 주간 보고 12/1 · 팀장님께</p>
+<p class="lab">이번 주 정할 것</p>
+<h1>홈플러스 온라인 배송 중단에 맞춰, 이번 주 "처음 장보기 하는 분" 안내를 올릴까요, 2주 숫자를 본 뒤 정할까요?</h1>
+<div class="opts">
+<div class="opt"><b>ⓐ</b>경쟁사 이름 없이 "처음 장보기 하는 분" 안내(첫 주문 가이드·장바구니 쉽게 담기)를 앱 첫 화면에 올려 보기</div>
+<div class="opt"><b>ⓑ</b>당장 움직이지 않고 2주 동안 신규 가입·첫 주문 수가 평소와 다른지 숫자로 보고 정하기</div>
+</div>
+<div class="meta">
+<span>언제까지: <b>12/4(금)</b> (가정: 이번 주 안)</span>
+<span>근거의 세기: <span class="tag">확인 전</span> 기사 검색 요약</span>
+</div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<p class="src" style="margin:0 0 20px">견준 날짜: 2026-11-22 → 2026-11-29 (재료: changes_1130.md)</p>
+<div class="grid">
+<section>
+<h2>숫자</h2>
+<ol>
+<li>홈플러스 온라인 배송: 운영 → <b>11/26부터 중단</b>, 재개 날짜 미정 (소식 2026-11-24)<span class="src">g-enews 기사 · 검색 요약 · <span class="tag">사람 확인 전</span></span></li>
+<li>쿠팡 로켓프레시 취급 물량: 이전 데이터 없음 → "쿠팡 상품 판매 전체보다 <b>두 배 넘게</b> 빨리 늘었다"(실적 설명을 기사가 옮김, 2026-11-29)<span class="src">아주경제 기사 · 검색 요약 · <span class="tag">사람 확인 전</span></span></li>
+<li>리서치 "확인 필요" 줄: 0줄(11/22) → <b>10줄</b>(11/29, 15줄 중)<span class="src">research.csv 상태 칸 · 파일에서 셈 · <span class="tag">사람 확인 전</span></span></li>
+</ol>
+</section>
+<section>
+<h2>제안</h2>
+<ol>
+<li>신규 가입·첫 주문 수를 지난 2주와 견줄 표 만들기<span class="src">근거 ① · 이번 주: 데이터 분석 담당</span></li>
+<li>경쟁사 이름 없이 "처음 장보기 하는 분" 안내 초안을 쓰고 AI 버튼으로 확인 (올리는 것은 정해진 뒤 사람이)<span class="src">근거 ① · 이번 주: 콘텐츠 담당 · (고객 글)</span></li>
+<li>신선식품 주문 수·재구매율을 지난달 같은 주와 견주기<span class="src">근거 ② · 이번 주: 데이터 분석 담당</span></li>
+</ol>
+</section>
+</div>
+
+<section class="box" style="margin-top:28px">
+<h2>결정 전에 확인할 것</h2>
+<ol>
+<li>홈플러스 배송 중단(① 확인 전): <a href="https://www.g-enews.com/article/Distribution/2026/11/202611241321281964056c162803_1">g-enews 기사</a>를 열어 중단 날짜·재개 여부 보기</li>
+<li>쿠팡 로켓프레시 물량(② 확인 전): <a href="https://www.ajunews.com/view/20261129145350754">아주경제 기사</a>를 열고, 쿠팡 3분기 실적 자료 원문에 같은 말이 있는지 보기</li>
+<li>SSG닷컴 2시간 배송 연내 55곳: <a href="https://sateconomy.co.kr/news/view/1065595208263423">이번 기사</a> 날짜를 보고 <a href="https://www.insight.co.kr/news/575827">지난 33곳 기사</a>와 같은 계획인지 견주기</li>
+</ol>
+</section>
+</div>
+</main>
+
+<footer class="band foot">
+<div class="wrap">
+<p>초안: Claude · 고른 사람: Claude (꼭 묻고 싶은 것: 적지 않음)</p>
+<p>출처 확인: 사람이 아직 다 확인하지 않음 (모두 검색 요약 또는 파일에서 셈)</p>
+</div>
+</footer>
