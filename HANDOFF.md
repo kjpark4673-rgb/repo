@@ -1535,3 +1535,13 @@ prototype.html이 없으면 네가 먼저 만들고 이어서 해줘. 되묻지 
 Aside 설치 결과는 내가 이 창에서 알려 줄게(없으면 수요일 창에서). 클릭 질문은 강사님만 아는 것만, 나머지는 정해서 끝에 "바뀐 곳" 표와 함께 알려줘. 빌더는 classroom/tools/build_day27.py(build_day26.py를 복사해 시작, 상자의 MVP 풀어 쓰기 expand_mvp_plain 잊지 말기, 제목 id를 상자 id와 같게 쓰지 않기). 시험은 classroom/tests/fixtures/day26_end(여덟 폴더, README 표 참고. fx_ops·fx_md·fx_tech·fx_firstrun이 발행본 Day 26과 같은 상자로 돌린 네 칸 모양이고 fx_content만 예전 모양)로 runchain.py를 돌리고, 발행본 상자와 시험본 상자가 글자 단위로 같은지 확인해. 맨 앞 예시 카드는 시험 결과로 채워.
 Day 27은 새 아티팩트로 발행하고(Share는 강사님), 다음 주 큐시트(https://claude.ai/artifact/BwJXC68e4SYToULUV24Yj9)의 12/1 줄을 채워 같은 링크로 다시(발행본을 먼저 읽고 체크 기록이 있으면 지우지 마). 강사 문서(day27-시연카드.md, day27-모의수업.md, classroom/tests/day27-test-results.md), day27_end 시험 출발 폴더, HANDOFF 7-55(수요일 새 창 첫 메시지 포함)까지 쓰고 커밋·푸시해줘. 커밋 끝줄에는 모델 이름을 쓰지 마.
 ```
+
+### 7-56. 프로젝트 점검 · 그래프 엔지니어링 30분 (12/15, 브랜치 `claude/focused-carson-ppd0da`) — 7-55(Day 27)는 브랜치 `claude/clever-heisenberg-fbonoh`에 있어요
+
+- **강사님 지시(12/15):** 커리어해커 알렉스 영상 「요즘 뜨는 그래프 엔지니어링, 대체 뭘까?」(2026-11-01) 요약을 붙이고 "이걸로. 우리 학생들 작업 적용하고 싶어."
+- **클릭 답:** 모양 = 날짜에 묶이지 않는 프로젝트 점검 실습 한 장 / 대상 = 프로젝트 조별 / 시간 = 30분(10분 설명 → 15분 g1 그리기 → 5분 g2 검사기) / 재료 = 일반 예시(학생 자료 안 봄).
+- **발행:** https://claude.ai/artifact/FHeABJNRNsfjLTLJw9MUMt (Version 1, 비공개 → 강사님이 Share). 빌더 `classroom/tools/build_graph_check.py`, 페이지 `classroom/student-guide/graph_check.html`.
+- **내용:** 식당 주방 비유(노드·엣지·상태), 양파(루프 = 가장 작은 그래프, 11/23 내 루프와 이음), 엣지를 누가 정하나(코드·모델·사람), 나눠도 되는 다섯 가지(2개 이상, 짐작은 세지 않음)와 위험 신호 넷, 영상 속 실험 표(출처: 영상, 원문 미확인이라고 밝힘), 세 업종 예시(팝업 ✓2 나눔 · 빵투어 ✓1 루프 · 국비 문의 ✓2 나눔, 지은 예시). 상자 g1(graph.md: 표 셋 + Mermaid + 빈 곳 3줄 + 판정 + 먼저 붙일 엣지), g2(checks/check_엣지.js, 통과·실패를 코드가 가름).
+- **영상에서 뺀 것:** 업계 수치(멀티 에이전트 15배 토큰, MIT 연구 등)는 원문 확인 전이라 넣지 않음. 32세션 운영 사례도 학생 30분에는 길어 뺌.
+- **시험:** `classroom/tests/graph-check-test-results.md`(2차, 16단계 모두 끝까지). 1차에서 판정이 너무 후함(빈 폴더도 "나눠도")·g2가 고른 엣지를 버림·노드 19개를 고침.
+- **강사님이 하실 것:** ① Share → 링크가 있는 사람 ② 쓸 날짜·교시 정하기(프로젝트 강사님과) ③ 수업 뒤 판정이 "나눠도"로 나온 조가 있으면 그 graph.md를 보여 주기(아직 그 갈래는 시험 못 함).
