@@ -70,7 +70,7 @@ tr:last-child td{border-bottom:0}
 .check input{width:32px;height:32px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
 .check span{flex:1;min-width:0}
 .check input:checked + span{color:var(--sub);text-decoration:line-through}
-#terms .check input:checked + span{text-decoration:none;color:var(--ink);font-weight:700}
+#terms .check input:checked + span,#fix .check input:checked + span{text-decoration:none;color:var(--ink);font-weight:700}
 .progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 20px}
 .progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
 details{background:var(--card);border-radius:20px;margin:0 0 12px;padding:0 28px}
@@ -114,7 +114,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 .primary{font:inherit;font-weight:800;font-size:20px;color:var(--blue-ink);background:var(--blue);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;min-height:44px}
 </style>
 </head><body><div class="wrap">
-<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#notes">회의록</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
+<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#fix">심사 지적 고치기</a><a href="#notes">회의록</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
 
 <section id="map">
 <span class="eyebrow">마지막 주 · 12/21(월) 오전</span>
@@ -127,7 +127,8 @@ a.link::after{content:" ↗";color:var(--blue)}
 <tr><td><a href="#pair">11:40~12:00</a></td><td><a href="#pair">4부. 짝 검토</a></td><td>"제가"와 숫자가 들어간 회고</td></tr>
 <tr><td><a href="#plan">12:00~12:20</a></td><td><a href="#plan">기획 다시 보기 (조별)</a></td><td>이번 주 확인 과제 하나, 고도화 목록 1번</td></tr>
 <tr><td><a href="#oneone">12:40~13:00</a></td><td><a href="#oneone">1:1 자가 점검</a></td><td>1:1 피드백 준비</td></tr>
-<tr><td><a href="#notes">14:00~17:30</a></td><td><a href="#notes">회의록 정리 (멘토링을 기다리는 동안)</a></td><td>멘토 조언과 회의 결정의 성찰</td></tr>
+<tr><td><a href="#fix">14:00~15:30</a></td><td><a href="#fix">심사 지적 받아들이고 고치기 (조별)</a></td><td>지적 대응표, 실험 카드 한 장</td></tr>
+<tr><td><a href="#notes">15:30~17:30</a></td><td><a href="#notes">회의록 정리 (멘토링을 기다리는 동안)</a></td><td>멘토 조언과 회의 결정의 성찰</td></tr>
 </tbody></table></div>
 </section>
 
@@ -182,21 +183,23 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="j-ver-1">결과물이 문제를 풀었다는 증거가 있었나요? 누구에게 써 보게 했고, 숫자가 있었나요? (말이 어려우면 아래 "회고에 쓰는 말"의 "예쁜 쓰레기 점검"부터 해 봐요)</label><textarea id="j-ver-1" data-s placeholder="○명에게 써 보게 했고 ○○가 나왔어요 / 아무에게도 써 보게 하지 않았어요"></textarea></div>
 <div class="field"><label for="j-ver-2">발표 전에 "이 정도면 성공"이라는 기준(가설)을 정했었나요? 지금 정한다면 무엇인가요? ("회고에 쓰는 말"의 가설 틀을 써요)</label><textarea id="j-ver-2" data-s placeholder="기준이 없었어요. 지금 정한다면: ○○가 ○○ 이상"></textarea></div></div>
 
-<h3 class="gap">⑤ 가장 아픈 의견 하나, "왜?"를 다섯 번 (5Y(Five Whys, 다섯 번 왜), 10분)</h3>
+<h3 class="gap">⑤ 왜 굳이 우리 서비스인가: "왜?"를 다섯 번 (5Y(Five Whys, 다섯 번 왜), 10분)</h3>
 <div class="card">
-<p class="sub"><b>비유:</b> 병원 진단이에요. 심사위원의 말은 증상이고, "왜?"를 다섯 번 물어 원인을 찾고, 마지막에 처방 하나를 내려요. 11/12 수업의 양파 껍질 벗기기와 같은 방법이에요. 세 번째쯤에서 "시간이 없었다", "AI가 이상했다"에서 멈추기 쉬워요. 다섯 번째 답은 <b>사람(누가 무엇을 못 하나), 돈(누가 왜 안 내나), 습관(지금은 무엇으로 버티나)</b> 중 하나에 닿아야 해요.</p>
-<div class="field"><label for="j-why0">가장 아팠던 의견 (위 기록에서 골라 그대로)</label><textarea id="j-why0" data-s placeholder="심사위원 ○: ○○"></textarea></div>
-<div class="field"><label for="j-why1">왜 그런 말을 들었을까요? (1)</label><textarea id="j-why1" data-s placeholder="왜냐하면 ○○"></textarea></div>
-<div class="field"><label for="j-why2">그건 또 왜 그랬을까요? (2)</label><textarea id="j-why2" data-s placeholder="왜냐하면 ○○"></textarea></div>
-<div class="field"><label for="j-why3">그건 또 왜 그랬을까요? (3)</label><textarea id="j-why3" data-s placeholder="왜냐하면 ○○"></textarea></div>
-<div class="field"><label for="j-why4">그건 또 왜 그랬을까요? (4)</label><textarea id="j-why4" data-s placeholder="왜냐하면 ○○"></textarea></div>
-<div class="field"><label for="j-why5">그건 또 왜 그랬을까요? (5) 사람, 돈, 습관 중 어디에 닿았나요?</label><textarea id="j-why5" data-s placeholder="왜냐하면 ○○. 닿은 곳: 사람 / 돈 / 습관"></textarea></div>
+<p class="sub">이 칸은 심사위원이 왜 그런 말을 했는지 짐작하는 칸이 <b>아니에요</b>. 우리 조가 고른 문제를 풀려고 <b>왜 굳이 이 소프트웨어를, 왜 굳이 AI를 붙여서</b> 만들었는지, 사람들이 Claude, Perplexity, ChatGPT에 물어보는 대신 <b>왜 굳이 우리 서비스를 써야 하는지</b>를 파고드는 칸이에요.</p>
+<p class="sub"><b>비유:</b> 동네에 가게를 차리는 일이에요. 길 건너에 편의점(범용 AI)과 대형마트(지금 쓰는 앱, 엑셀, 전화)가 이미 있어요. 손님이 그 앞을 지나 <b>굳이 우리 가게까지 걸어올 이유</b>를 다섯 번 캐물어요. 답마다 끝에 <b>(본 것 / 들은 것 / 자료 / 추측)</b>을 붙여요. 답을 못 하거나 추측인 칸에서 당위성이 끊긴 거예요.</p>
+<div class="field"><label for="j-why0">우리 서비스 한 줄: [누가] [언제] [무엇을] 하려고 쓰는 [무엇]</label><textarea id="j-why0" data-s placeholder="○○하는 ○○가 ○○할 때 ○○하려고 쓰는 ○○"></textarea></div>
+<div class="field"><label for="j-why1">왜 1. 왜 하필 이 문제인가요? 누가, 얼마나 자주, 얼마나 아픈가요? (시간이나 돈을 쓰고 있나요?)</label><textarea id="j-why1" data-s placeholder="○○가 한 달에 ○번, 매번 ○○분(○○원)을 쓴다 (본 것 / 들은 것 / 자료 / 추측)"></textarea></div>
+<div class="field"><label for="j-why2">왜 2. 왜 지금 쓰는 방법(지도 앱, 공식 앱, 엑셀, 전화, 그냥 참기)으로는 안 되나요?</label><textarea id="j-why2" data-s placeholder="지금은 ○○로 하는데 ○○가 안 돼서 ○○한다 (본 것 / 들은 것 / 자료 / 추측)"></textarea></div>
+<div class="field"><label for="j-why3">왜 3. 왜 Claude, Perplexity, ChatGPT에 웹 검색을 켜고 물어보면 안 되나요? 같은 질문을 실제로 돌려 본 결과로 답해요. (아래 "심사 지적 고치기"의 검사 B)</label><textarea id="j-why3" data-s placeholder="같은 질문에 범용 AI는 ○○를 틀리거나 못 했다. 우리는 ○○ 데이터/계산/실행이 있어서 ○○한다 (돌려 봄 / 추측)"></textarea></div>
+<div class="field"><label for="j-why4">왜 4. 왜 AI를 붙였나요? AI를 빼고 규칙이나 표로 만들면 무엇이 안 되나요? (검사 C)</label><textarea id="j-why4" data-s placeholder="AI가 ○○를 해서 ○○가 ○○분에서 ○○분이 된다 / 빼도 거의 같다 (본 것 / 추측)"></textarea></div>
+<div class="field"><label for="j-why5">왜 5. 왜 다음 주에도 우리 서비스를 다시 여나요? 사람, 돈, 습관 중 어디에 닿나요? (검사 D)</label><textarea id="j-why5" data-s placeholder="○○할 때마다(한 달 ○번) 다시 쓴다. 닿은 곳: 사람 / 돈 / 습관 (본 것 / 추측)"></textarea></div>
+<div class="field"><label for="j-why6">끊긴 칸: 답을 못 했거나 추측인 칸 번호와, 이번 주에 누구에게 무엇을 해서 확인할지. 2번이나 3번이 끊겼다면 기능이 아니라 문제와 손님을 다시 골라야 한다는 신호예요.</label><textarea id="j-why6" data-s placeholder="3번이 추측. ○/○까지 퍼소나와 비슷한 ○○ 3명에게 같은 질문을 ChatGPT와 우리 서비스에 넣게 하고 걸린 시간과 정답을 비교한다"></textarea></div>
 <div class="field"><label for="j-root">뿌리 원인은 어느 갈래인가요?</label><select id="j-root"><option value="">골라요</option><option>기획</option><option>구현</option><option>결과 도출과 검증</option></select></div>
 <div class="field"><label for="j-fix">처방: 계속할지 바꿀지(피벗)를 먼저 적고, 고도화 목록에 넣을 한 가지와 완료 기준</label><textarea id="j-fix" data-s placeholder="○○를 ○○까지 고친다. 완료 기준: ○○"></textarea></div>
 </div>
 <div class="links"><button class="primary" id="j-copy" type="button">심사 의견과 성찰 복사</button></div>
 <p class="sub">복사한 글을 조 슬랙 스레드에 올려요. 오늘 오후 멘토링에서 이 글로 시작해요.</p>
-<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>심사위원의 말이 들은 그대로, 녹음 시각과 함께 적혀 있어요.</li><li>세 갈래 질문에 모두 답했어요. 모르면 모른다고 적었어요.</li><li>"왜?"를 다섯 번 물어, 마지막 답이 사람, 돈, 습관 중 하나에 닿았어요.</li><li>처방 한 가지에 완료 기준이 있어요.</li></ul></div>
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>심사위원의 말이 들은 그대로, 녹음 시각과 함께 적혀 있어요.</li><li>세 갈래 질문에 모두 답했어요. 모르면 모른다고 적었어요.</li><li>"왜 굳이 우리 서비스인가" 다섯 칸에 답했고, 끊긴 칸을 확인할 방법을 정했어요. 3번은 범용 AI에 실제로 돌려 본 결과로 답했어요.</li><li>처방 한 가지에 완료 기준이 있어요.</li></ul></div>
 
 <details><summary>먼저 끝났다면: 다른 팀들은 초기 실패를 어떻게 돌아봤을까요?</summary><div class="body">
 <p><b>에어비앤비 · 기획과 검증</b><br>초기에 예약이 잘 안 되자, 창업자들이 직접 뉴욕의 집주인들을 찾아가 만났어요. 투자사 대표 폴 그레이엄은 이렇게 사용자를 직접 만나 일한 시기가 성공과 실패를 갈랐다고 썼어요.<br>우리에게 묻는 질문: 우리는 실제 사용자를 몇 명 만났나요?<br><a href="https://paulgraham.com/ds.html">폴 그레이엄 「Do Things that Don't Scale」(영어)</a></p>
@@ -228,7 +231,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <p class="sub"><b>비유:</b> 사람들은 밀크셰이크를 "사는" 게 아니라, 출근길 지루함을 달래려고 "고용"한다는 이야기가 있어요. 우리 서비스를 고용하는 이유, 곧 아직 아무도 제대로 못 풀어 준 일을 적어요. 이 생각법을 JTBD(Jobs To Be Done, 해야 할 일)라고 불러요 (<a href="https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing" target="_blank" rel="noopener">하버드 경영대학원, 밀크셰이크 사례</a>).</p>
 <div class="field"><label for="p-job">[퍼소나]는 [상황]에서 [하려는 일]을 하려는데, [막히는 이유] 때문에 아직 못 끝내요</label><textarea id="p-job" data-s placeholder="[퍼소나]는 [상황]에서 [하려는 일]을 하려는데, [막히는 이유] 때문에 아직 못 끝내요"></textarea></div>
 <div class="field"><label for="p-now">지금은 그 일을 무엇으로 하나요? (그냥 참기도 답이에요. 이게 진짜 경쟁자예요)</label><textarea id="p-now" data-s placeholder="지금은 ○○로 해요. 불편한 점: ○○"></textarea></div>
-<div class="field"><label for="p-big">5Y 끝에서 찾은 큰 문제 한 문장</label><textarea id="p-big" data-s placeholder="1부 ⑤의 다섯 번째 답을 문제 문장으로"></textarea></div>
+<div class="field"><label for="p-big">5Y에서 찾은 큰 문제 한 문장</label><textarea id="p-big" data-s placeholder="1부 ⑤의 왜 1(왜 하필 이 문제인가)을 큰 문제 문장으로"></textarea></div>
 <div class="field"><label for="p-small">우리가 실제로 만든 기능이 푸는 문제 한 문장</label><textarea id="p-small" data-s placeholder="우리 기능은 ○○를 풀어요"></textarea></div>
 <p class="sub">두 문장을 나란히 읽어요. 아래 문장이 위 문장의 한 칸을 확실히 메우나요, 아니면 옆에 붙은 작은 불편인가요? ③의 6번 질문에서 답해요.</p>
 </div>
@@ -241,7 +244,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="p-q3">3. <b>공공기관 없이도:</b> "시청이나 기관이 예산을 대 주면"을 빼도 서비스가 돌아가요. 기관이 산다면, 담당자가 아니라 실제로 쓰는 시민이나 직원이 자주 쓴다는 근거가 있어요.</label><select id="p-q3" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q3e" data-s placeholder="근거: 예: 기관 없이도 ○○가 돈을 냄 / 아직 기관 예산이 유일한 돈"></textarea></div>
 <div class="field"><label for="p-q4">4. <b>지금 쓰는 방법보다 낫다:</b> 사람들이 지금 쓰는 방법(지도 앱, 공식 앱, 엑셀, 전화, 그냥 참기)보다 눈에 띄게 나은 점을 써 본 사람의 말로 댈 수 있어요.</label><select id="p-q4" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q4e" data-s placeholder="근거: 예: 카카오맵으로 7분 걸리던 걸 1분에 끝냈다고 함"></textarea></div>
 <div class="field"><label for="p-q5">5. <b>자주 쓴다:</b> 퍼소나가 한 달에 몇 번 쓸 일이 생기는지 말할 수 있어요. 일 년에 한두 번이면 아니요예요.</label><select id="p-q5" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q5e" data-s placeholder="근거: 예: 출장 올 때마다, 한 달 2번"></textarea></div>
-<div class="field"><label for="p-q6">6. <b>큰 문제의 한 칸:</b> 우리가 만든 기능이 5Y 끝에서 찾은 큰 문제와 바로 이어져요. 작은 불편 하나만 따로 떼어 고친 게 아니에요.</label><select id="p-q6" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q6e" data-s placeholder="근거: 예: 큰 문제 ○○ 중 ○○ 단계를 풂"></textarea></div>
+<div class="field"><label for="p-q6">6. <b>큰 문제의 한 칸:</b> 우리가 만든 기능이 5Y에서 찾은 큰 문제와 바로 이어져요. 작은 불편 하나만 따로 떼어 고친 게 아니에요.</label><select id="p-q6" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q6e" data-s placeholder="근거: 예: 큰 문제 ○○ 중 ○○ 단계를 풂"></textarea></div>
 <p id="p-res" class="sub" aria-live="polite"></p>
 <div class="field"><label for="p-task">이번 주 확인 과제 하나: 가장 아픈 "아니요"나 "모르겠음"을 누구에게, 무엇을 물어 언제까지 확인할까요?</label><textarea id="p-task" data-s placeholder="○/○까지 ○○ ○명에게 ○○를 물어 ○명 중 ○명을 센다"></textarea></div>
 </div>
@@ -341,8 +344,98 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="card ok"><h3>이 2가지가 되면 성공</h3><ul><li>완성도가 숫자로 적혀 있어요.</li><li>묻고 싶은 것이 한 가지로 적혀 있어요.</li></ul></div>
 </section>
 
+<section id="fix">
+<span class="eyebrow">14:00~15:30 · 조별 · 멘토링 차례가 오면 멈췄다가 이어서</span>
+<h2>심사 지적 받아들이고 고치기</h2>
+<p class="lead">발표데이에 여러 조가 비슷한 지적을 들었어요. 이 구역은 그 지적을 하나씩 <b>검사</b>로 바꿔서, 오늘부터 고칠 것과 확인할 것을 정하는 순서예요.</p>
+<div class="card red"><h3>심사위원이 한 말, 다섯 갈래</h3>
+<ol>
+<li><b>논리적 비약이 있다.</b> 문제에서 해법으로 넘어가는 중간 고리가 비어 있다.</li>
+<li><b>제대로 된 검증이 없다.</b> 실제로 쓸 사람에게 확인한 숫자가 없다.</li>
+<li><b>AI로 한다는 것이 실효성이 없다.</b> AI를 넣어도 결과가 별로 달라지지 않는다.</li>
+<li><b>있어도 그만, 없어도 그만이다.</b> 꼭 필요한 서비스가 아니다.</li>
+<li><b>ChatGPT나 Claude 같은 AI 에이전트에게 웹 검색을 시키면 간단히 풀린다.</b> 우리 서비스가 아니어도 된다.</li>
+</ol></div>
+<div class="card soft"><p><b>비유:</b> 자동차 정기검사 불합격 통지서예요. 화를 내거나 차를 새로 칠한다고 붙지 않아요. 항목마다 원인을 찾아 고치고, <b>재검사</b>를 받아야 붙어요. 아래 검사 다섯 개가 그 재검사예요.</p>
+<p><b>지적을 대하는 규칙:</b> 지적마다 <b>수용</b>, <b>일부 수용</b>, <b>반박</b> 중 하나를 골라요. 반박은 써 본 사람의 말이나 숫자 같은 근거가 있을 때만 해요. "우리 생각은 달라요"는 반박이 아니에요.</p></div>
+<div class="tablewrap"><table><thead><tr><th>단계</th><th>무엇을</th><th>결과물</th></tr></thead><tbody>
+<tr><td>입력</td><td>1부 심사 의견 기록, 기획 다시 보기의 6문</td><td>우리 조가 들은 지적</td></tr>
+<tr><td>처리</td><td>검사 A~E를 차례로</td><td>지적마다 원인 한 줄</td></tr>
+<tr><td>출력</td><td>지적 대응표 + 실험 카드 한 장</td><td>고칠 것, 확인할 것</td></tr>
+<tr><td>검증</td><td>조 밖의 사람 5명 이상, 성공 기준을 미리 적고</td><td>재검사 결과 (발표 장표에 옮겨요)</td></tr>
+</tbody></table></div>
+
+<h3 class="gap">검사 A. 논리 사슬: 비약은 어디에 있나 (지적 1)</h3>
+<p class="sub"><b>비유:</b> 징검다리예요. 돌 하나가 빠지면 건널 수 없어요. 다섯 칸을 채우고, 칸마다 그 말을 어떻게 아는지 골라요. "추측"인 칸이 비약이 난 곳이에요.</p>
+<div class="field"><label for="f-c1">1. 누가 (실제로 있는 사람, 상황까지)</label><textarea id="f-c1" data-s placeholder="평일 저녁 ○○에서 ○○하는 ○○"></textarea><select id="f-c1s" data-f><option value="">어떻게 알아요?</option><option value="see">직접 보거나 들었어요</option><option value="doc">자료로 확인했어요</option><option value="guess">추측이에요</option></select></div>
+<div class="field"><label for="f-c2">2. 어떤 문제를 겪나 (마지막으로 겪은 때)</label><textarea id="f-c2" data-s placeholder="○○할 때 ○○가 안 돼서 ○○분을 쓴다"></textarea><select id="f-c2s" data-f><option value="">어떻게 알아요?</option><option value="see">직접 보거나 들었어요</option><option value="doc">자료로 확인했어요</option><option value="guess">추측이에요</option></select></div>
+<div class="field"><label for="f-c3">3. 왜 그 문제가 생기나 (원인)</label><textarea id="f-c3" data-s placeholder="왜냐하면 ○○"></textarea><select id="f-c3s" data-f><option value="">어떻게 알아요?</option><option value="see">직접 보거나 들었어요</option><option value="doc">자료로 확인했어요</option><option value="guess">추측이에요</option></select></div>
+<div class="field"><label for="f-c4">4. 그래서 우리 해법은 (원인을 바로 건드리나요?)</label><textarea id="f-c4" data-s placeholder="그래서 ○○를 ○○하게 바꾼다"></textarea><select id="f-c4s" data-f><option value="">어떻게 알아요?</option><option value="see">직접 보거나 들었어요</option><option value="doc">자료로 확인했어요</option><option value="guess">추측이에요</option></select></div>
+<div class="field"><label for="f-c5">5. 그러면 바뀌는 숫자 (전 → 후)</label><textarea id="f-c5" data-s placeholder="○○분 → ○○분, 또는 [채울 곳]"></textarea><select id="f-c5s" data-f><option value="">어떻게 알아요?</option><option value="see">직접 보거나 들었어요</option><option value="doc">자료로 확인했어요</option><option value="guess">추측이에요</option></select></div>
+<p id="f-c-res" class="sub" aria-live="polite"></p>
+
+<h3 class="gap">검사 B. 맞대결: 범용 AI로 대체되나 (지적 5)</h3>
+<p class="sub"><b>비유:</b> 편의점 옆에 차린 가게예요. 편의점(ChatGPT, Claude, Perplexity)에서 같은 물건을 더 쉽게 살 수 있으면 손님은 안 와요. 비교표에 ✕를 그리는 것으로 끝내지 말고, <b>실제로 같은 질문을 돌려서</b> 나란히 놓아요.</p>
+<ol><li>퍼소나가 실제로 할 질문 한 문장을 적어요.</li><li>그 문장을 범용 AI 두 곳에 <b>웹 검색을 켜고</b> 그대로 넣어요. 답을 아래에 붙여 넣어요.</li><li>우리 서비스에도 같은 질문을 넣고 답을 붙여 넣어요.</li><li>정답인지, 걸린 시간, 다음 행동까지 몇 번 눌렀는지 비교해요.</li></ol>
+<div class="field"><label for="f-b-q">퍼소나의 질문 한 문장</label><textarea id="f-b-q" data-s placeholder="&quot;○○인데 ○○하려면 어디로 가야 해요?&quot;"></textarea></div>
+<div class="field"><label for="f-b-gen">범용 AI 두 곳의 답 (어느 AI인지, 걸린 시간, 틀린 곳)</label><textarea id="f-b-gen" data-s placeholder="ChatGPT(웹 검색): ○○초, ○○는 맞고 ○○는 틀림 / Claude: ○○"></textarea></div>
+<div class="field"><label for="f-b-ours">우리 서비스의 답 (걸린 시간, 다른 점)</label><textarea id="f-b-ours" data-s placeholder="○○초, 범용 AI는 못 한 ○○를 함 / 범용 AI보다 못한 점 ○○"></textarea></div>
+<p class="sub"><b>범용 AI가 못 이기는 다섯 가지</b> 중 우리가 실제로 가진 것에만 체크해요. 계획만 있는 것은 빼요.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" id="f-w1" data-k="f-w1"><span>범용 AI가 볼 수 없는 데이터가 있어요 (정리한 공공데이터, 내 결제·장부처럼 사용자만 가진 기록).</span></label>
+<label class="check"><input type="checkbox" id="f-w2" data-k="f-w2"><span>숫자를 AI가 짐작하지 않고 코드가 계산하고 확인해요.</span></label>
+<label class="check"><input type="checkbox" id="f-w3" data-k="f-w3"><span>답만 주지 않고 대신 해 줘요 (저장, 알림, 전송, 예약, 파일 만들기).</span></label>
+<label class="check"><input type="checkbox" id="f-w4" data-k="f-w4"><span>한 번 넣은 것을 기억해서 다음에는 묻지 않고 반복해 줘요.</span></label>
+<label class="check"><input type="checkbox" id="f-w5" data-k="f-w5"><span>사용자가 이미 일하는 곳(카톡, 엑셀, 현장 순서)에 끼어들어서 새 습관이 거의 필요 없어요.</span></label>
+</div>
+<p id="f-w-res" class="sub" aria-live="polite"></p>
+<p class="sub">업계에서 쓰는 간단한 시험도 있어요. 우리 핵심 프롬프트를 ChatGPT에 그대로 붙여 넣었을 때 결과의 80%가 나오면, 그 서비스는 "포장지(wrapper)"일 뿐이라는 말이에요 (<a href="https://dev.to/damir-karimov/ai-wrappers-are-dying-why-most-ai-products-fail-ano" target="_blank" rel="noopener">개발자 커뮤니티 글</a>, 연구가 아니라 실무자 의견이에요).</p>
+
+<h3 class="gap">검사 C. AI 빼기: AI가 정말 일을 하나 (지적 3)</h3>
+<p class="sub"><b>비유:</b> 요리에서 소스를 빼고 맛을 보는 거예요. 빼도 맛이 같으면 그 소스는 장식이에요. AI 부분을 규칙, 표, 그냥 검색으로 바꿔 봤다고 생각하고 답해요.</p>
+<div class="field"><label for="f-ai-role">우리 서비스에서 AI가 하는 일 한 줄 (계산, 판정은 빼고)</label><textarea id="f-ai-role" data-s placeholder="AI는 ○○를 읽고 ○○로 바꾼다"></textarea></div>
+<div class="field"><label for="f-ai-wo">AI를 빼고 규칙이나 표로 바꾸면 결과는?</label><select id="f-ai-wo" data-f><option value="">골라요</option><option value="same">거의 같아요</option><option value="bit">조금 나빠져요</option><option value="much">많이 나빠져요 (어떻게인지 적을 수 있어요)</option><option value="dk">모르겠어요</option></select></div>
+<div class="field"><label for="f-ai-num">AI가 바꾸는 숫자 하나 (걸린 시간, 정답률, 다시 쓴 비율)</label><textarea id="f-ai-num" data-s placeholder="AI 없이 ○○분 → AI로 ○○분, 또는 [채울 곳]과 재는 방법"></textarea></div>
+<p id="f-ai-res" class="sub" aria-live="polite"></p>
+
+<h3 class="gap">검사 D. 사라지면: 진통제인가 비타민인가 (지적 4)</h3>
+<p class="sub"><b>비유:</b> 두통약과 비타민이에요. 비타민은 떨어져도 내일 사요. 두통약은 지금 없으면 약국으로 뛰어가요. 조 밖의 사람에게 서비스를 써 보게 한 뒤 하나만 물어요. "내일부터 이걸 못 쓰면 어떠세요? <b>매우 아쉽다 / 조금 아쉽다 / 아쉽지 않다</b>"</p>
+<p class="sub">이 질문은 션 엘리스(Sean Ellis)의 제품-시장 적합성 설문이에요. "매우 아쉽다"가 40%를 넘으면 꼭 필요한 제품이라는 신호로 많이 써요 (<a href="https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/" target="_blank" rel="noopener">First Round Review, 슈퍼휴먼 사례</a>). 원래는 40~50명 이상에게 묻는 설문이라, 5명이면 방향만 봐요.</p>
+<div class="field"><label for="f-d-n">물어본 사람 수 (조 밖, 수강생이 아닌 사람)</label><input id="f-d-n" type="number" min="0" inputmode="numeric" data-f></div>
+<div class="field"><label for="f-d-v">그중 "매우 아쉽다"라고 한 사람 수</label><input id="f-d-v" type="number" min="0" inputmode="numeric" data-f></div>
+<p id="f-d-res" class="sub" aria-live="polite"></p>
+<div class="field"><label for="f-d-who">"매우 아쉽다"라고 한 사람은 어떤 사람이었나요? 그 사람이 우리의 진짜 손님이에요.</label><textarea id="f-d-who" data-s placeholder="○○ 상황의 ○○. 이유: ○○ (아무도 없으면: 없음)"></textarea></div>
+
+<h3 class="gap">검사 E. 실험 카드: 검증을 일정에 넣기 (지적 2)</h3>
+<p class="sub"><b>비유:</b> 과학 시간의 실험 보고서예요. 결과를 보기 <b>전에</b> 가설과 합격선을 적어야 실험이에요. 결과를 보고 나서 합격선을 정하면 그건 해석이에요.</p>
+<div class="card warn"><p><b>물을 때 규칙 (마미 테스트, The Mom Test):</b> "이거 쓰실 거예요?"처럼 미래를 묻지 말고 지난 일을 물어요.</p>
+<ul><li>"마지막으로 그 일을 겪은 게 언제예요?"</li><li>"그때 어떻게 해결했어요? 시간이나 돈은 얼마 썼어요?"</li><li>"지금 쓰는 방법에서 가장 귀찮은 건 뭐예요?"</li></ul>
+<p class="sub">"좋네요", "쓸 것 같아요"는 증거가 아니에요. 써 본 행동(눌렀다, 다시 열었다, 돈을 냈다)이 증거예요.</p></div>
+<div class="field"><label for="f-e-hyp">가설 (가정): [누가] [무엇을] 하면 [숫자]가 [얼마]가 된다</label><textarea id="f-e-hyp" data-s placeholder="(가정) ○○가 우리 서비스로 ○○하면 ○○ 시간이 절반이 된다"></textarea></div>
+<div class="field"><label for="f-e-who">누구 몇 명에게 (조 밖, 퍼소나와 비슷한 사람)</label><textarea id="f-e-who" data-s placeholder="○○ 5명. 구하는 방법: ○○"></textarea></div>
+<div class="field"><label for="f-e-how">무엇을 재나요? (말이 아니라 행동)</label><textarea id="f-e-how" data-s placeholder="끝까지 해낸 사람 수, 걸린 시간, 다시 연 사람 수"></textarea></div>
+<div class="field"><label for="f-e-pass">합격선 (지금 적어요)</label><textarea id="f-e-pass" data-s placeholder="5명 중 3명 이상이 ○분 안에 ○○를 끝낸다"></textarea></div>
+<div class="field"><label for="f-e-date">언제까지</label><textarea id="f-e-date" data-s placeholder="○/○까지, 결과는 ○/○ 아침 회진에서 말한다"></textarea></div>
+
+<h3 class="gap">지적 대응표 (출력)</h3>
+<p class="sub">우리 조가 들은 지적만 골라요. 위 검사에서 나온 근거와 고칠 것을 한 줄로 적어요.</p>
+<div class="field"><label for="f-r1">1. 논리적 비약 → 검사 A</label><select id="f-r1" data-f><option value="">골라요</option><option>우리 조는 해당 없음</option><option>수용</option><option>일부 수용</option><option>반박 (근거 있음)</option></select><textarea id="f-r1t" data-s placeholder="근거: ○○ / 고칠 것: ○○"></textarea></div>
+<div class="field"><label for="f-r2">2. 검증 없음 → 검사 E</label><select id="f-r2" data-f><option value="">골라요</option><option>우리 조는 해당 없음</option><option>수용</option><option>일부 수용</option><option>반박 (근거 있음)</option></select><textarea id="f-r2t" data-s placeholder="근거: ○○ / 고칠 것: ○○"></textarea></div>
+<div class="field"><label for="f-r3">3. AI 실효성 없음 → 검사 C</label><select id="f-r3" data-f><option value="">골라요</option><option>우리 조는 해당 없음</option><option>수용</option><option>일부 수용</option><option>반박 (근거 있음)</option></select><textarea id="f-r3t" data-s placeholder="근거: ○○ / 고칠 것: ○○"></textarea></div>
+<div class="field"><label for="f-r4">4. 있어도 그만 → 검사 D</label><select id="f-r4" data-f><option value="">골라요</option><option>우리 조는 해당 없음</option><option>수용</option><option>일부 수용</option><option>반박 (근거 있음)</option></select><textarea id="f-r4t" data-s placeholder="근거: ○○ / 고칠 것: ○○"></textarea></div>
+<div class="field"><label for="f-r5">5. 범용 AI로 대체 가능 → 검사 B</label><select id="f-r5" data-f><option value="">골라요</option><option>우리 조는 해당 없음</option><option>수용</option><option>일부 수용</option><option>반박 (근거 있음)</option></select><textarea id="f-r5t" data-s placeholder="근거: ○○ / 고칠 것: ○○"></textarea></div>
+<div class="links"><button class="primary" id="f-copy" type="button">지적 대응표와 실험 카드 복사</button></div>
+<p class="sub">복사한 글을 조 슬랙 스레드에 올려요. 실험 카드의 날짜가 고도화 목록 1번의 마감이 돼요.</p>
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>논리 사슬 다섯 칸에서 "추측" 칸을 찾았고, 그 칸을 확인할 사람을 정했어요.</li><li>범용 AI 두 곳에 같은 질문을 실제로 돌려 보고 답을 붙여 넣었어요.</li><li>실험 카드의 합격선을 결과를 보기 전에 적었어요.</li></ul></div>
+<details><summary>더 읽을거리 (영어 자료 포함)</summary><div class="body">
+<ul><li><a href="https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/" target="_blank" rel="noopener">First Round Review: 슈퍼휴먼이 "매우 아쉽다" 설문으로 꼭 필요한 손님을 좁힌 과정</a></li>
+<li><a href="https://blog.eladgil.com/p/defensibility-and-competition" target="_blank" rel="noopener">Elad Gil: 방어력과 경쟁 (AI 서비스가 따라잡히지 않으려면)</a></li>
+<li><a href="https://www.techradar.com/pro/when-the-model-takes-away-the-moat" target="_blank" rel="noopener">TechRadar: 모델이 해자를 가져갈 때 (범용 AI가 같은 기능을 내놓는 위험)</a></li>
+<li><a href="https://www.shortform.com/blog/what-is-the-mom-test/" target="_blank" rel="noopener">마미 테스트(The Mom Test) 요약</a></li></ul></div></details>
+</section>
+
 <section id="notes">
-<span class="eyebrow">14:00~17:30 · 조별 · 멘토링을 기다리는 동안</span>
+<span class="eyebrow">15:30~17:30 · 조별 · 멘토링을 기다리는 동안</span>
 <h2>회의록 정리하기</h2>
 <p class="lead"><b>왜 해요?</b> 팀 프로젝트 동안 CJ 현직자 멘토에게 들은 조언과 팀 회의에서 정한 것을 한곳에 모아요. "들었는데 안 한 것"과 "정했는데 못 한 것"이 심사 의견과 어떻게 이어지는지 찾아요. 정리한 글로 오늘 조별 멘토링을 시작해요.</p>
 <div class="card soft"><p><b>비유:</b> 블랙박스 영상이에요. 사고(심사 의견)가 난 뒤에 블랙박스를 돌려 보면, 사고 전에 이미 "앞차 조심"이라는 경고(멘토 조언)가 있었는지, 우리가 브레이크를 밟기로 정해 놓고 안 밟았는지(회의 결정)가 보여요.</p></div>
@@ -481,7 +574,7 @@ $('copyBtn').addEventListener('click',()=>{const t=$('out').textContent,done=ok=
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 $('clearBtn').addEventListener('click',()=>{$('clearAsk').hidden=false});
 $('clearNo').addEventListener('click',()=>{$('clearAsk').hidden=true});
-$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});rows=[{t:'',j:'',q:'',c:'',s:''}];saveRows();drawRows();drawSum();mrows=[blankM()];saveM();drawM();drawMS();updU();['j-team','j-root','p-stage','p-q1','p-q2','p-q3','p-q4','p-q5','p-q6'].forEach(i=>{$(i).value='';put(i,'')});if(typeof updP==='function')updP();boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
+$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});rows=[{t:'',j:'',q:'',c:'',s:''}];saveRows();drawRows();drawSum();mrows=[blankM()];saveM();drawM();drawMS();updU();['j-team','j-root','p-stage','p-q1','p-q2','p-q3','p-q4','p-q5','p-q6'].forEach(i=>{$(i).value='';put(i,'')});if(typeof updP==='function')updP();document.querySelectorAll('[data-f]').forEach(e=>{e.value='';put(e.id,'')});if(typeof updF==='function')updF();boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j))}}),{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>io.observe(s))}
 links[0].classList.add('on');
@@ -517,7 +610,7 @@ $('j-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files
 function judgeText(){const f=i=>v(i)||blank;
   return ['# '+($('j-team').value||'[채울 곳]')+' 발표회 심사 의견과 성찰','','## 들은 말 그대로',...rows.filter(r=>r.q.trim()).map(r=>'- '+(r.t?'['+r.t+'] ':'')+(r.j||'심사위원')+': '+r.q.trim()+' (갈래: '+(r.c||'미정')+' / 우리 생각: '+(r.s||'미정')+')'),'',
   '## 기획의 문제','- 풀려던 문제와 근거: '+f('j-plan-1'),'- 되물은 곳과 이유: '+f('j-plan-2'),'','## 구현의 문제','- 못 만든 것, 안 된 것: '+f('j-build-1'),'- 이유: '+f('j-build-2'),'','## 결과 도출과 검증의 문제','- 증거: '+f('j-ver-1'),'- 성공 기준: '+f('j-ver-2'),'',
-  '## 가장 아픈 의견, 왜? 다섯 번 (5Y)',f('j-why0'),'- 왜 1: '+f('j-why1'),'- 왜 2: '+f('j-why2'),'- 왜 3: '+f('j-why3'),'- 왜 4: '+f('j-why4'),'- 왜 5: '+f('j-why5'),'- 뿌리 원인: '+($('j-root').value||blank),'- 처방: '+f('j-fix')].join('\n')}
+  '## 왜 굳이 우리 서비스인가 (5Y)','- 서비스 한 줄: '+f('j-why0'),'- 왜 1 (왜 이 문제): '+f('j-why1'),'- 왜 2 (왜 지금 방법으로는 안 되나): '+f('j-why2'),'- 왜 3 (왜 범용 AI로는 안 되나): '+f('j-why3'),'- 왜 4 (왜 AI를 붙였나): '+f('j-why4'),'- 왜 5 (왜 다시 쓰나): '+f('j-why5'),'- 끊긴 칸과 확인 방법: '+f('j-why6'),'- 뿌리 원인: '+($('j-root').value||blank),'- 처방: '+f('j-fix')].join('\n')}
 $('j-copy').addEventListener('click',()=>{const t=judgeText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 drawRows();drawSum();
@@ -567,11 +660,36 @@ function updP(){const c={ev:0,feel:0,no:0,dk:0,'':0};PQ.forEach(i=>c[$(i).value]
   (weak>=4?'조개껍데기 경고예요. 기능을 더 만들기 전에 확인 과제부터 해요.':weak>=2?'뼈대는 있어요. 약한 칸 하나를 이번 주에 확인해요.':'단단한 편이에요. 근거를 발표 장표에 옮겨요.')}
 function planText(){const f=i=>v(i)||blank,s=i=>$(i).value||blank;
  return ['# 기획 다시 보기 ('+($('j-team').value||'[조]')+')','## 고객여정지도에서 고친 순간','- 단계: '+s('p-stage'),'- 그 순간: '+f('p-stage-why'),
- '## 퍼소나의 미해결 과제',f('p-job'),'- 지금 쓰는 방법: '+f('p-now'),'- 5Y 끝의 큰 문제: '+f('p-big'),'- 우리 기능이 푸는 문제: '+f('p-small'),
+ '## 퍼소나의 미해결 과제',f('p-job'),'- 지금 쓰는 방법: '+f('p-now'),'- 5Y에서 찾은 큰 문제: '+f('p-big'),'- 우리 기능이 푸는 문제: '+f('p-small'),
  '## 정신 차리기 6문',...PQ.map((i,n)=>'- '+(n+1)+'. '+(PL[$(i).value]||blank)+' / 근거: '+f(i+'e')),'## 숫자로 답하기','- 아하 모먼트(가정): '+f('p-aha'),'- 볼 숫자와 지금 값: '+f('p-metric'),'## 이번 주 확인 과제',f('p-task')].join('\n')}
 $('p-copy').addEventListener('click',()=>{const t=planText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 updP();
+const FX=[...document.querySelectorAll('[data-f]')];
+FX.forEach(e=>{const s=get(e.id);if(s!=null)e.value=s;e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{put(e.id,e.value);updF()})});
+const FW=['f-w1','f-w2','f-w3','f-w4','f-w5'];FW.forEach(i=>$(i).addEventListener('change',updF));
+const CL={see:'직접 보거나 들음',doc:'자료로 확인',guess:'추측'};
+function updF(){
+ const cs=[1,2,3,4,5].map(n=>$('f-c'+n+'s').value),g=cs.map((x,i)=>x==='guess'?i+1:0).filter(Boolean),done=cs.filter(Boolean).length;
+ $('f-c-res').textContent=!done?'':(g.length?'비약이 난 곳: '+g.join(', ')+'번 칸이에요. 이 칸을 확인할 사람을 검사 E에서 정해요.':done<5?'추측인 칸은 아직 없어요. 남은 칸도 골라요.':'다섯 칸 모두 근거가 있어요. 근거를 장표에 그대로 옮겨요.');
+ const w=FW.filter(i=>$(i).checked).length;
+ $('f-w-res').textContent=w+'개 체크했어요. '+(w===0?'지금은 범용 AI로 대체될 수 있어요. 기능을 더 붙이기보다 문제나 손님을 다시 골라요.':w===1?'이길 거리가 하나예요. 맞대결 화면으로 그 하나를 증명해요.':'이길 거리가 있어요. 맞대결 결과를 발표 첫 장 가까이에 놓아요.');
+ const a=$('f-ai-wo').value;
+ $('f-ai-res').textContent=a==='same'?'AI가 장식일 수 있어요. AI를 빼서 더 싸고 빠르게 만들거나, AI가 꼭 필요한 일을 다시 찾아요.':a==='bit'?'차이를 숫자로 재 보면 실효성을 보여 줄 수 있어요.':a==='much'?'좋아요. 어떻게 나빠지는지 한 장면을 발표에 보여 줘요.':a==='dk'?'AI 있는 판과 없는 판을 같은 질문 5개로 돌려 비교해요.':'';
+ const n=+$('f-d-n').value||0,v=+$('f-d-v').value||0,r=$('f-d-res');
+ if(!n){r.textContent='';}else if(v>n){r.textContent='"매우 아쉽다"가 물어본 사람보다 많아요. 숫자를 다시 봐요.';}
+ else{const p=Math.round(v/n*100);r.textContent=n+'명 중 '+v+'명, '+p+'%예요. '+(n<10?'사람이 적어서 방향만 봐요. ':'')+(p>=40?'꼭 필요하다는 신호예요. 그 사람들이 누구인지 적어요.':p>0?'일부에게만 진통제예요. "매우 아쉽다"라고 한 사람 쪽으로 손님을 좁혀요.':'지금은 비타민이에요. 누가 가장 아파하는지부터 다시 찾아요.');}
+}
+function fixText(){const f=i=>v(i)||blank,s=i=>$(i).value||blank;
+ return ['# 심사 지적 받아들이고 고치기 ('+($('j-team').value||'[조]')+')','## 검사 A. 논리 사슬',...[1,2,3,4,5].map(n=>'- '+n+'. '+f('f-c'+n)+' ('+(CL[$('f-c'+n+'s').value]||blank)+')'),
+ '## 검사 B. 범용 AI 맞대결','- 질문: '+f('f-b-q'),'- 범용 AI: '+f('f-b-gen'),'- 우리 서비스: '+f('f-b-ours'),'- 이길 거리: '+(FW.filter(i=>$(i).checked).map(i=>$(i).nextElementSibling.textContent.split(' (')[0].replace(/\.$/,'')).join(' / ')||'없음'),
+ '## 검사 C. AI 빼기','- AI가 하는 일: '+f('f-ai-role'),'- AI를 빼면: '+(($('f-ai-wo').selectedOptions[0]||{}).value?$('f-ai-wo').selectedOptions[0].textContent:blank),'- AI가 바꾸는 숫자: '+f('f-ai-num'),
+ '## 검사 D. 사라지면','- 물어본 사람 '+($('f-d-n').value||blank)+'명 중 "매우 아쉽다" '+($('f-d-v').value||blank)+'명','- 진짜 손님: '+f('f-d-who'),
+ '## 검사 E. 실험 카드','- 가설: '+f('f-e-hyp'),'- 누구: '+f('f-e-who'),'- 잴 것: '+f('f-e-how'),'- 합격선: '+f('f-e-pass'),'- 언제까지: '+f('f-e-date'),
+ '## 지적 대응표',...['논리적 비약','검증 없음','AI 실효성 없음','있어도 그만','범용 AI로 대체 가능'].map((t,i)=>'- '+t+': '+s('f-r'+(i+1))+' / '+f('f-r'+(i+1)+'t'))].join('\n')}
+$('f-copy').addEventListener('click',()=>{const t=fixText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
+updF();
 hints();out();bar();
 }
 </script>
