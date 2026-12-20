@@ -137,7 +137,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <span class="eyebrow">1부 · 09:20~09:50 · 조별</span>
 <h2>팀 KPT 회고</h2>
 <p class="lead"><b>왜 해요?</b> 12:00에 정할 "고도화 목록 3개"가 여기 Try와 발표회 피드백에서 나와요.</p>
-<div class="card"><div class="field"><label for="k-keep">Keep (계속할 것)</label><span class="tip">우리 팀이 잘해서 다음에도 할 일은 무엇인가요?</span><textarea id="k-keep" data-s placeholder="예: 매일 아침 10분씩 할 일을 나눴다"></textarea><span class="hint" id="k-keep-h"></span></div><div class="field"><label for="k-problem">Problem (문제였던 것)</label><span class="tip">시간을 가장 많이 잡아먹은 일은 무엇이었나요?</span><textarea id="k-problem" data-s placeholder="무엇에, 왜 시간이 많이 들었는지"></textarea><span class="hint" id="k-problem-h"></span></div><div class="field"><label for="k-try">Try (바꿔 볼 것)</label><span class="tip">고도화 기간에 딱 하나 바꾼다면 무엇인가요?</span><textarea id="k-try" data-s placeholder="하나만 적어요"></textarea><span class="hint" id="k-try-h"></span></div><div class="field"><label for="k-fb">발표회 피드백</label><span class="tip">심사에서 들은 말 중 가장 아팠던 한 문장</span><textarea id="k-fb" data-s placeholder="들은 그대로 한 문장"></textarea><span class="hint" id="k-fb-h"></span></div></div>
+<div class="card"><div class="field"><label for="k-keep">Keep (계속할 것)</label><span class="tip">우리 팀이 잘해서 다음에도 할 일은 무엇인가요?</span><textarea id="k-keep" data-s placeholder="잘 먹힌 방식 하나 (일을 나눈 방법, 회의 방식 같은 것)"></textarea><span class="hint" id="k-keep-h"></span></div><div class="field"><label for="k-problem">Problem (문제였던 것)</label><span class="tip">시간을 가장 많이 잡아먹은 일은 무엇이었나요?</span><textarea id="k-problem" data-s placeholder="무엇에, 왜 시간이 많이 들었는지"></textarea><span class="hint" id="k-problem-h"></span></div><div class="field"><label for="k-try">Try (바꿔 볼 것)</label><span class="tip">고도화 기간에 딱 하나 바꾼다면 무엇인가요?</span><textarea id="k-try" data-s placeholder="하나만 적어요"></textarea><span class="hint" id="k-try-h"></span></div><div class="field"><label for="k-fb">발표회 피드백</label><span class="tip">심사에서 들은 말 중 가장 아팠던 한 문장</span><textarea id="k-fb" data-s placeholder="들은 그대로 한 문장"></textarea><span class="hint" id="k-fb-h"></span></div></div>
 <div class="card ok"><h3>이 2가지가 되면 성공</h3><ul><li>Try가 딱 하나로 적혀 있어요.</li><li>발표회 피드백이 들은 그대로 한 문장으로 적혀 있어요.</li></ul></div>
 </section>
 
@@ -188,12 +188,12 @@ const fields=[...document.querySelectorAll('textarea[data-s]')],boxes=[...docume
 const v=i=>($(i).value||'').trim(),blank='[채울 곳]';
 function hints(){
   const t=$('s-task-h'),tv=v('s-task');
-  t.className='hint'+(tv?(/제가|저는|내가/.test(tv)?' show ok':' show warn'):'');
-  t.textContent=tv?(/제가|저는|내가/.test(tv)?'좋아요. 내 역할이 보여요.':'"우리가" 대신 "제가"로 써 볼까요?'):'';
+  t.className='hint'+(tv?(/제가/.test(tv)?' show ok':' show warn'):'');
+  t.textContent=tv?(/제가/.test(tv)?'좋아요. 내 역할이 보여요.':'"우리가" 대신 "제가"로 써 볼까요?'):'';
   const r=$('s-res-h'),rv=v('s-res');
   const has=/[0-9]/.test(rv),mark=rv.includes(blank);
   r.className='hint'+(rv?(has||mark?' show ok':' show warn'):'');
-  r.textContent=rv?(has?'숫자가 있어요. 출처도 적었는지 확인해요.':mark?'[채울 곳]으로 남겼어요. 어디서 구할지 한 줄 적어 두세요.':'숫자가 없어요. 모르면 [채울 곳]으로 남겨요.'):'';
+  r.textContent=rv?(has?'숫자가 있어요. 전과 후가 보이는지, 출처를 적었는지 확인해요.':mark?'[채울 곳]으로 남겼어요. 어디서 구할지 한 줄 적어 두세요.':'숫자가 없어요. 모르면 [채울 곳]으로 남겨요.'):'';
 }
 function out(){
   const f=i=>v(i)||blank;
