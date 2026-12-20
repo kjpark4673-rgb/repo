@@ -31,6 +31,7 @@ a{color:var(--blue)}
 .card.blue{background:var(--blue);color:var(--blue-ink)}
 .card.blue .sub,.card.blue h3{color:var(--blue-ink)}
 .card.soft{background:var(--blue-soft)}
+.rvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0}.rv{background:var(--card);border-radius:16px;padding:16px 18px}.rv p{margin:0 0 8px;font-size:15px}.rv .rv-d{color:var(--blue);font-weight:800;font-size:15px}.rv .rv-l{margin:0}
 .card.warn{background:var(--warn-soft)}
 .card.red{background:var(--red-soft)}
 .card.ok{background:var(--ok-soft)}
@@ -113,7 +114,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 .primary{font:inherit;font-weight:800;font-size:20px;color:var(--blue-ink);background:var(--blue);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;min-height:44px}
 </style>
 </head><body><div class="wrap">
-<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#notes">회의록</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
+<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#notes">회의록</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
 
 <section id="map">
 <span class="eyebrow">마지막 주 · 12/21(월) 오전</span>
@@ -124,6 +125,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <tr><td><a href="#kpt">10:05~10:25</a></td><td><a href="#kpt">2부. 팀 KPT 회고 (조별)</a></td><td>12:00 "고도화 목록 3개"의 재료</td></tr>
 <tr><td><a href="#star">10:25~11:40</a></td><td><a href="#star">3부. 개인 회고 쓰기</a></td><td>포트폴리오 1장 초안</td></tr>
 <tr><td><a href="#pair">11:40~12:00</a></td><td><a href="#pair">4부. 짝 검토</a></td><td>"제가"와 숫자가 들어간 회고</td></tr>
+<tr><td><a href="#plan">12:00~12:20</a></td><td><a href="#plan">기획 다시 보기 (조별)</a></td><td>이번 주 확인 과제 하나, 고도화 목록 1번</td></tr>
 <tr><td><a href="#oneone">12:40~13:00</a></td><td><a href="#oneone">1:1 자가 점검</a></td><td>1:1 피드백 준비</td></tr>
 <tr><td><a href="#notes">14:00~17:30</a></td><td><a href="#notes">회의록 정리 (멘토링을 기다리는 동안)</a></td><td>멘토 조언과 회의 결정의 성찰</td></tr>
 </tbody></table></div>
@@ -160,7 +162,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <p class="sub" id="j-audio-tip" hidden>의견이 나오면 멈추고, 아래 칸의 "지금 시각 넣기"를 눌러요.</p>
 </div>
 
-<h3 class="gap">② 들은 말 그대로 적기 (20분)</h3>
+<h3 class="gap">② 들은 말 그대로 적기 (15분)</h3>
 <p class="sub">심사위원 이름은 쓰지 않고 "심사위원 1, 2, 3"으로 적어요. 내 말로 바꾸지 말고 들은 그대로 적어요. 칭찬도 적어요.</p>
 <div id="j-rows"></div>
 <div class="links"><button class="primary" id="j-add" type="button">+ 의견 하나 더</button></div>
@@ -180,24 +182,94 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="j-ver-1">결과물이 문제를 풀었다는 증거가 있었나요? 누구에게 써 보게 했고, 숫자가 있었나요? (말이 어려우면 아래 "회고에 쓰는 말"의 "예쁜 쓰레기 점검"부터 해 봐요)</label><textarea id="j-ver-1" data-s placeholder="○명에게 써 보게 했고 ○○가 나왔어요 / 아무에게도 써 보게 하지 않았어요"></textarea></div>
 <div class="field"><label for="j-ver-2">발표 전에 "이 정도면 성공"이라는 기준(가설)을 정했었나요? 지금 정한다면 무엇인가요? ("회고에 쓰는 말"의 가설 틀을 써요)</label><textarea id="j-ver-2" data-s placeholder="기준이 없었어요. 지금 정한다면: ○○가 ○○ 이상"></textarea></div></div>
 
-<h3 class="gap">⑤ 가장 아픈 의견 하나, "왜?"를 세 번 (5분)</h3>
+<h3 class="gap">⑤ 가장 아픈 의견 하나, "왜?"를 다섯 번 (5Y(Five Whys, 다섯 번 왜), 10분)</h3>
 <div class="card">
-<p class="sub"><b>비유:</b> 병원 진단이에요. 심사위원의 말은 증상이고, "왜?"를 세 번 물어 원인을 찾고, 마지막에 처방 하나를 내려요.</p>
+<p class="sub"><b>비유:</b> 병원 진단이에요. 심사위원의 말은 증상이고, "왜?"를 다섯 번 물어 원인을 찾고, 마지막에 처방 하나를 내려요. 11/12 수업의 양파 껍질 벗기기와 같은 방법이에요. 세 번째쯤에서 "시간이 없었다", "AI가 이상했다"에서 멈추기 쉬워요. 다섯 번째 답은 <b>사람(누가 무엇을 못 하나), 돈(누가 왜 안 내나), 습관(지금은 무엇으로 버티나)</b> 중 하나에 닿아야 해요.</p>
 <div class="field"><label for="j-why0">가장 아팠던 의견 (위 기록에서 골라 그대로)</label><textarea id="j-why0" data-s placeholder="심사위원 ○: ○○"></textarea></div>
 <div class="field"><label for="j-why1">왜 그런 말을 들었을까요? (1)</label><textarea id="j-why1" data-s placeholder="왜냐하면 ○○"></textarea></div>
 <div class="field"><label for="j-why2">그건 또 왜 그랬을까요? (2)</label><textarea id="j-why2" data-s placeholder="왜냐하면 ○○"></textarea></div>
 <div class="field"><label for="j-why3">그건 또 왜 그랬을까요? (3)</label><textarea id="j-why3" data-s placeholder="왜냐하면 ○○"></textarea></div>
+<div class="field"><label for="j-why4">그건 또 왜 그랬을까요? (4)</label><textarea id="j-why4" data-s placeholder="왜냐하면 ○○"></textarea></div>
+<div class="field"><label for="j-why5">그건 또 왜 그랬을까요? (5) 사람, 돈, 습관 중 어디에 닿았나요?</label><textarea id="j-why5" data-s placeholder="왜냐하면 ○○. 닿은 곳: 사람 / 돈 / 습관"></textarea></div>
 <div class="field"><label for="j-root">뿌리 원인은 어느 갈래인가요?</label><select id="j-root"><option value="">골라요</option><option>기획</option><option>구현</option><option>결과 도출과 검증</option></select></div>
 <div class="field"><label for="j-fix">처방: 계속할지 바꿀지(피벗)를 먼저 적고, 고도화 목록에 넣을 한 가지와 완료 기준</label><textarea id="j-fix" data-s placeholder="○○를 ○○까지 고친다. 완료 기준: ○○"></textarea></div>
 </div>
 <div class="links"><button class="primary" id="j-copy" type="button">심사 의견과 성찰 복사</button></div>
 <p class="sub">복사한 글을 조 슬랙 스레드에 올려요. 오늘 오후 멘토링에서 이 글로 시작해요.</p>
-<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>심사위원의 말이 들은 그대로, 녹음 시각과 함께 적혀 있어요.</li><li>세 갈래 질문에 모두 답했어요. 모르면 모른다고 적었어요.</li><li>처방 한 가지에 완료 기준이 있어요.</li></ul></div>
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>심사위원의 말이 들은 그대로, 녹음 시각과 함께 적혀 있어요.</li><li>세 갈래 질문에 모두 답했어요. 모르면 모른다고 적었어요.</li><li>"왜?"를 다섯 번 물어, 마지막 답이 사람, 돈, 습관 중 하나에 닿았어요.</li><li>처방 한 가지에 완료 기준이 있어요.</li></ul></div>
 
 <details><summary>먼저 끝났다면: 다른 팀들은 초기 실패를 어떻게 돌아봤을까요?</summary><div class="body">
 <p><b>에어비앤비 · 기획과 검증</b><br>초기에 예약이 잘 안 되자, 창업자들이 직접 뉴욕의 집주인들을 찾아가 만났어요. 투자사 대표 폴 그레이엄은 이렇게 사용자를 직접 만나 일한 시기가 성공과 실패를 갈랐다고 썼어요.<br>우리에게 묻는 질문: 우리는 실제 사용자를 몇 명 만났나요?<br><a href="https://paulgraham.com/ds.html">폴 그레이엄 「Do Things that Don't Scale」(영어)</a></p>
 <p><b>토스 · 기획</b><br>송금 서비스 전에 여러 서비스를 내놓고 접은 뒤, "사람들이 매일 쓰면서 가장 불편하다고 느끼는 행동은 무엇인가"라는 질문으로 문제를 좁혔다고 정리돼 있어요.<br>우리에게 묻는 질문: 우리 문제는 "매일, 많이, 불편한" 문제였나요?<br><a href="https://brunch.co.kr/@venture-digest/91">「토스 이승건의 8번 실패, 포기 직전에 찾은 PMF」 정리 글</a></p>
 <p><b>당근 · 결과 검증</b><br>판교의 IT 직장인을 위해 만든 중고거래 게시판에 예상과 달리 동네 주민들이 반응했고, 그 반응을 보고 "동네 단위"로 방향을 바꿨다고 해요.<br>우리에게 묻는 질문: 우리가 정한 사용자와 실제로 반응한 사용자는 같았나요?<br><a href="https://byline.network/2024/04/22-327/">바이라인네트워크 「당근이 이메일을 버리고 지역 인증을 도입했을 때」</a></p>
+</div></details>
+</section>
+
+<section id="plan">
+<span class="eyebrow">12:00~12:20 · 조별 · 고도화 목록을 정하기 전에</span>
+<h2>기획 다시 보기: 조개껍데기를 만들지 않으려면</h2>
+<p class="lead">이번 평가에서 배점이 가장 컸던 곳은 기획, 그중에서도 <b>문제를 정하고 진단하는 부분</b>이었어요. 강사가 본 이번 발표의 공통점은 이거예요. 5Y, 고객여정지도, 퍼소나의 미해결 과제로 문제의 뿌리까지 내려가기 전에, 눈앞의 작은 불편 하나를 붙잡고 만들기 시작한 팀이 많았어요.</p>
+<div class="card red"><h3>비유: 바닷가의 예쁜 조개껍데기</h3>
+<p>겉은 반짝이는데 속은 비어 있어요. 화면은 예쁘고 시연도 돌아가는데, 아무도 다시 열지 않는 앱이 그래요. 이런 앱은 보통 세 가지 문제에서 나와요.</p>
+<ul><li><b>돈이 되지 않는 문제:</b> 불편하긴 한데, 그걸 풀려고 돈이나 시간을 쓰는 사람이 없어요.</li>
+<li><b>담당자만 좋아하는 문제:</b> 공공기관 담당자가 보고서에 쓰기 좋은 주제지만, 실제로 쓸 시민이나 직원은 지금 방식으로 충분해요. B2G(Business to Government, 기업이 정부·기관에 파는 사업)가 나쁜 게 아니에요. "기관이 예산을 대 주면 된다"가 유일한 돈줄이면 위험해요.</li>
+<li><b>잘게 쪼갠 작은 문제:</b> 큰 문제의 뿌리는 그대로 두고, 그중 만들기 쉬운 조각 하나만 고쳤어요.</li></ul>
+<p class="sub"><b>실제로 있었던 일:</b> 행정안전부의 2023년 공공앱 성과 점검에서 673개 중 126개가 폐기 권고를 받았고, 이 앱들을 만드는 데 약 95억 원이 들었다고 보도됐어요 (<a href="https://m.seoul.co.kr/news/2024/09/04/20240904001005" target="_blank" rel="noopener">서울신문, 2024</a>). 망한 스타트업 101곳의 실패 회고를 모은 CB Insights 분석에서는 "시장이 원하지 않았다"가 1위로, 42%였다고 전해져요 (<a href="https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/" target="_blank" rel="noopener">Fortune, 2014</a>). 둘 다 기사로 전해진 숫자예요.</p></div>
+
+<h3 class="gap">① 고객여정지도(CJM)에서 우리가 고친 순간 (3분)</h3>
+<div class="card">
+<p class="sub">11/12에 그린 6단계 여정을 꺼내요. 우리 기능은 퍼소나의 하루 중 어느 순간을 바꾸나요? 감정이 가장 낮은 순간을 고칠수록 "다시 쓸 이유"가 생겨요.</p>
+<div class="field"><label for="p-stage">우리 기능이 들어가는 여정 단계</label><select id="p-stage" data-p><option value="">골라요</option><option>문제 자각</option><option>탐색</option><option>비교·의심</option><option>결정(구매·신청)</option><option>첫 사용</option><option>다시 쓰기·자랑</option><option>모르겠음</option></select></div>
+<div class="field"><label for="p-stage-why">그 순간 퍼소나는 무엇을 하고, 무엇을 느끼나요? 여정에서 감정이 가장 낮은 순간이 맞나요?</label><textarea id="p-stage-why" data-s placeholder="○○ 단계에서 ○○를 하다가 ○○ 때문에 짜증이 나요. 가장 낮은 순간은 사실 ○○ 단계예요"></textarea></div>
+</div>
+
+<h3 class="gap">② 퍼소나의 미해결 과제 한 문장 (3분)</h3>
+<div class="card">
+<p class="sub"><b>비유:</b> 사람들은 밀크셰이크를 "사는" 게 아니라, 출근길 지루함을 달래려고 "고용"한다는 이야기가 있어요. 우리 서비스를 고용하는 이유, 곧 아직 아무도 제대로 못 풀어 준 일을 적어요. 이 생각법을 JTBD(Jobs To Be Done, 해야 할 일)라고 불러요 (<a href="https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing" target="_blank" rel="noopener">하버드 경영대학원, 밀크셰이크 사례</a>).</p>
+<div class="field"><label for="p-job">[퍼소나]는 [상황]에서 [하려는 일]을 하려는데, [막히는 이유] 때문에 아직 못 끝내요</label><textarea id="p-job" data-s placeholder="[퍼소나]는 [상황]에서 [하려는 일]을 하려는데, [막히는 이유] 때문에 아직 못 끝내요"></textarea></div>
+<div class="field"><label for="p-now">지금은 그 일을 무엇으로 하나요? (그냥 참기도 답이에요. 이게 진짜 경쟁자예요)</label><textarea id="p-now" data-s placeholder="지금은 ○○로 해요. 불편한 점: ○○"></textarea></div>
+<div class="field"><label for="p-big">5Y 끝에서 찾은 큰 문제 한 문장</label><textarea id="p-big" data-s placeholder="1부 ⑤의 다섯 번째 답을 문제 문장으로"></textarea></div>
+<div class="field"><label for="p-small">우리가 실제로 만든 기능이 푸는 문제 한 문장</label><textarea id="p-small" data-s placeholder="우리 기능은 ○○를 풀어요"></textarea></div>
+<p class="sub">두 문장을 나란히 읽어요. 아래 문장이 위 문장의 한 칸을 확실히 메우나요, 아니면 옆에 붙은 작은 불편인가요? ③의 6번 질문에서 답해요.</p>
+</div>
+
+<h3 class="gap">③ 정신 차리기 6문: 근거로 답해요 (10분)</h3>
+<div class="card">
+<p class="sub">"예"라고 하려면 근거가 있어야 해요. 느낌뿐이면 "예, 느낌만", 모르면 "모르겠음"을 골라요. 모르겠음은 부끄러운 답이 아니라 이번 주 확인 과제예요.</p>
+<div class="field"><label for="p-q1">1. <b>돈이나 시간을 이미 쓰는 사람:</b> 이 불편 때문에 지금 돈이나 시간을 쓰고 있는 사람을 이름(역할)으로 말할 수 있어요.</label><select id="p-q1" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q1e" data-s placeholder="근거: 예: 매주 토요일 2시간씩 손으로 정리하는 ○○ 담당자"></textarea></div>
+<div class="field"><label for="p-q2">2. <b>돈 내는 사람:</b> 누가 돈을 내는지 적을 수 있고, 그 사람에게 직접 물어봤어요.</label><select id="p-q2" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q2e" data-s placeholder="근거: 예: 가게 사장님 3명에게 물었고 1명이 월 ○원이면 낸다고 함"></textarea></div>
+<div class="field"><label for="p-q3">3. <b>공공기관 없이도:</b> "시청이나 기관이 예산을 대 주면"을 빼도 서비스가 돌아가요. 기관이 산다면, 담당자가 아니라 실제로 쓰는 시민이나 직원이 자주 쓴다는 근거가 있어요.</label><select id="p-q3" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q3e" data-s placeholder="근거: 예: 기관 없이도 ○○가 돈을 냄 / 아직 기관 예산이 유일한 돈"></textarea></div>
+<div class="field"><label for="p-q4">4. <b>지금 쓰는 방법보다 낫다:</b> 사람들이 지금 쓰는 방법(지도 앱, 공식 앱, 엑셀, 전화, 그냥 참기)보다 눈에 띄게 나은 점을 써 본 사람의 말로 댈 수 있어요.</label><select id="p-q4" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q4e" data-s placeholder="근거: 예: 카카오맵으로 7분 걸리던 걸 1분에 끝냈다고 함"></textarea></div>
+<div class="field"><label for="p-q5">5. <b>자주 쓴다:</b> 퍼소나가 한 달에 몇 번 쓸 일이 생기는지 말할 수 있어요. 일 년에 한두 번이면 아니요예요.</label><select id="p-q5" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q5e" data-s placeholder="근거: 예: 출장 올 때마다, 한 달 2번"></textarea></div>
+<div class="field"><label for="p-q6">6. <b>큰 문제의 한 칸:</b> 우리가 만든 기능이 5Y 끝에서 찾은 큰 문제와 바로 이어져요. 작은 불편 하나만 따로 떼어 고친 게 아니에요.</label><select id="p-q6" data-p><option value="">골라요</option><option value="ev">예, 근거 있음</option><option value="feel">예, 느낌만</option><option value="no">아니요</option><option value="dk">모르겠음</option></select><textarea id="p-q6e" data-s placeholder="근거: 예: 큰 문제 ○○ 중 ○○ 단계를 풂"></textarea></div>
+<p id="p-res" class="sub" aria-live="polite"></p>
+<div class="field"><label for="p-task">이번 주 확인 과제 하나: 가장 아픈 "아니요"나 "모르겠음"을 누구에게, 무엇을 물어 언제까지 확인할까요?</label><textarea id="p-task" data-s placeholder="○/○까지 ○○ ○명에게 ○○를 물어 ○명 중 ○명을 센다"></textarea></div>
+</div>
+<div class="links"><button class="primary" id="p-copy" type="button">기획 다시 보기 복사</button></div>
+<p class="sub">12:20 고도화 목록 3개 중 <b>1번은 이 확인 과제</b>로 해요. 나머지 두 개는 구현과 발표 쪽에서 골라요.</p>
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>미해결 과제 문장에 상황과 막히는 이유가 들어 있어요.</li><li>6문 모두에 답했고, "예"에는 근거가 적혀 있어요.</li><li>확인 과제에 사람, 질문, 날짜, 셀 숫자가 있어요.</li></ul></div>
+
+<h3 class="gap">이미 배운 것으로 고쳐요: 날짜별 복습 지도</h3>
+<p class="sub">새 방법을 찾지 않아도 돼요. 아래 수업에서 이미 배운 도구가 이번 발표의 빈칸을 채워요. 우리 조에 맞는 줄 하나만 골라 다시 해 봐요.</p>
+<div class="rvs">
+<div class="rv"><p class="rv-d">10/27(화) · Day 2 · 퍼소나·고객여정·페인포인트 기초</p><p><b>이런 팀에게:</b> 기능부터 정하고 사람은 나중에 붙인 팀</p><p><b>지금 다시 할 일:</b> 별첨 P02 프롬프트를 우리 서비스 이름으로 다시 돌려, 퍼소나 3명 중 "돈과 시간을 이미 쓰는 한 명"을 고르기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/6FvsDN1JWUfx3NeA7aA77V" target="_blank" rel="noopener">별첨 · 복습 프롬프트</a></p></div>
+<div class="rv"><p class="rv-d">11/9(월) ~ 11/11(수) · Day 11~13 · 비즈니스 모델(BM)과 가치사슬, BM 캔버스</p><p><b>이런 팀에게:</b> 돈이 되지 않는 문제, 돈 내는 사람이 비어 있는 기획</p><p><b>지금 다시 할 일:</b> BM 캔버스의 "누가 돈을 내나" 칸을 실제 이름(역할)으로 채우고, 공공 예산 칸을 지운 뒤에도 돌아가는지 보기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/6FvsDN1JWUfx3NeA7aA77V" target="_blank" rel="noopener">별첨 · 지금까지 배운 것 표</a></p></div>
+<div class="rv"><p class="rv-d">11/10(화) · Day 12 · 퍼소나 분석 스킬</p><p><b>이런 팀에게:</b> "가상 인물"에 그친 퍼소나</p><p><b>지금 다시 할 일:</b> 퍼소나 한 명에게 실제 사람의 말(인터뷰 한 줄)을 하나라도 붙이기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/Ea8wGSRupFJEaNRQQrwxbX" target="_blank" rel="noopener">퍼소나 분석 스킬 요약</a></p></div>
+<div class="rv"><p class="rv-d">11/12(목) · Day 14 · 퍼소나 + 고객여정지도(CJM) + 5-Whys(양파 껍질)</p><p><b>이런 팀에게:</b> "왜?"를 세 번에서 멈춤, 여정의 어느 순간을 고치는지 모름</p><p><b>지금 다시 할 일:</b> 5-Whys를 다섯 번까지 다시 하고, 6단계 여정에서 감정이 가장 낮은 칸 하나에 우리 기능을 놓아 보기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/6Ts7gNkcU1nMu6ocBQPxfX" target="_blank" rel="noopener">라라스윗 실습 가이드</a></p></div>
+<div class="rv"><p class="rv-d">11/12(목) · Day 14 보강 · 5-Whys와 CJM 개념 슬라이드</p><p><b>이런 팀에게:</b> 개념을 말로만 알고 기획서에 안 쓴 팀</p><p><b>지금 다시 할 일:</b> 슬라이드의 양파 껍질 예시를 우리 문제로 바꿔 한 장 만들기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/3PsLP3gswKCNjsxgrPxko4" target="_blank" rel="noopener">Day 14 보강 해설 덱</a></p></div>
+<div class="rv"><p class="rv-d">11/12(목) · Day 14 예시 · 여정지도 한 장</p><p><b>이런 팀에게:</b> 여정지도가 없거나 기능 목록과 섞인 팀</p><p><b>지금 다시 할 일:</b> 예시처럼 단계마다 행동, 생각, 감정을 나눠 그리고, 우리 기능이 들어가는 칸에 표시하기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/ESiScHdo2tTaAyKHiWt3jf" target="_blank" rel="noopener">유지어터 윤서 여정지도</a></p></div>
+<div class="rv"><p class="rv-d">11/13(금) · Day 15 · 경쟁 분석, 매출 인수분해, 5-Whys 심화, "왜냐하면"이 붙은 가설</p><p><b>이런 팀에게:</b> 지금 쓰는 방법(경쟁자)을 안 봄, 숫자 근거 없는 가설</p><p><b>지금 다시 할 일:</b> "지금은 무엇으로 해결하나요?"에 답하는 비교표 한 장, 매출(또는 아낀 시간) 식 한 줄, 가설마다 "왜냐하면 + 근거"</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/RRJRhDhqRxiPT292MKoeBd" target="_blank" rel="noopener">Day 15 · 경쟁 분석</a></p></div>
+<div class="rv"><p class="rv-d">11/16(월) · Day 16 · 직무마다 다른 MVP(Minimum Viable Product, 최소 기능 제품)</p><p><b>이런 팀에게:</b> 다 만들려다 아무것도 검증 못 함</p><p><b>지금 다시 할 일:</b> 큰 문제의 한 칸만 푸는 가장 작은 판을 다시 정하기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/Jd3TjZhwSwPpdmJRTUhj8R" target="_blank" rel="noopener">Day 16 · 업무 간편화 MVP</a></p></div>
+<div class="rv"><p class="rv-d">11/17(화) · Day 17 · 사용자 테스트와 MVP v1</p><p><b>이런 팀에게:</b> 써 본 사람의 반응 기록이 없음</p><p><b>지금 다시 할 일:</b> 조 밖의 사람 5명에게 써 보게 하고 "어디서 멈췄나"를 세기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/RrpkkvvPyLDNjQQnGKu2nA" target="_blank" rel="noopener">Day 17 · 사용자 테스트</a></p></div>
+<div class="rv"><p class="rv-d">11/18(수) · Day 18 · 3분 피칭</p><p><b>이런 팀에게:</b> 문제 문장이 흐릿해 심사위원이 되물음</p><p><b>지금 다시 할 일:</b> "[고객]은 [문제]를 겪는다. 우리는 [근거]를 보고 [가설]을 세웠다" 한 문장을 5Y 결과로 다시 쓰기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/KaRPsojJAQKBYHZUQjrPc3" target="_blank" rel="noopener">Day 18 · 3분 피칭</a></p></div>
+<div class="rv"><p class="rv-d">12/11(금) · 해커톤 1위의 일하는 법 12가지</p><p><b>이런 팀에게:</b> 한 장면, 숫자 한 줄, "써 보고 싶은가" 기록이 없음</p><p><b>지금 다시 할 일:</b> 12가지 중 "한 장면", "숫자 한 줄", "써 보고 싶은가" 세 칸만 우리 것으로 채우기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/F35g56SVqKsZgz5qHiCF8e" target="_blank" rel="noopener">만 개의 가게: 듣기와 멘토링 워크플로우</a></p></div>
+<div class="rv"><p class="rv-d">12/11(금) · 6개 조 파산 시뮬레이션</p><p><b>이런 팀에게:</b> 모든 조의 버팀목이 "누군가 돈을 낸다"는 확인 안 된 가정, 멈추는 이유 1위는 "쓰는 사람이 없음"</p><p><b>지금 다시 할 일:</b> 우리 조 카드의 "가장 먼저 확인할 것"을 이번 주 확인 과제로 그대로 가져오기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/Sxf9be13j5YdjAwmjEaKvu" target="_blank" rel="noopener">6개 조 파산 시뮬레이션</a></p></div>
+<div class="rv"><p class="rv-d">12/11(금) · 대항군 키트</p><p><b>이런 팀에게:</b> 우리 기획을 우리끼리만 칭찬함</p><p><b>지금 다시 할 일:</b> AI에게 "이 서비스가 망하는 조건 4개"를 시키고, 막을 수 없는 것 하나를 회고에 적기</p><p class="rv-l">자료: <a href="https://claude.ai/artifact/DcXgyfG8Mc2hSpmczYZqZR" target="_blank" rel="noopener">대항군 키트</a></p></div>
+</div>
+<details><summary>더 읽을거리 (영어 자료 포함)</summary><div class="body">
+<p><a href="https://www.lean.org/lexicon-terms/five-whys/" target="_blank" rel="noopener">린 엔터프라이즈 연구소, 다섯 번 왜(Five Whys)</a>: 토요타에서 퍼진 방법이에요. 숫자 5가 중요한 게 아니라, 뿌리 원인에 닿을 때까지 묻는 게 핵심이라고 해요.</p>
+<p><a href="https://www.nngroup.com/articles/journey-mapping-101/" target="_blank" rel="noopener">닐슨 노먼 그룹, 여정지도 101</a>: 여정지도는 사람이 목표를 이루려고 거치는 과정을 그린 것이고, 인터뷰나 관찰로 그려야 한다고 해요.</p>
+<p><a href="https://www.shortform.com/blog/what-is-the-mom-test/" target="_blank" rel="noopener">마미 테스트(The Mom Test) 요약</a>: 엄마도 거짓말 못 하게 묻는 인터뷰 규칙이에요. 내 아이디어를 말하지 말고, 그 사람의 지난 행동을 구체적으로 물어요. 확인 과제를 물을 때 써요.</p>
 </div></details>
 </section>
 
@@ -391,7 +463,7 @@ $('copyBtn').addEventListener('click',()=>{const t=$('out').textContent,done=ok=
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 $('clearBtn').addEventListener('click',()=>{$('clearAsk').hidden=false});
 $('clearNo').addEventListener('click',()=>{$('clearAsk').hidden=true});
-$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});rows=[{t:'',j:'',q:'',c:'',s:''}];saveRows();drawRows();drawSum();mrows=[blankM()];saveM();drawM();drawMS();updU();['j-team','j-root'].forEach(i=>{$(i).value='';put(i,'')});boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
+$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});rows=[{t:'',j:'',q:'',c:'',s:''}];saveRows();drawRows();drawSum();mrows=[blankM()];saveM();drawM();drawMS();updU();['j-team','j-root','p-stage','p-q1','p-q2','p-q3','p-q4','p-q5','p-q6'].forEach(i=>{$(i).value='';put(i,'')});if(typeof updP==='function')updP();boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j))}}),{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>io.observe(s))}
 links[0].classList.add('on');
@@ -427,7 +499,7 @@ $('j-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files
 function judgeText(){const f=i=>v(i)||blank;
   return ['# '+($('j-team').value||'[채울 곳]')+' 발표회 심사 의견과 성찰','','## 들은 말 그대로',...rows.filter(r=>r.q.trim()).map(r=>'- '+(r.t?'['+r.t+'] ':'')+(r.j||'심사위원')+': '+r.q.trim()+' (갈래: '+(r.c||'미정')+' / 우리 생각: '+(r.s||'미정')+')'),'',
   '## 기획의 문제','- 풀려던 문제와 근거: '+f('j-plan-1'),'- 되물은 곳과 이유: '+f('j-plan-2'),'','## 구현의 문제','- 못 만든 것, 안 된 것: '+f('j-build-1'),'- 이유: '+f('j-build-2'),'','## 결과 도출과 검증의 문제','- 증거: '+f('j-ver-1'),'- 성공 기준: '+f('j-ver-2'),'',
-  '## 가장 아픈 의견, 왜? 세 번',f('j-why0'),'- 왜 1: '+f('j-why1'),'- 왜 2: '+f('j-why2'),'- 왜 3: '+f('j-why3'),'- 뿌리 원인: '+($('j-root').value||blank),'- 처방: '+f('j-fix')].join('\n')}
+  '## 가장 아픈 의견, 왜? 다섯 번 (5Y)',f('j-why0'),'- 왜 1: '+f('j-why1'),'- 왜 2: '+f('j-why2'),'- 왜 3: '+f('j-why3'),'- 왜 4: '+f('j-why4'),'- 왜 5: '+f('j-why5'),'- 뿌리 원인: '+($('j-root').value||blank),'- 처방: '+f('j-fix')].join('\n')}
 $('j-copy').addEventListener('click',()=>{const t=judgeText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 drawRows();drawSum();
@@ -466,6 +538,22 @@ const UQ=['u1','u2','u3','u4','u5'];
 function updU(){const n=UQ.filter(i=>$(i).checked).length,e=$('u-res');
   e.textContent=n+'개 체크했어요. '+(n<=1?'지금은 예쁜 쓰레기에 가까울 수 있어요. 비어 있는 칸이 고도화 목록의 후보예요.':n<=3?'절반쯤 확인했어요. 비어 있는 칸부터 채워 봐요.':'단단한 편이에요. 어떻게 확인했는지 3부 결과 칸에 적어 둬요.')}
 UQ.forEach(i=>$(i).addEventListener('change',updU));updU();
+
+const PQ=['p-q1','p-q2','p-q3','p-q4','p-q5','p-q6'],PS=['p-stage',...PQ];
+const PL={ev:'예, 근거 있음',feel:'예, 느낌만',no:'아니요',dk:'모르겠음'};
+PS.forEach(i=>{const s=get(i);if(s!=null)$(i).value=s;$(i).addEventListener('change',()=>{put(i,$(i).value);updP()})});
+function updP(){const c={ev:0,feel:0,no:0,dk:0,'':0};PQ.forEach(i=>c[$(i).value]++);const r=$('p-res');
+ if(c['']===6){r.textContent='';return}
+ const weak=c.no+c.dk+c.feel;
+ r.textContent='근거 있는 예 '+c.ev+'개, 느낌만 '+c.feel+'개, 아니요 '+c.no+'개, 모르겠음 '+c.dk+'개. '+(c['']?'아직 '+c['']+'문 남았어요. ':'')+
+  (weak>=4?'조개껍데기 경고예요. 기능을 더 만들기 전에 확인 과제부터 해요.':weak>=2?'뼈대는 있어요. 약한 칸 하나를 이번 주에 확인해요.':'단단한 편이에요. 근거를 발표 장표에 옮겨요.')}
+function planText(){const f=i=>v(i)||blank,s=i=>$(i).value||blank;
+ return ['# 기획 다시 보기 ('+($('j-team').value||'[조]')+')','## 고객여정지도에서 고친 순간','- 단계: '+s('p-stage'),'- 그 순간: '+f('p-stage-why'),
+ '## 퍼소나의 미해결 과제',f('p-job'),'- 지금 쓰는 방법: '+f('p-now'),'- 5Y 끝의 큰 문제: '+f('p-big'),'- 우리 기능이 푸는 문제: '+f('p-small'),
+ '## 정신 차리기 6문',...PQ.map((i,n)=>'- '+(n+1)+'. '+(PL[$(i).value]||blank)+' / 근거: '+f(i+'e')),'## 이번 주 확인 과제',f('p-task')].join('\n')}
+$('p-copy').addEventListener('click',()=>{const t=planText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
+updP();
 hints();out();bar();
 }
 </script>
