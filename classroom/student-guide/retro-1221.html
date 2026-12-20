@@ -69,6 +69,7 @@ tr:last-child td{border-bottom:0}
 .check input{width:32px;height:32px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
 .check span{flex:1;min-width:0}
 .check input:checked + span{color:var(--sub);text-decoration:line-through}
+#terms .check input:checked + span{text-decoration:none;color:var(--ink);font-weight:700}
 .progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 20px}
 .progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
 details{background:var(--card);border-radius:20px;margin:0 0 12px;padding:0 28px}
@@ -112,7 +113,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 .primary{font:inherit;font-weight:800;font-size:20px;color:var(--blue-ink);background:var(--blue);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;min-height:44px}
 </style>
 </head><body><div class="wrap">
-<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#notes">회의록</a><a href="#stuck">막히면</a></nav>
+<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#notes">회의록</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
 
 <section id="map">
 <span class="eyebrow">마지막 주 · 12/21(월) 오전</span>
@@ -176,8 +177,8 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="j-build-1">계획했지만 못 만든 것, 만들었지만 시연에서 안 된 것은 무엇인가요?</label><textarea id="j-build-1" data-s placeholder="못 만든 것: ○○ / 시연에서 안 된 것: ○○"></textarea></div>
 <div class="field"><label for="j-build-2">왜 그랬나요? 시간, 도구, 범위를 너무 크게 잡음, 역할 나눔 중 무엇이었나요?</label><textarea id="j-build-2" data-s placeholder="범위를 ○○까지 잡았는데 ○○ 때문에"></textarea></div></div>
 <div class="card"><h3>결과 도출과 검증의 문제</h3><p class="sub">만든 것이 문제를 풀었다는 증거를 보여 줬나요?</p><ul id="j-list-ver" class="sub"></ul>
-<div class="field"><label for="j-ver-1">결과물이 문제를 풀었다는 증거가 있었나요? 누구에게 써 보게 했고, 숫자가 있었나요?</label><textarea id="j-ver-1" data-s placeholder="○명에게 써 보게 했고 ○○가 나왔어요 / 아무에게도 써 보게 하지 않았어요"></textarea></div>
-<div class="field"><label for="j-ver-2">발표 전에 "이 정도면 성공"이라는 기준을 정했었나요? 지금 정한다면 무엇인가요?</label><textarea id="j-ver-2" data-s placeholder="기준이 없었어요. 지금 정한다면: ○○가 ○○ 이상"></textarea></div></div>
+<div class="field"><label for="j-ver-1">결과물이 문제를 풀었다는 증거가 있었나요? 누구에게 써 보게 했고, 숫자가 있었나요? (말이 어려우면 아래 "회고에 쓰는 말"의 "예쁜 쓰레기 점검"부터 해 봐요)</label><textarea id="j-ver-1" data-s placeholder="○명에게 써 보게 했고 ○○가 나왔어요 / 아무에게도 써 보게 하지 않았어요"></textarea></div>
+<div class="field"><label for="j-ver-2">발표 전에 "이 정도면 성공"이라는 기준(가설)을 정했었나요? 지금 정한다면 무엇인가요? ("회고에 쓰는 말"의 가설 틀을 써요)</label><textarea id="j-ver-2" data-s placeholder="기준이 없었어요. 지금 정한다면: ○○가 ○○ 이상"></textarea></div></div>
 
 <h3 class="gap">⑤ 가장 아픈 의견 하나, "왜?"를 세 번 (5분)</h3>
 <div class="card">
@@ -187,7 +188,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="j-why2">그건 또 왜 그랬을까요? (2)</label><textarea id="j-why2" data-s placeholder="왜냐하면 ○○"></textarea></div>
 <div class="field"><label for="j-why3">그건 또 왜 그랬을까요? (3)</label><textarea id="j-why3" data-s placeholder="왜냐하면 ○○"></textarea></div>
 <div class="field"><label for="j-root">뿌리 원인은 어느 갈래인가요?</label><select id="j-root"><option value="">골라요</option><option>기획</option><option>구현</option><option>결과 도출과 검증</option></select></div>
-<div class="field"><label for="j-fix">처방: 고도화 목록에 넣을 한 가지와 완료 기준</label><textarea id="j-fix" data-s placeholder="○○를 ○○까지 고친다. 완료 기준: ○○"></textarea></div>
+<div class="field"><label for="j-fix">처방: 계속할지 바꿀지(피벗)를 먼저 적고, 고도화 목록에 넣을 한 가지와 완료 기준</label><textarea id="j-fix" data-s placeholder="○○를 ○○까지 고친다. 완료 기준: ○○"></textarea></div>
 </div>
 <div class="links"><button class="primary" id="j-copy" type="button">심사 의견과 성찰 복사</button></div>
 <p class="sub">복사한 글을 조 슬랙 스레드에 올려요. 오늘 오후 멘토링에서 이 글로 시작해요.</p>
@@ -273,6 +274,83 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>멘토링과 팀 회의가 날짜순으로 적혀 있어요.</li><li>회의마다 "정한 것"과 "실제로 했나"가 적혀 있어요.</li><li>심사 의견과 겹치는 조언을 하나 이상 찾았거나, 없다고 적었어요.</li></ul></div>
 </section>
 
+<section id="terms">
+<span class="eyebrow">언제든 · 회의와 면접에서 자주 들리는 말</span>
+<h2>회고에 쓰는 말</h2>
+<p class="lead"><b>왜 해요?</b> 심사위원, CJ 현직자 멘토, 면접관이 쓰는 말을 알아야 들은 말이 어디를 가리키는지 알 수 있어요. 말마다 "우리 회고의 어느 칸에 쓰는지"를 붙여 놓았어요. 눌러서 열어요.</p>
+
+<div class="card warn"><h3>예쁜 쓰레기 점검 (속어)</h3>
+<p><b>예쁜 쓰레기</b>는 공식 용어가 아니라 속어예요. 겉모습(화면, 디자인)은 그럴듯한데 실제로 쓰는 사람이 없는 결과물을 놀리듯 부르는 말이에요.</p>
+<p class="sub"><b>비유:</b> 진열장에만 두는 비싼 접시예요. 사진으로는 예쁜데, 밥을 먹을 때는 아무도 쓰지 않아요.</p>
+<p class="sub"><b>이건 맞아요:</b> 쓸모를 확인하지 않은 채 겉모습만 다듬은 것. <b>이건 아니에요:</b> 디자인이 예쁜 것 자체. 예쁘면서 쓰이는 서비스도 많아요.</p>
+<p><b>우리 프로젝트 점검</b>: 맞는 것에 체크해요.</p>
+<div class="checks"><label class="check"><input type="checkbox" id="u1" data-k="u1"><span>만든 것을 우리 조 밖의 사람이 한 명이라도 써 봤어요.</span></label><label class="check"><input type="checkbox" id="u2" data-k="u2"><span>그 사람이 쓰는 모습을 보거나 물어서, 새로 알게 된 것이 있어요.</span></label><label class="check"><input type="checkbox" id="u3" data-k="u3"><span>발표 전에 "이 정도면 성공"이라는 기준을 적어 뒀어요.</span></label><label class="check"><input type="checkbox" id="u4" data-k="u4"><span>발표에 쓴 숫자가 방문 수 같은 보기 좋은 숫자가 아니라, 다시 쓴 사람이나 문의한 사람 같은 행동이에요.</span></label><label class="check"><input type="checkbox" id="u5" data-k="u5"><span>이 서비스가 없어지면 아쉬워할 사람을 한 명이라도 떠올릴 수 있어요.</span></label></div>
+<p id="u-res" class="hint show warn" style="margin-top:12px"></p>
+<p class="sub">체크가 적다고 실패는 아니에요. 비어 있는 칸이 고도화 목록의 후보예요.</p></div>
+
+<details><summary>MVP (Minimum Viable Product, 최소 기능 제품)</summary><div class="body">
+<p><b>뜻:</b> 완성품이 아니라, 가장 작게 만들어서 고객 반응을 보는 버전이에요. 목적은 "많이 만들기"가 아니라 "빨리 배우기"예요.</p>
+<p><b>비유:</b> 식당을 차리기 전의 시식 코너예요. 작은 접시 하나로 사람들 표정을 봐요.</p>
+<p><b>자주 하는 오해:</b> 기획서의 기능 몇 개를 덜어 내면 MVP라고 생각하는 거예요. 기능 수가 아니라 "믿고 있는 것(가정)의 수"를 줄여야 해요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 1부 구현 질문 "계획했지만 못 만든 것"에 답한 뒤, "그게 없어도 우리 문제가 풀리는지 확인할 수 있었나?"를 한 번 더 물어요.</p></div></details>
+
+<details><summary>린 스타트업, 린 개발 (lean: 군더더기 없는)</summary><div class="body">
+<p><b>뜻:</b> 낭비를 줄이고 <b>만들기 → 측정하기 → 배우기</b>(Build-Measure-Learn) 한 바퀴를 짧게 여러 번 돌리는 방식이에요. 린 개발은 같은 생각으로, 크게 한 번 만들지 않고 작게 만들어 확인하며 나아가는 개발 방식이에요.</p>
+<p><b>비유:</b> 국을 끓이면서 중간중간 간을 보는 것이에요. 다 끓인 뒤 처음 맛보면 이미 늦어요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 2부 팀 KPT의 Problem 칸에 "우리는 이 한 바퀴를 발표 전에 몇 번 돌았나?"를 적어요. 한 번도 못 돌았다면 그것이 뿌리 원인일 수 있어요.</p></div></details>
+
+<details><summary>검증된 학습 (validated learning)</summary><div class="body">
+<p><b>뜻:</b> 진전의 단위는 "만든 기능 수"가 아니라 "확인된 배움"이라는 생각이에요. 린 스타트업의 중심 생각이에요.</p>
+<p><b>비유:</b> 공부 시간이 아니라 시험 점수로 실력을 재는 것이에요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 3부 결과 칸에 "기능 ○개를 만들었어요" 대신 "○○를 알게 됐어요 (어떻게 알았는지)"를 적어요. 면접에서도 이 문장이 더 강해요.</p></div></details>
+
+<details><summary>가설 (hypothesis)</summary><div class="body">
+<p><b>뜻:</b> 아직 확인하지 않은 추측이에요. 좋은 가설은 틀렸는지 맞았는지 알 수 있게 써요.</p>
+<p><b>틀:</b> "○○한 사람은 ○○를 쓰면 ○○할 것이다. 맞다면 ○○가 ○○ 이상 보일 것이다."</p>
+<p><b>비유:</b> 일기예보예요. "내일 비 올 확률 70%"라고 말해 놓으면 내일 맞았는지 알 수 있어요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 1부 검증 질문 "성공 기준을 정했었나요?"에 이 틀로 답해요.</p></div></details>
+
+<details><summary>피벗, 지속 (pivot, persevere)</summary><div class="body">
+<p><b>뜻:</b> 배운 것을 보고 방향을 바꾸는 것(피벗)과 그대로 가는 것(지속) 중 하나를 고르는 결정이에요.</p>
+<p><b>비유:</b> 농구의 피벗이에요. 한 발은 땅에 붙이고, 다른 발로 방향만 바꿔요. 전부 버리는 것이 아니에요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 1부 ⑤ 처방 칸에 "계속 / 바꿈" 중 무엇인지 먼저 적고, 이유를 한 줄 달아요. 당근이 회사 단위에서 동네 단위로 바꾼 것이 한 예시예요.</p></div></details>
+
+<details><summary>페인포인트 (pain point)</summary><div class="body">
+<p><b>뜻:</b> 사용자가 실제로 겪는 불편이나 괴로움이에요.</p>
+<p><b>비유:</b> 신발 속 작은 돌멩이예요. 본인은 걸을 때마다 아픈데, 겉에서는 안 보여요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 1부 기획 질문 "누구의 어떤 문제였나요?"에서 "어떤 문제"가 바로 이것이에요. "매일, 자주, 많이 불편한가?"를 같이 적어요.</p></div></details>
+
+<details><summary>PMF (Product-Market Fit, 제품-시장 적합성)</summary><div class="body">
+<p><b>뜻:</b> 만든 것이 시장이 실제로 원하는 것과 맞아떨어진 상태예요. 한 가지 신호로, 사용자에게 "이 제품이 없어지면 어떨 것 같아요?"라고 물었을 때 40% 이상이 "매우 실망할 것"이라고 답하는 방법이 알려져 있어요 (기준은 자료마다 달라요).</p>
+<p><b>비유:</b> 자물쇠와 열쇠예요. 모양이 딱 맞아야 돌아가요.</p>
+<p><b>주의:</b> 부트캠프 프로젝트는 PMF를 말하는 단계가 아니에요. 우리는 그 전 단계인 "문제가 진짜인지 확인하기"에 있어요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 위 점검 5번처럼 "없어지면 아쉬워할 사람이 있나?"만 가져와요.</p></div></details>
+
+<details><summary>퍼널, 리텐션 (funnel, retention)</summary><div class="body">
+<p><b>뜻:</b> 퍼널은 방문 → 가입 → 사용 → 결제처럼 단계마다 사람이 줄어드는 깔때기 모양의 흐름이에요. 리텐션은 한 번 쓴 사람이 다시 쓰는 비율이에요.</p>
+<p><b>비유:</b> 퍼널은 가게 입구에서 계산대까지 줄어드는 손님 수, 리텐션은 단골 비율이에요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 3부 결과 칸의 숫자를 "들어온 사람 수"에서 멈추지 말고 "다시 쓴 사람 수"까지 적어 봐요. 숫자가 없으면 [채울 곳]으로 두고 지어내지 않아요.</p></div></details>
+
+<details><summary>보기 좋은 숫자와 행동 숫자 (허영 지표와 행동 지표)</summary><div class="body">
+<p><b>뜻:</b> 방문자 수, 조회 수처럼 커 보이지만 사용자가 실제로 무엇을 했는지는 알려 주지 않는 숫자를 보기 좋은 숫자(허영 지표)라고 불러요. 다시 쓴 횟수, 문의, 결제처럼 행동을 보여 주는 숫자가 행동 지표예요.</p>
+<p><b>비유:</b> 가게 앞을 지나간 사람 수와 물건을 산 사람 수의 차이예요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 위 점검 4번, 그리고 이력서 한 줄에 넣을 숫자를 고를 때 써요.</p></div></details>
+
+<details><summary>우선순위 RICE (Reach, Impact, Confidence, Effort)</summary><div class="body">
+<p><b>뜻:</b> 할 일에 점수를 매기는 방법이에요. 도달 범위(Reach) × 영향(Impact) × 확신(Confidence) ÷ 노력(Effort)으로 계산해요.</p>
+<p><b>비유:</b> 장바구니에서 "효과는 크고 값은 싼 것"부터 담는 거예요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 오늘 12:00 "고도화 목록 3개"를 정할 때, 후보마다 1~5점으로 네 칸을 적어 비교해 봐요. 점수는 정답이 아니라 말하기 위한 도구예요.</p></div></details>
+
+<details><summary>북극성 지표 (North Star Metric)</summary><div class="body">
+<p><b>뜻:</b> 우리 서비스가 주는 핵심 가치를 가장 잘 보여 주는 숫자 하나예요.</p>
+<p><b>비유:</b> 밤바다에서 방향을 잡는 북극성이에요. 하나만 보면 팀이 같은 곳으로 가요.</p>
+<p><b>우리 회고에 쓰는 곳:</b> 1부 검증 질문 "성공 기준"을 한 숫자로 줄여 봐요. 예를 들면 "일주일 안에 다시 쓴 사람 수"처럼요.</p></div></details>
+
+<details><summary>회의에서 자주 들리는 속어 (정식 용어는 아니에요)</summary><div class="body">
+<ul><li><b>삽질:</b> 방향이 틀려서 한 헛수고. 회고에서는 "어디서 삽질했나?"가 Problem 칸의 좋은 질문이에요.</li><li><b>갈아엎다:</b> 지금까지 만든 것을 버리고 처음부터 다시 하는 것. 갈아엎은 이유와 그때 배운 것이 "막혔다가 푼 순간"의 재료예요.</li><li><b>땜빵:</b> 급한 불만 끄는 임시 처리. 땜빵으로 시연을 넘겼다면, 그 뒤 진짜로 고쳤는지 짝 검토에서 말해요.</li></ul>
+<p class="sub">면접에서는 속어보다 "방향을 잘못 잡아 시간을 썼어요", "처음부터 다시 만들었어요"처럼 풀어서 말해요.</p></div></details>
+</section>
+
 <section id="stuck">
 <h2>막히면</h2>
 <details><summary>결과에 넣을 숫자가 없어요</summary><div class="body">지어내지 말고 <b>[채울 곳]</b>으로 남겨요. 옆에 "어디서 구할 수 있는지"를 한 줄 적어요.</div></details>
@@ -313,7 +391,7 @@ $('copyBtn').addEventListener('click',()=>{const t=$('out').textContent,done=ok=
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 $('clearBtn').addEventListener('click',()=>{$('clearAsk').hidden=false});
 $('clearNo').addEventListener('click',()=>{$('clearAsk').hidden=true});
-$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});rows=[{t:'',j:'',q:'',c:'',s:''}];saveRows();drawRows();drawSum();mrows=[blankM()];saveM();drawM();drawMS();['j-team','j-root'].forEach(i=>{$(i).value='';put(i,'')});boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
+$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});rows=[{t:'',j:'',q:'',c:'',s:''}];saveRows();drawRows();drawSum();mrows=[blankM()];saveM();drawM();drawMS();updU();['j-team','j-root'].forEach(i=>{$(i).value='';put(i,'')});boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j))}}),{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>io.observe(s))}
 links[0].classList.add('on');
@@ -383,6 +461,11 @@ function meetText(){const f=i=>v(i)||blank;
 $('m-copy').addEventListener('click',()=>{const t=meetText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 drawM();drawMS();
+
+const UQ=['u1','u2','u3','u4','u5'];
+function updU(){const n=UQ.filter(i=>$(i).checked).length,e=$('u-res');
+  e.textContent=n+'개 체크했어요. '+(n<=1?'지금은 예쁜 쓰레기에 가까울 수 있어요. 비어 있는 칸이 고도화 목록의 후보예요.':n<=3?'절반쯤 확인했어요. 비어 있는 칸부터 채워 봐요.':'단단한 편이에요. 어떻게 확인했는지 3부 결과 칸에 적어 둬요.')}
+UQ.forEach(i=>$(i).addEventListener('change',updU));updU();
 hints();out();bar();
 }
 </script>
