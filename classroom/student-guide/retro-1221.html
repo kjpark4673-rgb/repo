@@ -245,9 +245,27 @@ a.link::after{content:" ↗";color:var(--blue)}
 <p id="p-res" class="sub" aria-live="polite"></p>
 <div class="field"><label for="p-task">이번 주 확인 과제 하나: 가장 아픈 "아니요"나 "모르겠음"을 누구에게, 무엇을 물어 언제까지 확인할까요?</label><textarea id="p-task" data-s placeholder="○/○까지 ○○ ○명에게 ○○를 물어 ○명 중 ○명을 센다"></textarea></div>
 </div>
+<h3 class="gap">④ 숫자로 답하는 기획: 주니어 PM 거울 5장 (4분)</h3>
+<div class="card warn">
+<p class="sub">현업 프로덕트 매니저(PM, Product Manager) 교육 광고에 "일 못하는 주니어 PM 특징" 다섯 가지가 돌았어요. 우리 발표를 비춰 보면 그대로 겹쳐요. <b>비유:</b> 건강검진표예요. "피곤해요"가 아니라 혈압 몇, 혈당 몇으로 말해야 의사가 처방을 내려요.</p>
+<ol>
+<li><b>감으로 기능을 만들고 A/B 테스트를 한다.</b> 실험 전에 "무엇을 바꾸면 어떤 숫자가 왜 오를지" 가설부터 적어요. 마이크로소프트 실험팀은 "가장 높은 사람의 의견(HiPPO, Highest Paid Person's Opinion)" 대신 고객 반응으로 정하라고 해요 (<a href="https://courses.cs.washington.edu/courses/cse454/13wi/papers/p959-kohavi.pdf" target="_blank" rel="noopener">Kohavi 외, 마이크로소프트 논문</a>).<br><span class="sub">우리 회고: 1부 ④의 "성공 기준(가설)" 칸</span></li>
+<li><b>리텐션, LTV, 빈도, 아하 모먼트를 모른다.</b>
+<ul><li><b>아하 모먼트</b> = 놀이공원에서 처음 "와!" 한 순간. 그걸 겪은 사람이 다시 와요. 페이스북 성장팀은 "가입 10일 안에 친구 7명"을 그 순간으로 삼았다고 알려져 있어요. 다만 데이터의 상관관계에서 나온 숫자라 시험해 봐야 한다는 반론도 있어요 (<a href="https://mixpanel.com/blog/magic-numbers-are-an-illusion/" target="_blank" rel="noopener">Mixpanel</a>).</li>
+<li><b>리텐션</b> = 단골 비율. 날이 갈수록 다시 오는 사람의 곡선이 0으로 떨어지지 않고 평평해지면, 누군가는 꼭 필요로 한다는 가장 강한 신호라고 해요 (<a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-consumer-9c8" target="_blank" rel="noopener">Lenny's Newsletter</a>).</li>
+<li><b>빈도(Frequency)</b> = 얼마나 자주 올 일이 생기나. 6문의 5번이에요.</li>
+<li><b>LTV(Lifetime Value, 고객 생애 가치)</b> = 단골 한 명이 떠날 때까지 남기는 돈. 데려오는 데 든 돈(CAC, Customer Acquisition Cost, 고객 획득 비용)보다 커야 버텨요. 11/13 수업의 "전단지 값과 단골이 남기는 돈"이에요.</li></ul>
+<span class="sub">우리 회고: 아래 두 칸</span></li>
+<li><b>지표가 올랐는데 왜 올랐는지 설명을 못 한다.</b> 발표 숫자마다 "무엇을 바꿨고, 왜냐하면"을 붙여요. 1부 ⑤의 5Y를 숫자에도 써요.</li>
+<li><b>연차가 쌓여도 문제 정의와 지표 개선을 못 한다.</b> 위의 ①~③이 바로 이 연습이에요.</li>
+<li><b>숫자를 근거로 문제와 우선순위를 정하지 못한다.</b> 12:20 고도화 목록 3개를 고를 때 "회고에 쓰는 말"의 RICE 점수를 매겨요.</li>
+</ol>
+<div class="field"><label for="p-aha">우리 서비스의 아하 모먼트 (가정): [누가] [며칠 안에] [무엇을 몇 번] 하면 다시 온다</label><textarea id="p-aha" data-s placeholder="(가정) 처음 쓴 사람이 3일 안에 추천 1개를 실제로 써 보면, 다음 주에 다시 연다"></textarea></div>
+<div class="field"><label for="p-metric">우리가 볼 숫자 하나와 지금 값: 모르면 [채울 곳], 어떻게 셀지</label><textarea id="p-metric" data-s placeholder="2주 뒤 다시 연 사람 비율: [채울 곳]. 시험 사용자 10명에게 링크를 주고 2주 뒤 다시 연 사람을 센다"></textarea></div>
+</div>
 <div class="links"><button class="primary" id="p-copy" type="button">기획 다시 보기 복사</button></div>
 <p class="sub">12:20 고도화 목록 3개 중 <b>1번은 이 확인 과제</b>로 해요. 나머지 두 개는 구현과 발표 쪽에서 골라요.</p>
-<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>미해결 과제 문장에 상황과 막히는 이유가 들어 있어요.</li><li>6문 모두에 답했고, "예"에는 근거가 적혀 있어요.</li><li>확인 과제에 사람, 질문, 날짜, 셀 숫자가 있어요.</li></ul></div>
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>미해결 과제 문장에 상황과 막히는 이유가 들어 있어요.</li><li>6문 모두에 답했고, "예"에는 근거가 적혀 있어요.</li><li>아하 모먼트와 볼 숫자 하나를 적었어요. 모르는 값은 [채울 곳]으로 남겼어요.</li><li>확인 과제에 사람, 질문, 날짜, 셀 숫자가 있어요.</li></ul></div>
 
 <h3 class="gap">이미 배운 것으로 고쳐요: 날짜별 복습 지도</h3>
 <p class="sub">새 방법을 찾지 않아도 돼요. 아래 수업에서 이미 배운 도구가 이번 발표의 빈칸을 채워요. 우리 조에 맞는 줄 하나만 골라 다시 해 봐요.</p>
@@ -550,7 +568,7 @@ function updP(){const c={ev:0,feel:0,no:0,dk:0,'':0};PQ.forEach(i=>c[$(i).value]
 function planText(){const f=i=>v(i)||blank,s=i=>$(i).value||blank;
  return ['# 기획 다시 보기 ('+($('j-team').value||'[조]')+')','## 고객여정지도에서 고친 순간','- 단계: '+s('p-stage'),'- 그 순간: '+f('p-stage-why'),
  '## 퍼소나의 미해결 과제',f('p-job'),'- 지금 쓰는 방법: '+f('p-now'),'- 5Y 끝의 큰 문제: '+f('p-big'),'- 우리 기능이 푸는 문제: '+f('p-small'),
- '## 정신 차리기 6문',...PQ.map((i,n)=>'- '+(n+1)+'. '+(PL[$(i).value]||blank)+' / 근거: '+f(i+'e')),'## 이번 주 확인 과제',f('p-task')].join('\n')}
+ '## 정신 차리기 6문',...PQ.map((i,n)=>'- '+(n+1)+'. '+(PL[$(i).value]||blank)+' / 근거: '+f(i+'e')),'## 숫자로 답하기','- 아하 모먼트(가정): '+f('p-aha'),'- 볼 숫자와 지금 값: '+f('p-metric'),'## 이번 주 확인 과제',f('p-task')].join('\n')}
 $('p-copy').addEventListener('click',()=>{const t=planText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
 updP();
