@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회고 템플릿 · 내 프로젝트를 한 장으로</title>
+<meta name="claude:search" content="부트캠프 마지막 주 첫날 학생이 직접 채우는 회고 양식이에요. 팀 KPT 회고, STAR 형식의 개인 회고, 짝 검토 체크리스트를 칸에 적고, 다 쓰면 포트폴리오에 옮길 글로 한 번에 복사해요. 회고 워크시트, 포트폴리오 초안 양식이라고도 불러요.">
+<style>
+/* 레이아웃: 시간표 순서대로 내려가는 한 줄 가이드. 구간마다 짧은 강의 → 복사 박스 → 성공 체크 */
+:root{--bg:#f2f4f6;--card:#ffffff;--ink:#191f28;--sub:#6b7684;--blue:#3182f6;--blue-ink:#ffffff;--blue-soft:#e8f3ff;--line:#e5e8eb;--red:#f04452;--red-soft:#ffeeee;--ok:#03b26c;--ok-soft:#e6f8f0;--warn:#e69a00;--warn-soft:#fff6e0;--code:#f2f4f6;--tech:#6b4de6;--tech-ink:#ffffff;--tech-soft:#f0ecff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171c;--card:#202027;--ink:#f2f4f6;--sub:#a1a9b4;--blue:#4593fc;--blue-ink:#0b1220;--blue-soft:#1c2b42;--line:#2e2e36;--red:#ff6b77;--red-soft:#3a2024;--ok:#2fd18c;--ok-soft:#14302a;--warn:#f5b73b;--warn-soft:#352b14;--code:#2a2a33;--tech:#a391ff;--tech-ink:#140d33;--tech-soft:#27223d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171c;--card:#202027;--ink:#f2f4f6;--sub:#a1a9b4;--blue:#4593fc;--blue-ink:#0b1220;--blue-soft:#1c2b42;--line:#2e2e36;--red:#ff6b77;--red-soft:#3a2024;--ok:#2fd18c;--ok-soft:#14302a;--warn:#f5b73b;--warn-soft:#352b14;--code:#2a2a33;--tech:#a391ff;--tech-ink:#140d33;--tech-soft:#27223d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:22px;line-height:1.65;padding-block:0 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:600px){body{font-size:20px}}
+.wrap{max-width:860px;margin:0 auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--sub);font-weight:700;font-size:18px;padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+section{padding:72px 0 8px;scroll-margin-top:72px}
+.eyebrow{display:inline-block;color:var(--blue);background:var(--blue-soft);font-weight:800;font-size:18px;border-radius:10px;padding:6px 14px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;margin:20px 0 16px;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px);line-height:1.3;font-weight:800;letter-spacing:-0.02em;margin:16px 0 28px;text-wrap:balance}
+h3{font-size:clamp(24px,3.2vw,30px);line-height:1.4;font-weight:800;margin:0 0 10px}
+h3.gap{margin-top:40px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.lead{font-size:clamp(22px,3vw,28px);color:var(--sub);line-height:1.6;margin-bottom:28px}
+.sub{color:var(--sub)}
+.card{background:var(--card);border-radius:24px;padding:32px;margin:0 0 16px}
+.card.blue{background:var(--blue);color:var(--blue-ink)}
+.card.blue .sub,.card.blue h3{color:var(--blue-ink)}
+.card.soft{background:var(--blue-soft)}
+.card.warn{background:var(--warn-soft)}
+.card.red{background:var(--red-soft)}
+.card.ok{background:var(--ok-soft)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:16px}
+.grid .card{margin:0;min-width:0}
+.big{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.4}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--blue-ink);font-weight:800;font-size:22px;margin-bottom:12px}
+ul,ol{margin:8px 0 0;padding-left:1.2em}li{margin:8px 0}
+.copy{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--blue);border-radius:24px;padding:28px;margin:0 0 16px;cursor:pointer;transition:background .15s}
+.copy:hover{background:var(--blue-soft)}
+.copy:focus-visible,nav a:focus-visible,summary:focus-visible,button:focus-visible,a.link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.copy .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.copy .hd b{font-size:24px;font-weight:800;min-width:0}
+.copy .btn{background:var(--blue);color:var(--blue-ink);border-radius:999px;padding:8px 20px;font-weight:800;font-size:18px;white-space:nowrap}
+.copy pre{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:inherit;font-size:20px;line-height:1.65;background:var(--code);border-radius:16px;padding:20px}
+.copy pre b[data-v],.tok,.formula b[data-v]{color:var(--blue);font-weight:800}
+.copy.done{border-color:var(--ok)}
+.copy.done .btn{background:var(--ok)}
+.tech{background:var(--tech-soft);border-radius:28px;padding:28px 20px 12px;margin:32px 0 16px}
+.tech>.tag{display:inline-block;background:var(--tech);color:var(--tech-ink);font-weight:800;font-size:18px;border-radius:10px;padding:6px 14px;margin:0 8px 12px}
+.tech>p,.tech>h3{margin-left:8px;margin-right:8px}
+.tech>p{margin-bottom:16px}
+.tech .copy{border-color:var(--tech)}
+.tech .copy:hover{background:var(--card)}
+.tech .copy .btn{background:var(--tech);color:var(--tech-ink)}
+.tech .copy pre b[data-v]{color:var(--tech)}
+.tech .copy.done{border-color:var(--ok)}
+.tech .copy.done .btn{background:var(--ok)}
+.tablewrap{overflow-x:auto;margin:0 0 16px;border-radius:24px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:20px;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--blue);font-weight:800;background:var(--blue-soft)}
+tr:last-child td{border-bottom:0}
+.check{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:32px;height:32px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+.check span{flex:1;min-width:0}
+.check input:checked + span{color:var(--sub);text-decoration:line-through}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+details{background:var(--card);border-radius:20px;margin:0 0 12px;padding:0 28px}
+summary{cursor:pointer;font-weight:800;font-size:24px;padding:24px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-size:32px;line-height:1}
+details[open] summary::after{content:"–"}
+details .body{padding:0 0 24px;color:var(--sub)}
+details .body b{color:var(--ink)}
+.card details{background:var(--code);margin:8px 0 20px}
+.card details summary{font-size:20px;padding:18px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 18px}
+.field label{font-weight:800;font-size:19px}
+.field input,.field select{font:inherit;font-size:20px;color:var(--ink);background:var(--code);border:2px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;min-width:0}
+.card details .field input{background:var(--card)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue)}
+.ghost{font:inherit;font-weight:800;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:12px 22px;cursor:pointer}
+.flow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:16px}
+.flow .card{margin:0;padding:24px;min-width:0}
+.flow .tag{color:var(--blue);font-weight:800;font-size:18px}
+.tree{font-family:'Courier New',monospace;font-size:19px;line-height:1.8;background:var(--code);border-radius:16px;padding:20px;overflow-x:auto;white-space:pre;margin:0}
+.pill{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 14px;font-weight:800;font-size:18px;margin-right:6px}
+.pill.deep{background:var(--tech-soft);color:var(--tech)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+a.link{display:inline-block;text-decoration:none;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:19px;border-radius:999px;padding:12px 22px}
+a.link::after{content:" ↗";color:var(--blue)}
+.formula{font-size:clamp(22px,3.4vw,32px);font-weight:800;line-height:1.5}
+.theme{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:25;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:17px;padding:14px 22px;border-radius:999px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:14px;font-weight:700;font-size:19px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.field textarea{font:inherit;font-size:20px;color:var(--ink);background:var(--code);border:2px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.field textarea:focus{outline:none;border-color:var(--blue)}
+.field textarea::placeholder{color:var(--sub);opacity:.75}
+.field .tip{color:var(--sub);font-size:18px}
+.hint{font-size:18px;font-weight:700;border-radius:12px;padding:8px 14px;display:none}
+.hint.show{display:block}.hint.warn{background:var(--warn-soft);color:var(--ink)}.hint.ok{background:var(--ok-soft);color:var(--ink)}
+.map a{display:block;text-decoration:none;color:inherit}
+.map td:first-child{white-space:nowrap;font-weight:800}
+#out{white-space:pre-wrap;font:inherit;font-size:19px;background:var(--code);border-radius:16px;padding:20px;margin:0 0 16px;min-height:120px}
+.primary{font:inherit;font-weight:800;font-size:20px;color:var(--blue-ink);background:var(--blue);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;min-height:44px}
+</style>
+</head><body><div class="wrap">
+<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#kpt">1부 팀 KPT</a><a href="#star">2부 개인 회고</a><a href="#pair">3부 짝 검토</a><a href="#copy">옮기기</a><a href="#stuck">막히면</a></nav>
+
+<section id="map">
+<span class="eyebrow">마지막 주 · 12/21(월) 오전</span>
+<h1>회고 템플릿<br>내 프로젝트를 한 장으로</h1>
+<p class="lead">오늘 오전에는 팀 프로젝트를 돌아보고, 그 이야기를 포트폴리오 한 장으로 바꿔요. 칸에 적은 글은 이 기기의 브라우저에만 저장돼요. 다 쓰면 맨 아래 "옮기기"에서 복사해 두세요.</p>
+<div class="tablewrap map"><table><thead><tr><th>시간</th><th>할 일</th><th>남는 것</th></tr></thead><tbody>
+<tr><td><a href="#kpt">09:20~09:50</a></td><td><a href="#kpt">1부. 팀 KPT 회고 (조별 30분)</a></td><td>12:00 "고도화 목록 3개"의 재료</td></tr>
+<tr><td><a href="#star">09:50~11:30</a></td><td><a href="#star">2부. 개인 회고 쓰기</a></td><td>포트폴리오 1장 초안</td></tr>
+<tr><td><a href="#pair">11:30~12:00</a></td><td><a href="#pair">3부. 짝 검토</a></td><td>"제가"와 숫자가 들어간 회고</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="words">
+<h2>오늘 처음 나오는 말</h2>
+<div class="grid">
+<div class="card"><h3>KPT (Keep · Problem · Try)</h3><p>팀이 함께 쓰는 회고 틀이에요. 계속할 것, 문제였던 것, 바꿔 볼 것 세 칸으로 나눠요.</p><p class="sub"><b>비유:</b> 경기가 끝난 축구팀 라커룸이에요. 잘 먹힌 전술(Keep), 실점한 장면(Problem), 다음 경기에서 바꿀 한 가지(Try)를 말해요.</p><p class="sub"><b>이건 맞아요:</b> 일과 방식을 돌아보는 것. <b>이건 아니에요:</b> 누가 잘못했는지 따지는 것.</p></div>
+<div class="card"><h3>STAR (Situation · Task · Action · Result)</h3><p>내 경험을 상황 → 내 과제 → 내 행동 → 결과 순서로 쓰는 틀이에요. 면접과 포트폴리오에서 많이 써요.</p><p class="sub"><b>비유:</b> 영화 예고편이에요. 배경이 깔리고, 주인공의 임무가 나오고, 주인공이 움직이고, 결말이 보여요. 주인공은 팀이 아니라 <b>나</b>예요.</p><p class="sub"><b>이건 맞아요:</b> 내가 한 일을 숫자로 보여 주는 글. <b>이건 아니에요:</b> 팀 프로젝트 소개문.</p></div>
+</div>
+</section>
+
+<section id="kpt">
+<span class="eyebrow">1부 · 09:20~09:50 · 조별</span>
+<h2>팀 KPT 회고</h2>
+<p class="lead"><b>왜 해요?</b> 12:00에 정할 "고도화 목록 3개"가 여기 Try와 발표회 피드백에서 나와요.</p>
+<div class="card"><div class="field"><label for="k-keep">Keep (계속할 것)</label><span class="tip">우리 팀이 잘해서 다음에도 할 일은 무엇인가요?</span><textarea id="k-keep" data-s placeholder="예: 매일 아침 10분씩 할 일을 나눴다"></textarea><span class="hint" id="k-keep-h"></span></div><div class="field"><label for="k-problem">Problem (문제였던 것)</label><span class="tip">시간을 가장 많이 잡아먹은 일은 무엇이었나요?</span><textarea id="k-problem" data-s placeholder="무엇에, 왜 시간이 많이 들었는지"></textarea><span class="hint" id="k-problem-h"></span></div><div class="field"><label for="k-try">Try (바꿔 볼 것)</label><span class="tip">고도화 기간에 딱 하나 바꾼다면 무엇인가요?</span><textarea id="k-try" data-s placeholder="하나만 적어요"></textarea><span class="hint" id="k-try-h"></span></div><div class="field"><label for="k-fb">발표회 피드백</label><span class="tip">심사에서 들은 말 중 가장 아팠던 한 문장</span><textarea id="k-fb" data-s placeholder="들은 그대로 한 문장"></textarea><span class="hint" id="k-fb-h"></span></div></div>
+<div class="card ok"><h3>이 2가지가 되면 성공</h3><ul><li>Try가 딱 하나로 적혀 있어요.</li><li>발표회 피드백이 들은 그대로 한 문장으로 적혀 있어요.</li></ul></div>
+</section>
+
+<section id="star">
+<span class="eyebrow">2부 · 09:50~11:30 · 혼자</span>
+<h2>개인 회고 (STAR 혼합형)</h2>
+<p class="lead"><b>왜 해요?</b> 이 여섯 칸이 그대로 포트폴리오 한 장이 돼요. 내일부터 받는 1:1 포트폴리오 피드백에서도 이 글을 같이 봐요.</p>
+<div class="card"><div class="field"><label for="s-line">프로젝트 한 줄</label><span class="tip">무엇을, 누구를 위해 만들었나요?</span><textarea id="s-line" data-s placeholder="○○한 사람이 △△하도록 돕는 □□"></textarea><span class="hint" id="s-line-h"></span></div><div class="field"><label for="s-sit">문제 (Situation, 상황)</label><span class="tip">어떤 불편이나 문제에서 시작했나요? 근거가 있으면 출처를 함께 적어요.</span><textarea id="s-sit" data-s placeholder="어떤 사람이 어떤 순간에 무엇이 불편했는지"></textarea><span class="hint" id="s-sit-h"></span></div><div class="field"><label for="s-task">내 역할 (Task, 과제)</label><span class="tip">팀에서 내가 맡은 일. "우리가"가 아니라 "제가"로 써요.</span><textarea id="s-task" data-s placeholder="제가 맡은 일은 ○○였어요"></textarea><span class="hint" id="s-task-h"></span></div><div class="field"><label for="s-act">행동 (Action, 행동)</label><span class="tip">문제를 풀려고 내가 한 일 3가지. 쓴 도구 이름을 정확히 적어요.</span><textarea id="s-act" data-s placeholder="1. ○○로 ○○했어요
+2.
+3."></textarea><span class="hint" id="s-act-h"></span></div><div class="field"><label for="s-res">결과 (Result, 결과)</label><span class="tip">바뀐 것을 숫자로. 숫자가 없으면 [채울 곳]으로 비워 두고 지어내지 않아요.</span><textarea id="s-res" data-s placeholder="○○가 ○○에서 ○○로 바뀌었어요 (출처: ○○)"></textarea><span class="hint" id="s-res-h"></span></div><div class="field"><label for="s-learn">배운 점과 개선점</label><span class="tip">다시 한다면 무엇을 다르게 할까요? 팀 회고의 Try와 이어서 써요.</span><textarea id="s-learn" data-s placeholder="다시 한다면 ○○부터 할 거예요"></textarea><span class="hint" id="s-learn-h"></span></div></div>
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>여섯 칸이 모두 채워져 있어요. 모르는 숫자는 [채울 곳]으로 남겼어요.</li><li>내 역할 칸에 "제가"가 있어요.</li><li>행동 칸에 쓴 도구 이름이 정확히 있어요.</li></ul></div>
+<div class="card soft"><h3>먼저 끝났다면</h3><p>결과 칸의 [채울 곳]마다 "이 숫자는 어디서 구할 수 있는지"를 한 줄씩 적어 두세요. 예를 들면 설문, 사용 기록, 직접 잰 시간처럼요.</p></div>
+</section>
+
+<section id="pair">
+<span class="eyebrow">3부 · 11:30~12:00 · 짝과 함께</span>
+<h2>짝 검토</h2>
+<p class="lead"><b>왜 해요?</b> 내 글은 내 눈에 다 알아보여요. 처음 보는 사람 눈으로 "숫자"와 "내 역할"만 확인해요.</p>
+<div class="card checks"><div class="progress"><i></i></div><label class="check"><input type="checkbox" id="c1" data-k="c1"><span>내 역할 문장에 "제가"가 들어 있나요?</span></label><label class="check"><input type="checkbox" id="c2" data-k="c2"><span>결과에 숫자가 있나요? 없으면 어디서 구할 수 있는지 적었나요?</span></label><label class="check"><input type="checkbox" id="c3" data-k="c3"><span>처음 보는 사람이 프로젝트 한 줄만 읽고 무엇인지 알 수 있나요?</span></label><label class="check"><input type="checkbox" id="c4" data-k="c4"><span>약자는 처음 나올 때 풀어서 썼나요?</span></label></div>
+<p class="sub">짝의 화면을 보며 짝의 회고로 체크해요. 고칠 곳은 말로 알려 주고, 고치는 건 본인이 해요.</p>
+</section>
+
+<section id="copy">
+<h2>포트폴리오로 옮기기</h2>
+<p class="lead">적은 칸을 한 편의 글로 모았어요. 눌러서 복사한 뒤 내 포트폴리오 문서에 붙여 넣으세요. 이 기기 밖에서는 보이지 않으니 꼭 옮겨 두세요.</p>
+<pre id="out"></pre>
+<div class="links"><button class="primary" id="copyBtn" type="button">눌러서 복사</button><button class="ghost" id="clearBtn" type="button">모두 지우기</button></div>
+<div class="card warn" id="clearAsk" hidden><p><b>적은 칸과 체크를 모두 지울까요?</b> 되돌릴 수 없어요.</p><div class="links"><button class="ghost" id="clearYes" type="button">네, 지울게요</button><button class="ghost" id="clearNo" type="button">아니요</button></div></div>
+</section>
+
+<section id="stuck">
+<h2>막히면</h2>
+<details><summary>결과에 넣을 숫자가 없어요</summary><div class="body">지어내지 말고 <b>[채울 곳]</b>으로 남겨요. 옆에 "어디서 구할 수 있는지"를 한 줄 적어요.</div></details>
+<details><summary>팀이 같이 해서 제 역할을 모르겠어요</summary><div class="body">팀 슬랙과 작업 파일에서 <b>내가 직접 올린 것 3개</b>를 찾아요. 그게 행동 칸의 재료예요.</div></details>
+<details><summary>프로젝트 한 줄이 길어져요</summary><div class="body">"○○한 사람이 △△하도록 돕는 □□" 틀에 단어만 넣어요. 쉼표가 두 개 넘으면 줄여요.</div></details>
+<details><summary>적은 글이 사라졌어요</summary><div class="body">글은 <b>지금 쓰는 기기의 이 브라우저</b>에만 저장돼요. 다른 기기나 다른 브라우저에서는 안 보여요. 처음 쓴 기기로 다시 열어 보세요.</div></details>
+</section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const S='r1221-',store=(()=>{try{return localStorage}catch(e){return null}})();
+const get=k=>{try{return store?store.getItem(S+k):null}catch(e){return null}};
+const put=(k,v)=>{try{store&&store.setItem(S+k,v)}catch(e){}};
+const $=i=>document.getElementById(i),toast=$('toast');let tm;
+const show=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('show'),1800)};
+const fields=[...document.querySelectorAll('textarea[data-s]')],boxes=[...document.querySelectorAll('input[data-k]')];
+const v=i=>($(i).value||'').trim(),blank='[채울 곳]';
+function hints(){
+  const t=$('s-task-h'),tv=v('s-task');
+  t.className='hint'+(tv?(/제가|저는|내가/.test(tv)?' show ok':' show warn'):'');
+  t.textContent=tv?(/제가|저는|내가/.test(tv)?'좋아요. 내 역할이 보여요.':'"우리가" 대신 "제가"로 써 볼까요?'):'';
+  const r=$('s-res-h'),rv=v('s-res');
+  const has=/[0-9]/.test(rv),mark=rv.includes(blank);
+  r.className='hint'+(rv?(has||mark?' show ok':' show warn'):'');
+  r.textContent=rv?(has?'숫자가 있어요. 출처도 적었는지 확인해요.':mark?'[채울 곳]으로 남겼어요. 어디서 구할지 한 줄 적어 두세요.':'숫자가 없어요. 모르면 [채울 곳]으로 남겨요.'):'';
+}
+function out(){
+  const f=i=>v(i)||blank;
+  $('out').textContent=['# '+f('s-line'),'','## 문제 (Situation, 상황)',f('s-sit'),'','## 내 역할 (Task, 과제)',f('s-task'),'','## 행동 (Action, 행동)',f('s-act'),'','## 결과 (Result, 결과)',f('s-res'),'','## 배운 점과 개선점',f('s-learn'),'','---','팀 회고 (KPT: Keep · Problem · Try)','- Keep: '+f('k-keep'),'- Problem: '+f('k-problem'),'- Try: '+f('k-try'),'- 발표회 피드백: '+f('k-fb')].join('\n');
+}
+function bar(){const n=boxes.filter(b=>b.checked).length;document.querySelector('.progress i').style.width=(n/boxes.length*100)+'%'}
+fields.forEach(t=>{const s=get(t.id);if(s!=null)t.value=s;t.addEventListener('input',()=>{put(t.id,t.value);hints();out()})});
+boxes.forEach(b=>{b.checked=get(b.id)==='1';b.addEventListener('change',()=>{put(b.id,b.checked?'1':'0');bar()})});
+function fb(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+$('copyBtn').addEventListener('click',()=>{const t=$('out').textContent,done=ok=>show(ok?'복사됐어요. 포트폴리오 문서에 붙여 넣으세요':'복사가 안 됐어요. 글자를 길게 눌러 직접 선택해 주세요');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
+$('clearBtn').addEventListener('click',()=>{$('clearAsk').hidden=false});
+$('clearNo').addEventListener('click',()=>{$('clearAsk').hidden=true});
+$('clearYes').addEventListener('click',()=>{fields.forEach(t=>{t.value='';put(t.id,'')});boxes.forEach(b=>{b.checked=false;put(b.id,'0')});$('clearAsk').hidden=true;hints();out();bar();show('모두 지웠어요')});
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',i===j))}}),{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>io.observe(s))}
+links[0].classList.add('on');
+hints();out();bar();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
