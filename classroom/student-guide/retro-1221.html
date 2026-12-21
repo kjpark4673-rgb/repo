@@ -116,7 +116,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 .primary{font:inherit;font-weight:800;font-size:20px;color:var(--blue-ink);background:var(--blue);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;min-height:44px}
 </style>
 </head><body><div class="wrap">
-<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#grow">완성도 올리기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#fix">심사 피드백 반영하기</a><a href="#verify">1~2주 검증</a><a href="#aiflow">AI로 회고 점검</a><a href="#notes">회의록</a><a href="#export">내 기록 내려받기</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
+<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#grow">완성도 올리기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#fix">심사 피드백 반영하기</a><a href="#verify">1~2주 검증</a><a href="#aiflow">AI로 회고 점검</a><a href="#pro">프로 회고</a><a href="#notes">회의록</a><a href="#export">내 기록 내려받기</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
 
 <section id="map">
 <span class="eyebrow">마지막 주 · 12/21(월) 오전</span>
@@ -137,6 +137,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <tr><td><a href="#notes">15:30~17:30</a></td><td><a href="#notes">회의록 정리 (멘토링을 기다리는 동안)</a></td><td>멘토 조언과 회의 결정의 성찰</td></tr>
 <tr><td><a href="#verify">12/22~1/3</a></td><td><a href="#verify">1~2주 검증 (조별, 매일 조금씩)</a></td><td>가설과 합격선, 지난 행동 인터뷰 5명, 검증 기록</td></tr>
 <tr><td><a href="#aiflow">12/22~24</a></td><td><a href="#aiflow">AI로 회고 점검 (개인 20분 + 짝 10분)</a></td><td>반박 3개, 숫자 출처, 고친 회고 한 줄</td></tr>
+<tr><td><a href="#pro">12/22~24</a></td><td><a href="#pro">프로 회고 5장 (조별, 하루 25분)</a></td><td>30초 답 3개, AI·코드·사람 역할표, 품질 증거표, 결정 기록, 1/4 사전 부검</td></tr>
 </tbody></table></div>
 </section>
 
@@ -489,6 +490,107 @@ a.link::after{content:" ↗";color:var(--blue)}
 <h3 class="gap">④ 우리 조 작업물에 적용한 기록</h3><div class="card"><p class="sub">사람 이름은 적지 않아요. 안 한 칸은 비워 두면 [채울 곳]으로 복사돼요.</p><div class="field"><label for="a-work">1. 점검한 작업물 (어떤 글이에요? 한 줄)</label><textarea id="a-work" data-s placeholder="예: 1~2주 검증 기록, 회고 결론 한 문단"></textarea></div><div class="field"><label for="a-best">2. ①에서 AI가 말한 "최고의 방법" 이름과, 내가 검색해서 실제로 있는지 확인했는지</label><textarea id="a-best" data-s placeholder="예: Mom Test(확인함), Sean Ellis 40%(확인함), 이름 모를 기법 하나(못 찾음)"></textarea></div><div class="field"><label for="a-found">3. ①이 찾은 "근거가 얇은 것" 중 가장 아픈 것</label><textarea id="a-found" data-s placeholder="예: 합격선은 5명 중 3명인데 결과는 2명이었다. 결론은 "효과가 있었다"였다"></textarea></div><div class="field"><label for="a-obj">4. ②(새 대화)에서 나온 반박 3개</label><textarea id="a-obj" data-s placeholder="예: 합격선 미달인데 결론이 긍정적 / 지인 위주 표본 / 간 이유가 추천인지 우연인지 모름"></textarea></div><div class="field"><label for="a-keep">5. 받아들인 반박과 안 받아들인 반박 (이유와 함께)</label><textarea id="a-keep" data-s placeholder="예: 1번 받아들임. 3번은 이번 주 안 함: 간 사람이 2명뿐"></textarea></div><div class="field"><label for="a-nums">6. ③에서 출처가 "없음"이었던 숫자와 내가 한 일 (지움 / [채울 곳] / 직접 확인)</label><textarea id="a-nums" data-s placeholder="예: "점심 10분" 인터뷰에서 들은 말이라 "인터뷰 5명 중 3명이 10분 넘게 걸린다고 함"으로 고침"></textarea></div><div class="field"><label for="a-fix">7. 고친 회고: 바뀐 곳 (이전 → 지금)</label><textarea id="a-fix" data-s placeholder="예: "사용자는 추천을 좋아한다" → "합격선(5명 중 3명)에 못 미쳐(2명) 가설은 불합격이고, 간 이유는 아직 모른다""></textarea></div><div class="field"><label for="a-line">8. 포트폴리오·면접 한 줄</label><textarea id="a-line" data-s placeholder="예: AI 대화 둘로 회고를 반박시키고 숫자 출처를 직접 확인해 결론 한 줄을 고쳤습니다"></textarea></div><p id="a-res" class="sub" aria-live="polite"></p></div><div class="card ok"><h3>이 4가지가 되면 성공</h3><ul><li>회고를 도와준 대화와 반박한 대화를 나눴어요.</li><li>반박 하나를 받아들여 회고 한 줄을 고쳤어요 (바뀐 곳 칸).</li><li>숫자의 출처를 내가 직접 열어 확인했어요.</li><li>받아들이지 않은 반박은 이유를 적었어요.</li></ul><p class="sub">AI가 반박해도 판단은 내가 해요. 받아들이거나 안 받아들일 권리가 나에게 있어요. 반박을 받아 고친 경험이 면접에서 "AI를 믿기만 하지 않는 사람"을 보여 줘요.</p></div><p class="sub"><b>이번 주 확인 과제 하나:</b> 지금 회고 결론 한 문장을 ②의 프롬프트로 새 대화에 넣고, 나온 반박 중 하나만 골라 하루 안에 확인해 봐요.</p><div class="links"><button class="primary" id="a-copy" type="button">AI로 회고 점검 기록 복사</button></div>
 </section>
 
+<section id="pro">
+<span class="eyebrow">12/22~24 · 조별 · 하루 25분 · 해커톤에 나가는 팀처럼 한 번 더</span>
+<h2>프로처럼 회고하기: 같은 질문을 두 번 받지 않는 팀</h2>
+<p class="lead">프로 기획자(PM, Product Manager)와 해커톤 팀은 회고를 "잘한 점, 아쉬운 점"에서 끝내지 않아요. <b>다음에 같은 질문을 받으면 숫자와 화면으로 답할 수 있게 고쳐 두는 것</b>까지가 회고예요. 1·3·5조 심사 녹음 3개(합쳐서 약 1시간)를 모두 글로 옮겨 읽어 보니, 질문은 아홉 가지로 모였어요.</p>
+<div class="card"><h3>비유: 바둑 기사의 복기</h3><p>시합이 끝나면 이긴 판도 진 판도 한 수씩 다시 놓아 봐요. "여기서 이렇게 뒀다면"을 찾아 다음 판의 수로 만들어요. 상대를 탓하지 않고, 수를 봐요.</p>
+<p class="sub"><b>업무 흐름:</b> 입력(심사 녹음, 회의록, 저장소 기록, 장표) → 처리(①질문 은행 ②역할표 ③품질 증거 ④이야기 맞추기 ⑤사전 부검) → 출력(30초 답 3개, 역할표, 증거표, 결정 기록, 1/4 대비 목록) → 검증(조 밖 한 사람이 질문을 던지고, 답에 숫자나 화면 위치가 들어 있는지 봐요).</p>
+<p class="sub"><b>일정:</b> 22일 ①② · 23일 ③④ · 24일 ⑤. 하루 25분, 아침 회진 뒤 팀 고도화 시간에 해요.</p>
+<p class="sub"><b>규칙 하나:</b> 사람을 탓하지 않아요. "누가 안 했나"가 아니라 "어떤 구조라서 빠졌나"를 적어요. 구글의 서비스 운영팀도 장애 회고를 이렇게 해요(아래 근거 5).</p></div>
+
+<div class="card soft"><h3>이 반에서 실제로 나온 질문 9가지</h3>
+<p class="sub">1·3·5조 녹음에서 센 숫자예요. 2·4·6조 녹음은 아직 받지 못했어요. 조 이름은 적지 않았어요.</p>
+<ol><li>엑셀, 크롤링, 코드로도 되는데 왜 꼭 AI인가요? <span class="sub">(2개 조 · 답할 곳: ② 역할표)</span></li><li>챗GPT·클로드에 그냥 물으면 되지 않나요? 여기도 AI라 틀린 말을 하지 않나요? <span class="sub">(2개 조 · 답할 곳: ② 역할표, ③ 품질 증거)</span></li><li>그 숫자가 왜 이 서비스로 이어지나요? (논리적 비약) <span class="sub">(2개 조 · 답할 곳: ④ 이야기 맞추기, <a href="#fix">검사 A</a>)</span></li><li>한 번 쓰고 끝나지 않나요? 다시 쓸 이유는요? <span class="sub">(2개 조 · 답할 곳: <a href="#fix">검사 D</a>, <a href="#verify">1~2주 검증</a>)</span></li><li>실제로 갔나요? 실제로 쓰겠다고 했나요? <span class="sub">(2개 조 · 답할 곳: <a href="#verify">1~2주 검증</a>)</span></li><li>왜 이 AI 모델인가요? 비용(토큰, 운영비)을 낼 만한가요? <span class="sub">(2개 조 · 답할 곳: ② 역할표)</span></li><li>킬러 기능 하나는요? 진통제인가요, 있어도 그만인가요? <span class="sub">(1개 조 · 답할 곳: <a href="#fix">검사 D</a>)</span></li><li>사람의 역할은요? 전문가의 일을 빼앗지 않나요? <span class="sub">(1개 조 · 답할 곳: ② 역할표)</span></li><li>화면 기본기: 글씨 크기, 진행 표시, 기능 묶음, 안내 문구 <span class="sub">(3개 조 모두 · 답할 곳: ⑤ 피드백 나누기)</span></li></ol>
+<p class="sub">1번과 2번은 사실 한 질문이에요. "AI가 없는 방법과 비교해서 무엇이 나아졌는지 보여 주세요." 이 질문에 숫자로 답하는 조가 1/4에 앞서가요.</p></div>
+
+<details><summary>우리 조가 받을 질문 3개 (조별, 강사 제안)</summary>
+<p class="sub">1·3·5조는 녹음에서 실제로 나온 질문이고, 2·4·6조는 12/20 저장소 점검으로 뽑은 <b>예상</b> 질문이에요. ①에 그대로 옮겨 써도 돼요.</p>
+<ul>
+<li><b>1조 오늘의 노포 (녹음):</b> 오래된 집이 맛있는 집인가요, 무엇으로 걸렀나요? · 클로드에 "근처 노포 추천해 줘"라고 하면 되지 않나요, 여기도 AI라 틀리지 않나요? · 여행객은 한 번 쓰고 끝나지 않나요? (화면: 가장 작은 글씨, 로그인하면 무엇이 좋아지는지)</li>
+<li><b>2조 챙겼슈? (예상):</b> 결제 내역으로 계산한 숫자가 맞나요? · "AI에게 물어볼 의향 85%"는 의향인가요, 행동인가요? · 대전시가 만드는 AI 통합 서비스와 무엇이 다른가요?</li>
+<li><b>3조 식단 설계 (녹음):</b> 엑셀과 크롤링으로도 되는데 왜 AI인가요? · 킬러 기능은 진통제인가요, 챗GPT로도 되지 않나요? · 영양사에게는 무슨 일이 남나요, 일을 빼앗긴다고 느끼지 않을까요? (화면: AI가 도는 동안 진행 표시)</li>
+<li><b>4조 HairDeal (예상):</b> 디자이너가 실제로 쓰겠다고 했나요? · 인스타그램 메시지, 당근, 예약 앱과 무엇이 다른가요? · AI가 디자이너 대신 말한다면 실제로는 누가 답하나요?</li>
+<li><b>5조 소원길 (녹음):</b> 방문 숫자가 왜 "사주"로 이어지나요? · 이걸 보고 실제로 그곳에 가나요, 관광객이 늘까요? · 기능이 많아 처음에 헷갈려요, 추천이 마음에 안 들면 다른 대안은요? (화면: 내가 쓰는 지도 앱으로 코스 보내기)</li>
+<li><b>6조 오늘 오정 (예상):</b> 상인이 지금 쓰는 무료 장부 앱에서 옮겨 올 만큼 아픈가요? · 가상 상인 1,000명 시뮬레이션은 검증인가요? · 하루에 몇 분, 얼마를 아껴 주나요?</li>
+</ul></details>
+
+<h3 class="gap">① 질문 은행: 30초 답 3개 (22일)</h3>
+<div class="card"><p>프로 팀은 발표 전에 <b>예상 질문 리허설</b>을 해요. 팀원이 심사위원 역할을 맡아 아픈 질문만 던지고, 답이 막힌 곳을 고쳐요. 30초 답은 네 칸으로 만들어요.</p>
+<p class="sub"><b>주장</b> 한 줄 → <b>근거</b>(숫자나 화면 위치) → <b>한계</b>를 먼저 말하기 → <b>다음 확인</b>(언제 무엇으로)</p>
+<div class="rvs"><div class="rv"><p class="rv-d">우리 반 답을 고쳐 본 예 (질문 2)</p><p><b>그때:</b> "저희는 검증된 정보만 주니까 차별화가 있다고 생각해요."</p><p><b>다시:</b> "가게 정보와 숫자는 직접 확인한 431곳 데이터에서만 나와요(주장·근거). AI는 말을 알아듣고 문장을 쓰는 일만 해요. 다만 말을 잘못 알아들을 수는 있어서(한계), 가상 손님 68명과 나눈 대화에서 오류를 찾아 고쳤어요. 다음 주에는 같은 질문 5개를 챗GPT와 우리 서비스에 넣어 비교한 표를 보여 드릴게요(다음 확인)."</p><p class="rv-l">숫자 431과 68은 그 조의 장표에 있는 숫자예요. 근거가 없는 숫자는 쓰지 않아요.</p></div></div>
+<div class="field"><label for="q-1q">질문 1 (가장 아팠던 질문)</label><textarea id="q-1q" data-s placeholder="예: 챗GPT에 그냥 물어보면 되지 않나요?"></textarea></div>
+<div class="field"><label for="q-1a">그때 한 답 (기억나는 대로, 녹음 시각)</label><textarea id="q-1a" data-s placeholder="예: (09:34) 검증된 정보만 줘서 다르다고 했어요"></textarea></div>
+<div class="field"><label for="q-1b">30초 다시 답: 주장 → 근거 → 한계 → 다음 확인</label><textarea id="q-1b" data-s placeholder="숫자나 화면 위치가 하나는 들어가요"></textarea></div>
+<div class="field"><label for="q-1e">근거가 있는 곳 (장표 몇 쪽, 어떤 화면, 어떤 파일). 없으면 "없음"</label><textarea id="q-1e" data-s placeholder="예: 장표 16쪽, 저장소 tests 폴더 / 없음"></textarea></div>
+<div class="field"><label for="q-2q">질문 2</label><textarea id="q-2q" data-s></textarea></div>
+<div class="field"><label for="q-2a">그때 한 답</label><textarea id="q-2a" data-s></textarea></div>
+<div class="field"><label for="q-2b">30초 다시 답</label><textarea id="q-2b" data-s></textarea></div>
+<div class="field"><label for="q-2e">근거가 있는 곳 / 없음</label><textarea id="q-2e" data-s></textarea></div>
+<div class="field"><label for="q-3q">질문 3</label><textarea id="q-3q" data-s></textarea></div>
+<div class="field"><label for="q-3a">그때 한 답</label><textarea id="q-3a" data-s></textarea></div>
+<div class="field"><label for="q-3b">30초 다시 답</label><textarea id="q-3b" data-s></textarea></div>
+<div class="field"><label for="q-3e">근거가 있는 곳 / 없음</label><textarea id="q-3e" data-s></textarea></div>
+<p class="sub">근거가 "없음"인 답은 부끄러운 게 아니에요. 그게 이번 주 <a href="#verify">확인 과제</a>예요.</p></div>
+
+<h3 class="gap">② AI · 코드 · 사람 역할표 (22일)</h3>
+<div class="card"><p>"왜 AI인가"에 가장 잘 답하는 방법은 <b>AI가 하지 않는 일을 먼저 말하는 것</b>이에요. 우리 반에서도 좋은 문장이 나왔어요.</p>
+<ul><li>"AI가 조합하고, 코드가 확인하고, 영양사가 확정해요."</li><li>"고르는 일은 규칙, 말은 AI."</li><li>"숫자는 데이터베이스가 계산하고, AI는 설명하고, 사람이 승인해요."</li></ul>
+<p class="sub"><b>프로의 원칙:</b> 가장 단순한 방법을 먼저 찾고, 꼭 필요할 때만 복잡하게 만들어요. AI 에이전트를 만든 회사도 "에이전트를 안 만드는 것이 답일 수도 있다"고 적었어요(아래 근거 1). AI는 규칙으로 적기 어려운 칸, 예를 들어 사람의 말을 조건으로 바꾸기, 애매한 판단, 문장 쓰기에 둬요. 계산과 검사는 코드가 더 싸고, 빠르고, 정확해요.</p>
+<div class="field"><label for="q-r1">우리 서비스의 단계 4~5개와 각 단계의 주인 (AI / 코드 / 사람)</label><textarea id="q-r1" data-s placeholder="예: 말 알아듣기(AI) → 후보 고르기(코드) → 거리 계산(코드) → 추천 이유 쓰기(AI) → 고르기(사람)"></textarea></div>
+<div class="field"><label for="q-r2">AI 칸 하나: 규칙(코드)으로 바꾸면 무엇이 안 되나요? 안 되는 예 한 개</label><textarea id="q-r2" data-s placeholder="예: '뜨끈한 거'를 규칙으로 만들면 국밥만 나와요. AI는 칼국수, 순댓국까지 알아들어요"></textarea></div>
+<div class="field"><label for="q-r3">AI가 틀리면 누가, 어떻게 잡나요?</label><textarea id="q-r3" data-s placeholder="예: 데이터에 없는 가게 이름이 나오면 코드가 지워요 / 영양사가 확정 전에 봐요"></textarea></div>
+<div class="field"><label for="q-r4">모델과 비용 한 줄: 어떤 크기의 모델을 왜 골랐고, 한 번에 시간과 돈이 얼마나 드나요? (모르면 "재 볼 것")</label><textarea id="q-r4" data-s placeholder="예: 가게는 데이터에서 찾고 AI는 말만 다뤄서 작은 모델로 충분해요. 한 번 답에 약 [채울 곳]초, [채울 곳]원"></textarea></div>
+<div class="field"><label for="q-r5">사용자의 전문성은 어디에 남나요? AI가 그렇게 판단한 이유를 화면에서 보여 주나요?</label><textarea id="q-r5" data-s placeholder="예: 맛의 어울림과 최종 확정은 영양사가 해요. 특식 옆에 '이 사업장은 20대가 많아서'처럼 이유를 띄워요"></textarea></div></div>
+
+<h3 class="gap">③ 품질 증거표: 시험 문제지로 보여 주기 (23일)</h3>
+<div class="card"><p>AI 서비스의 품질은 "해 봤더니 잘 되더라"가 아니라 <b>시험 문제지와 점수</b>로 보여 줘요. AI 제품을 만드는 사람들은 이걸 평가 세트(eval, evaluation set)라고 불러요. 통과율이 꼭 100%일 필요는 없어요. 몇 %면 내보낼지는 팀이 정하는 제품 결정이에요(아래 근거 2).</p>
+<p class="sub"><b>우리 반의 좋은 예:</b> 가상 손님 68명과 대화해 오류 135건을 고친 조가 있었고, 처음 보는 조건 문장 14개 중 14개를 바르게 읽었다고 적은 조도 있었어요. <b>주의:</b> 가상 손님 시험은 <b>고장을 찾는</b> 증거예요. <b>사람들이 원한다</b>는 증거는 아니에요. 그건 <a href="#verify">1~2주 검증</a>에서 실제 사람으로 봐요.</p>
+<div class="field"><label for="q-e1">시험 문제지: 몇 개이고, 어디서 왔나요? (실제 사용자의 말 / 우리가 만든 말)</label><textarea id="q-e1" data-s placeholder="예: 30개. 실제 손님 말 10개 + 우리가 만든 이상한 말 20개"></textarea></div>
+<div class="field"><label for="q-e2">통과 기준: 무엇이 맞으면 통과인가요? (결과 보기 전에 적어요)</label><textarea id="q-e2" data-s placeholder="예: 추천 3곳이 모두 그 시간에 영업 중이고, 데이터에 있는 가게일 때"></textarea></div>
+<div class="field"><label for="q-e3">결과: N개 중 M개 통과</label><textarea id="q-e3" data-s placeholder="예: 30개 중 24개"></textarea></div>
+<div class="field"><label for="q-e4">자주 틀린 유형 3가지와 고친 것</label><textarea id="q-e4" data-s placeholder="예: 동네 이름을 못 알아들음 6건 → 동 이름 목록 추가"></textarea></div>
+<div class="field"><label for="q-e5">고친 뒤 같은 문제지로 다시 돌렸나요? 점수는요?</label><textarea id="q-e5" data-s placeholder="예: 12/23 다시 돌려 30개 중 28개 / 아직 안 함"></textarea></div></div>
+
+<h3 class="gap">④ 이야기 맞추기와 결정 기록 (23일)</h3>
+<div class="card"><p>심사위원이 헷갈린 큰 이유 하나는 <b>장표, 시연, 답변이 서로 다른 이야기를 할 때</b>예요. 우리 반에서도 나왔어요.</p>
+<ul><li>한 조는 발표에서 "관광공사 같은 공공기관에게는 진통제"라고 하고, 한계로는 "이걸 보고 실제로 방문하지는 않을 것 같다"고 말했어요. 심사위원은 이걸 한계가 아니라 <b>먼저 풀어야 할 문제</b>라고 짚었어요.</li>
+<li>한 조는 12/17 장표 파일에 "작은 언어 모델과 수식 계산, 큰 AI 사용 0"이라고 쓰고, 발표 날 설명에서는 "큰 AI가 주간 식단을 짠다"고 말했어요. 구조가 바뀌었다면 바꾼 이유를 한 줄로 말해야 해요.</li></ul>
+<p class="sub"><b>결정 기록:</b> 프로 개발팀은 중요한 결정을 날짜, 정한 것, 버린 대안, 이유, 다시 볼 조건의 다섯 줄로 남겨요(ADR, Architecture Decision Record, 아래 근거 3). 이 기록이 있으면 "왜 이렇게 했어요?"에 바로 답해요. 면접에서도 그대로 써요.</p>
+<div class="field"><label for="q-s1">장표가 말한 한 줄 (누구의 어떤 문제를 어떻게)</label><textarea id="q-s1" data-s></textarea></div>
+<div class="field"><label for="q-s2">시연이 보여 준 한 줄</label><textarea id="q-s2" data-s></textarea></div>
+<div class="field"><label for="q-s3">질문에 답한 한 줄</label><textarea id="q-s3" data-s></textarea></div>
+<div class="field"><label for="q-s4">셋이 다르면, 하나로 맞춘 문장</label><textarea id="q-s4" data-s placeholder="예: 위탁급식 영양사가 매주 목요일 식단 초안을 30분 안에 끝내게 돕는다. AI는 조건을 읽고, 코드는 기준을 검사하고, 영양사는 확정한다"></textarea></div>
+<div class="field"><label for="q-d1">결정 1: 날짜 · 정한 것 · 버린 대안 · 이유 · 다시 볼 조건</label><textarea id="q-d1" data-s placeholder="예: 12/16 · 추천은 규칙으로, 말만 AI로 · 버린 대안: 전부 AI에게 맡기기 · 이유: 같은 질문에 답이 바뀜 · 다시 볼 조건: 규칙이 못 알아듣는 말이 10개 중 3개를 넘으면"></textarea></div>
+<div class="field"><label for="q-d2">결정 2</label><textarea id="q-d2" data-s></textarea></div></div>
+
+<h3 class="gap">⑤ 피드백 나누기와 사전 부검 (24일)</h3>
+<div class="card"><p>피드백은 크기로 나눠요. <b>작은 것</b>(하루)은 바로 고치고, <b>중간</b>(2~3일)은 이번 주에, <b>큰 것</b>(방향을 바꾸는 것)은 고치기 전에 증거부터 모아요.</p>
+<p class="sub"><b>우리 반의 좋은 예:</b> 한 조는 발표 다음 월요일 오전에 작은 피드백(글씨 크기, 로그인하면 좋아지는 점 안내, 왜 더 묻는지 알려 주기)을 고쳐 저장소에 올렸어요. 피드백을 성장으로 바꾸는 가장 빠른 길이에요.</p>
+<div class="field"><label for="q-t1">작은 피드백: 오늘 고칠 것</label><textarea id="q-t1" data-s placeholder="예: 가장 작은 글씨를 13px 이상으로, AI가 도는 동안 진행 표시"></textarea></div>
+<div class="field"><label for="q-t2">중간: 이번 주에 고칠 것</label><textarea id="q-t2" data-s></textarea></div>
+<div class="field"><label for="q-t3">큰 것: 증거부터 모을 것 (무엇으로 확인하나요?)</label><textarea id="q-t3" data-s></textarea></div>
+<p><b>사전 부검(pre-mortem):</b> "1월 4일 서울 발표가 끝났고, '아쉬웠다'는 말을 들었다"고 상상해요. 왜 그랬을지 각자 적고 모아요. 일이 끝난 뒤가 아니라 <b>끝나기 전에</b> 실패 이유를 찾는 방법이에요(아래 근거 4).</p>
+<div class="field"><label for="q-m1">아쉬웠던 이유 3가지 (상상)</label><textarea id="q-m1" data-s placeholder="예: 1. '왜 AI'에 또 막혔다 2. 시연 중 화면이 멈췄다 3. 실제 사용자 숫자가 없었다"></textarea></div>
+<div class="field"><label for="q-m2">막는 행동 3가지 (누가, 언제)</label><textarea id="q-m2" data-s placeholder="예: 1. 30초 답을 12/30까지 두 번 리허설 2. 시연 영상을 미리 녹화 3. 1~2주 검증 결과를 장표 한 장으로"></textarea></div></div>
+
+<p class="hint" id="q-hint"></p>
+<p class="hint ok" id="q-win"></p>
+<div class="links"><button class="primary" id="q-copy" type="button">프로 회고 복사</button></div>
+
+<details><summary>근거: 프로들이 쓰는 방법 5가지 (출처)</summary>
+<p class="sub">검색 결과 요약으로 확인했어요. 인용할 때는 링크를 한 번 열어 원문을 확인해요.</p>
+<ol>
+<li><b>가장 단순한 방법부터:</b> AI 회사 앤트로픽의 「효과적인 에이전트 만들기」(2024.12). 가장 단순한 방법을 찾고 꼭 필요할 때만 복잡하게, 에이전트를 안 만드는 것이 답일 수도 있다. <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">원문 (영어)</a></li>
+<li><b>평가 세트:</b> 하멜 후사인 「AI 제품에는 평가가 필요하다」(2024.3). 일반 시험과 달리 통과율 100%가 꼭 필요하지 않고, 통과율은 제품 결정이다. <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">원문 (영어)</a></li>
+<li><b>결정 기록:</b> 마이클 나이가드 「설계 결정 기록하기」(2011.11). 결정과 그 배경, 결과를 짧은 글로 남긴다. <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">원문 (영어)</a> · <a href="https://martinfowler.com/bliki/ArchitectureDecisionRecord.html" target="_blank" rel="noopener">마틴 파울러 정리 (영어)</a></li>
+<li><b>사전 부검:</b> 게리 클라인 「프로젝트 사전 부검」(하버드 비즈니스 리뷰, 2007.9). 이미 실패했다고 가정하고 이유를 찾는다. <a href="https://en.wikipedia.org/wiki/Pre-mortem" target="_blank" rel="noopener">설명 (영어)</a></li>
+<li><b>사람을 탓하지 않는 회고:</b> 구글 「사이트 신뢰성 엔지니어링」 15장. 사람이나 팀을 탓하지 않고 원인을 찾는다. <a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">원문 (영어)</a></li>
+</ol></details>
+
+<div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>가장 아팠던 질문 하나에 숫자나 화면이 들어간 30초 답이 있어요.</li><li>AI 칸마다 "코드로 바꾸면 안 되는 예"가 하나씩 있어요.</li><li>장표, 시연, 답변이 하나의 문장으로 맞춰졌어요.</li></ul></div>
+</section>
+
 <section id="notes">
 <span class="eyebrow">15:30~17:30 · 조별 · 멘토링을 기다리는 동안</span>
 <h2>회의록 정리하기</h2>
@@ -831,10 +933,37 @@ function updW(){const n=['w-1','w-2','w-3'].filter(i=>v(i).trim()).length,r=$('w
 $('clearYes').addEventListener('click',updW);
 updW();
 
+/* 프로 회고 5장 */
+function proText(){const f=i=>v(i)||blank;
+ return ['# 프로 회고 5장 ('+($('j-team').value||'[조]')+')','## ① 질문 은행: 30초 답',
+ ...[1,2,3].map(n=>['- 질문 '+n+': '+f('q-'+n+'q'),'  - 그때 한 답: '+f('q-'+n+'a'),'  - 30초 다시 답: '+f('q-'+n+'b'),'  - 근거가 있는 곳: '+f('q-'+n+'e')].join('\n')),
+ '## ② AI · 코드 · 사람 역할표','- 단계와 주인: '+f('q-r1'),'- 코드로 바꾸면 안 되는 예: '+f('q-r2'),'- AI가 틀리면 잡는 방법: '+f('q-r3'),'- 모델과 비용: '+f('q-r4'),'- 사용자의 전문성과 AI 판단 이유: '+f('q-r5'),
+ '## ③ 품질 증거표','- 시험 문제지: '+f('q-e1'),'- 통과 기준: '+f('q-e2'),'- 결과: '+f('q-e3'),'- 자주 틀린 유형과 고친 것: '+f('q-e4'),'- 다시 돌린 결과: '+f('q-e5'),
+ '## ④ 이야기 맞추기와 결정 기록','- 장표: '+f('q-s1'),'- 시연: '+f('q-s2'),'- 답변: '+f('q-s3'),'- 하나로 맞춘 문장: '+f('q-s4'),'- 결정 1: '+f('q-d1'),'- 결정 2: '+f('q-d2'),
+ '## ⑤ 피드백 나누기와 사전 부검','- 작은 것(오늘): '+f('q-t1'),'- 중간(이번 주): '+f('q-t2'),'- 큰 것(증거부터): '+f('q-t3'),'- 1/4가 아쉬웠다면, 이유: '+f('q-m1'),'- 막는 행동: '+f('q-m2')].join('\n')}
+function updQ(){const g=i=>v(i),r=[];
+ const ans=[1,2,3].filter(n=>g('q-'+n+'b')),noNum=ans.filter(n=>!/\d/.test(g('q-'+n+'b'))&&!/화면|쪽|장표|파일/.test(g('q-'+n+'b')));
+ if(noNum.length)r.push('30초 답 '+noNum.length+'개에 숫자나 화면 위치가 없어요. "431곳", "장표 16쪽"처럼 하나만 넣어도 답이 달라져요.');
+ const none=[1,2,3].filter(n=>/없/.test(g('q-'+n+'e')));
+ if(none.length)r.push('근거가 "없음"인 답이 '+none.length+'개예요. 이건 실패가 아니라 이번 주 확인 과제예요. 1~2주 검증 칸으로 옮겨요.');
+ if((g('q-r1')||g('q-r3'))&&!g('q-r2'))r.push('"코드로 바꾸면 안 되는 예"가 비어 있어요. 이 칸이 비면 "왜 AI인가"에 답할 수 없어요.');
+ if(/^(없|모르)/.test(g('q-r2')))r.push('규칙으로도 된다면 그 칸은 코드로 바꿔요. 더 싸고, 빠르고, 정확해요. AI는 규칙으로 못 하는 칸에 써요.');
+ if(g('q-e3')&&!/중/.test(g('q-e3')))r.push('결과는 "30개 중 24개"처럼 적어요.');
+ if(g('q-e1')&&/가상|만든/.test(g('q-e1'))&&!/실제/.test(g('q-e1')))r.push('문제지가 모두 우리가 만든 말이에요. 실제 사용자의 말을 몇 개라도 섞어요.');
+ if(g('q-s1')&&g('q-s3')&&!g('q-s4'))r.push('장표와 답변을 적었다면, 셋을 하나로 맞춘 문장을 적어요.');
+ const h=$('q-hint');h.textContent=r.join(' ');h.className='hint'+(r.length?' show warn':'');
+ const done=['q-1b','q-r2','q-e3','q-s4','q-m2'].filter(g).length,w=$('q-win');
+ w.textContent=done===5?'다섯 장이 모두 찼어요. 이 기록이 1/4 예상 질문 답, 장표 한 장, 면접 답의 재료예요.':(done?'다섯 장 중 '+done+'장의 핵심 칸을 채웠어요.':'');w.classList.toggle('show',!!done)}
+document.querySelectorAll('#pro textarea').forEach(t=>t.addEventListener('input',updQ));
+$('clearYes').addEventListener('click',updQ);
+$('q-copy').addEventListener('click',()=>{const t=proText(),done=ok=>show(ok?'복사됐어요. 조 슬랙 스레드와 장표 메모에 붙여 넣으세요':'복사가 안 됐어요. 다시 눌러 주세요');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb(t)));else done(fb(t))});
+updQ();
+
 /* 내 기록 내려받기: 이 기기의 글만 모아서 md, html, pdf로 만든다 */
 function startText(){const f=i=>v(i)||blank;return ['# 52일 동안 내가 해낸 것','- 52일 전엔 못 했고 지금은 하는 것 1: '+f('w-1'),'- 52일 전엔 못 했고 지금은 하는 것 2: '+f('w-2'),'- 52일 전엔 못 했고 지금은 하는 것 3: '+f('w-3')].join('\n')}
 const xAny=ps=>[...document.querySelectorAll('textarea,select,input:not([type=checkbox]):not([type=button])')].some(e=>e.id&&e.id!=='j-team'&&ps.some(p=>e.id.indexOf(p)===0)&&(e.value||'').trim());
-const xParts=[['52일 동안 내가 해낸 것',startText,()=>xAny(['w-'])],['심사 의견과 성찰',judgeText,()=>rows.some(r=>r.q.trim())||xAny(['j-'])],['기획 다시 보기',planText,()=>xAny(['p-'])],['완성도 올리기',growText,()=>xAny(['g-'])],['개인 회고(포트폴리오)',()=>$('out').textContent,()=>xAny(['s-','k-','o-'])],['심사 피드백 반영하기',fixText,()=>xAny(['f-'])],['1~2주 검증',verifyText,()=>xAny(['v-'])],['AI로 회고 점검',aiText,()=>xAny(['a-'])],['회의록 정리',meetText,()=>mrows.some(r=>r.said.trim()||r.dec.trim())||xAny(['m-'])]];
+const xParts=[['52일 동안 내가 해낸 것',startText,()=>xAny(['w-'])],['심사 의견과 성찰',judgeText,()=>rows.some(r=>r.q.trim())||xAny(['j-'])],['기획 다시 보기',planText,()=>xAny(['p-'])],['완성도 올리기',growText,()=>xAny(['g-'])],['개인 회고(포트폴리오)',()=>$('out').textContent,()=>xAny(['s-','k-','o-'])],['심사 피드백 반영하기',fixText,()=>xAny(['f-'])],['1~2주 검증',verifyText,()=>xAny(['v-'])],['AI로 회고 점검',aiText,()=>xAny(['a-'])],['프로 회고 5장',proText,()=>xAny(['q-'])],['회의록 정리',meetText,()=>mrows.some(r=>r.said.trim()||r.dec.trim())||xAny(['m-'])]];
 const xToday=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 function xBuild(){const team=$('j-team').value||'',date=xToday();let done=0;
   const body=xParts.map(p=>{let t='';try{t=p[1]()}catch(e){t=''}
