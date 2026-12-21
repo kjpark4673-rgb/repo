@@ -116,7 +116,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 .primary{font:inherit;font-weight:800;font-size:20px;color:var(--blue-ink);background:var(--blue);border:0;border-radius:999px;padding:16px 28px;cursor:pointer;min-height:44px}
 </style>
 </head><body><div class="wrap">
-<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#grow">완성도 올리기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#fix">심사 피드백 반영하기</a><a href="#verify">1~2주 검증</a><a href="#aiflow">AI로 회고 점검</a><a href="#notes">회의록</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
+<nav><a href="#map">하루 지도</a><a href="#words">처음 나오는 말</a><a href="#judge">1부 심사 의견</a><a href="#plan">기획 다시 보기</a><a href="#grow">완성도 올리기</a><a href="#kpt">2부 팀 KPT</a><a href="#star">3부 개인 회고</a><a href="#pair">4부 짝 검토</a><a href="#copy">옮기기</a><a href="#oneone">1:1 자가 점검</a><a href="#fix">심사 피드백 반영하기</a><a href="#verify">1~2주 검증</a><a href="#aiflow">AI로 회고 점검</a><a href="#notes">회의록</a><a href="#export">내 기록 내려받기</a><a href="#terms">회고에 쓰는 말</a><a href="#stuck">막히면</a></nav>
 
 <section id="map">
 <span class="eyebrow">마지막 주 · 12/21(월) 오전</span>
@@ -512,6 +512,24 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="card ok"><h3>이 3가지가 되면 성공</h3><ul><li>멘토링과 팀 회의가 날짜순으로 적혀 있어요.</li><li>회의마다 "정한 것"과 "실제로 했나"가 적혀 있어요.</li><li>심사 의견과 겹치는 조언을 하나 이상 찾았거나, 없다고 적었어요.</li></ul></div>
 </section>
 
+<section id="export">
+<span class="eyebrow">언제든 · 내 기록 내려받기</span>
+<h2>내 기록을 파일로 저장하기</h2>
+<div class="card ok"><p class="sub"><b>비유:</b> 책가방에 담아 가는 숙제 노트예요. 지금까지 이 기기에 적은 글을 한 권으로 묶어서, 이력서를 쓰거나 면접을 준비할 때 꺼내 쓸 수 있어요.</p>
+<p>이 페이지에 쓴 글은 <b>내 기기의 이 브라우저에만</b> 저장돼요. 다른 사람과 기기에는 보이지 않아요. 그래서 중요한 날에는 파일로 한 번 받아 두는 것이 안전해요.</p>
+<p id="x-count" class="sub"></p>
+<div class="links"><button class="primary" id="x-md">마크다운(.md) 받기</button><button class="primary" id="x-html">HTML(.html) 받기</button><button class="primary" id="x-pdf">PDF로 저장하기</button></div>
+<details><summary>PDF가 안 받아질 때, 그리고 파일 사용법</summary>
+<ul>
+<li><b>PDF:</b> 버튼을 누르면 인쇄 창이 열려요. 목적지(프린터)를 "PDF로 저장"으로 고르고 저장해요. 아이폰은 인쇄 미리보기에서 공유 버튼을 눌러 "파일에 저장"을 골라요.</li>
+<li><b>인쇄 창이 안 열리면:</b> HTML 파일을 받아 열고, 브라우저의 인쇄(PDF로 저장)를 써요.</li>
+<li><b>마크다운(.md):</b> 노션, 깃허브, 메모 앱에 그대로 붙여 넣어요.</li>
+<li><b>HTML:</b> 더블클릭하면 브라우저에서 읽기 좋은 모양으로 열려요.</li>
+<li><b>공유하기 전에:</b> 이름, 연락처, 팀원 이름이 들어 있지 않은지 한 번 훑어봐요.</li>
+</ul></details>
+<details id="x-prev-d"><summary>미리보기 (내려받을 글)</summary><pre id="x-prev" style="white-space:pre-wrap"></pre></details>
+</div>
+</section>
 <section id="terms">
 <span class="eyebrow">언제든 · 회의와 면접에서 자주 들리는 말</span>
 <h2>회고에 쓰는 말</h2>
@@ -813,7 +831,33 @@ function updW(){const n=['w-1','w-2','w-3'].filter(i=>v(i).trim()).length,r=$('w
 $('clearYes').addEventListener('click',updW);
 updW();
 
-hints();out();bar();
+/* 내 기록 내려받기: 이 기기의 글만 모아서 md, html, pdf로 만든다 */
+function startText(){const f=i=>v(i)||blank;return ['# 52일 동안 내가 해낸 것','- 52일 전엔 못 했고 지금은 하는 것 1: '+f('w-1'),'- 52일 전엔 못 했고 지금은 하는 것 2: '+f('w-2'),'- 52일 전엔 못 했고 지금은 하는 것 3: '+f('w-3')].join('\n')}
+const xAny=ps=>[...document.querySelectorAll('textarea,select,input:not([type=checkbox]):not([type=button])')].some(e=>e.id&&e.id!=='j-team'&&ps.some(p=>e.id.indexOf(p)===0)&&(e.value||'').trim());
+const xParts=[['52일 동안 내가 해낸 것',startText,()=>xAny(['w-'])],['심사 의견과 성찰',judgeText,()=>rows.some(r=>r.q.trim())||xAny(['j-'])],['기획 다시 보기',planText,()=>xAny(['p-'])],['완성도 올리기',growText,()=>xAny(['g-'])],['개인 회고(포트폴리오)',()=>$('out').textContent,()=>xAny(['s-','k-','o-'])],['심사 피드백 반영하기',fixText,()=>xAny(['f-'])],['1~2주 검증',verifyText,()=>xAny(['v-'])],['AI로 회고 점검',aiText,()=>xAny(['a-'])],['회의록 정리',meetText,()=>mrows.some(r=>r.said.trim()||r.dec.trim())||xAny(['m-'])]];
+const xToday=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+function xBuild(){const team=$('j-team').value||'',date=xToday();let done=0;
+  const body=xParts.map(p=>{let t='';try{t=p[1]()}catch(e){t=''}
+    if(p[2]()){done++;return t.split('\n').map(l=>/^#/.test(l)?'#'+l:l).join('\n')}
+    return '## '+p[0]+'\n(아직 쓰지 않았어요)'}).join('\n\n');
+  const md='# 내 회고 기록'+(team?' ('+team+')':'')+'\n\n- 저장한 날: '+date+'\n- 쓴 영역: '+done+'개 / '+xParts.length+'개\n- 이 파일은 내 기기에서만 만들었어요. 공유하기 전에 이름과 연락처가 없는지 확인해요.\n\n'+body+'\n';
+  return {md,done,team,date}}
+function xHtml(md,title){const L=md.split('\n'),o=[];let ul=false;const cl=()=>{if(ul){o.push('</ul>');ul=false}};
+  L.forEach(l=>{let m;if(m=l.match(/^(#{1,4}) (.*)$/)){cl();const n=m[1].length;o.push('<h'+n+'>'+esc(m[2])+'</h'+n+'>')}
+    else if(m=l.match(/^- (.*)$/)){if(!ul){o.push('<ul>');ul=true}o.push('<li>'+esc(m[1])+'</li>')}
+    else if(l.trim()===''){cl()}else{cl();o.push('<p>'+esc(l)+'</p>')}});cl();
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.7;color:#1a1a1a;max-width:760px;margin:24px auto;padding:0 18px;font-size:15px}h1{font-size:24px;border-bottom:2px solid #1a1a1a;padding-bottom:8px}h2{font-size:19px;margin-top:30px;background:#f1f1f1;padding:6px 10px;border-radius:6px}h3{font-size:16px;margin-top:20px}ul{padding-left:20px}li{margin:3px 0}p{margin:6px 0}@media print{body{margin:0;max-width:none;font-size:12px}h2{break-after:avoid}li,p{break-inside:avoid}}</style></head><body>'+o.join('\n')+'</body></html>'}
+function xName(team,date,ext){return ('회고-'+(team||'내기록')+'-'+date).replace(/[\\\/:*?"<>|\s]+/g,'_')+'.'+ext}
+function xSave(text,name,type){const b=new Blob([text],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function xCount(){const r=xBuild();$('x-count').textContent='지금까지 쓴 영역: '+r.done+'개 / '+xParts.length+'개. 안 쓴 영역은 파일에 "(아직 쓰지 않았어요)"로 들어가요.';if($('x-prev-d').open)$('x-prev').textContent=r.md;return r}
+$('x-md').addEventListener('click',()=>{const r=xCount();xSave('\ufeff'+r.md,xName(r.team,r.date,'md'),'text/markdown;charset=utf-8');show('마크다운 파일을 만들었어요')});
+$('x-html').addEventListener('click',()=>{const r=xCount();xSave(xHtml(r.md,'내 회고 기록'+(r.team?' ('+r.team+')':'')),xName(r.team,r.date,'html'),'text/html;charset=utf-8');show('HTML 파일을 만들었어요')});
+$('x-pdf').addEventListener('click',()=>{const r=xCount(),h=xHtml(r.md,xName(r.team,r.date,'pdf').replace(/\.pdf$/,'')),old=document.getElementById('x-frame');if(old)old.remove();
+  const fr=document.createElement('iframe');fr.id='x-frame';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;left:-9999px;top:0;width:794px;height:1123px;border:0';
+  fr.onload=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){show('인쇄 창이 안 열렸어요. HTML 파일을 받아 열고 인쇄해요')}};fr.srcdoc=h;document.body.appendChild(fr);show('인쇄 창에서 "PDF로 저장"을 골라요')});
+$('x-prev-d').addEventListener('toggle',xCount);
+document.addEventListener('input',xCount);document.addEventListener('change',xCount);$('clearYes').addEventListener('click',()=>setTimeout(xCount,0));
+hints();out();bar();xCount();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
