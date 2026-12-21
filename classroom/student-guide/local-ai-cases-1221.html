@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로컬 문제 × AI·디지털: 잘된 시도와 망한 사례</title><style>
+:root{--bg:#f5f4ef;--paper:#fff;--ink:#1d2125;--sub:#636b74;--line:#e4e1d8;--green:#2f6f4f;--green-s:#e4efe8;--blue:#2d5b8c;--blue-s:#e6eef7;--amber:#a2600f;--amber-s:#fcf0df;--red:#a33a3a;--red-s:#f8e6e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+.top{position:sticky;top:0;z-index:10;background:rgba(245,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;gap:6px;overflow-x:auto}
+.top a{white-space:nowrap;font-size:14px;color:var(--sub);text-decoration:none;padding:6px 12px;border-radius:999px}
+.top a.on{background:var(--ink);color:#fff}
+.bar{height:3px;background:var(--green);width:0}
+.hero{padding:56px 0 20px}.kicker{font-size:13px;color:var(--sub);letter-spacing:.06em}
+h1{font-size:32px;line-height:1.35;margin:10px 0 14px}.meta{color:var(--sub);font-size:14px}
+.tldr{margin-top:26px;background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px}.tldr b{color:#9fd8b8}.tldr ol{margin:8px 0 0;padding-left:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.kpi .n{font-size:30px;font-weight:800;line-height:1.1}.kpi .t{font-size:13px;color:var(--sub)}
+section{padding-top:56px}.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}.sh .num{font-size:14px;font-weight:800;color:var(--green)}
+h2{font-size:24px;margin:0}.lead{color:var(--sub);font-size:15px;margin:2px 0 22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px}ul{padding-left:20px;margin:6px 0}li{margin:3px 0}.note{font-size:13px;color:var(--sub);margin-top:8px}
+/* 형광펜: 색 세 가지는 원래 문서의 초록·파랑·호박색만 써요 */
+mark{color:inherit;font-weight:600;padding:0 2px;border-radius:2px}
+mark.hj{background:linear-gradient(transparent 52%,#f6dfb8 52%)}
+mark.hi{background:linear-gradient(transparent 52%,#cfe5d7 52%)}
+mark.he{background:linear-gradient(transparent 52%,#d3e1f1 52%)}
+.kw{font-size:1.14em;font-weight:800;letter-spacing:-.01em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-top:10px}
+.v{margin:8px 0 0;font-size:14.5px;line-height:1.65}
+.vl{display:inline-block;font-size:12px;font-weight:800;padding:0 7px;border-radius:4px;margin-right:6px;border:1px solid currentColor}
+.vj .vl,.vp .vl{color:var(--amber)}.vi .vl{color:var(--green)}.ve .vl{color:var(--blue)}
+.vp .vl{border-style:dashed}
+/* 흐름 */
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;margin:10px 0 4px}
+.node{flex:1 1 140px;padding:12px;border-radius:10px;background:var(--green-s);font-size:14px}.node b{display:block;color:var(--green);font-size:13px}
+.arrow{align-self:center;color:var(--sub);padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--sub);font-weight:700}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lv{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}.lv b{display:block;color:var(--green);font-size:13px}.lv span{display:block;font-weight:700}.lv em{font-style:normal;font-size:13px;color:var(--sub)}
+/* 조 카드 */
+.mentor{border-radius:12px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.mhead{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;cursor:pointer;user-select:none}
+.av{flex:0 0 44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.mhead .key{flex:1;min-width:0}.mhead .key small{color:var(--sub);font-size:13px;overflow-wrap:anywhere}.mhead .key div{font-weight:800;font-size:19px;line-height:1.45}
+.sum{margin:4px 0 0;font-size:15px}
+.chev{transition:transform .3s;color:var(--sub);font-size:20px}.mentor.open .chev{transform:rotate(180deg)}
+.mbody{display:none}.mentor.open .mbody{display:block}.mbody .in{padding:0 20px 18px}
+.cmp{display:grid;grid-template-columns:110px 1fr 22px 1.25fr;gap:10px;padding:14px 0;border-top:1px dashed var(--line)}
+.ck{font-weight:800;font-size:14px;padding-top:2px}
+.was{align-self:start;background:#f2f1ec;border-radius:8px;padding:10px 12px;color:var(--sub);font-size:14.5px}
+.now{border-left:3px solid var(--green);padding:6px 0 6px 12px}
+.arr{align-self:center;color:var(--sub)}
+.tg{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--sub);margin-bottom:2px}.now .tg{color:var(--green)}
+.ctrl{display:flex;gap:8px;margin:0 0 12px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;cursor:pointer}button:hover{border-color:var(--ink)}
+button.main{background:var(--ink);color:#fff;border-color:var(--ink);font-size:14px;padding:8px 16px}
+pre{white-space:pre-wrap;background:#f2f1ec;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.6;overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1}
+a{color:var(--blue)}
+@media(max-width:700px){h1{font-size:26px}.kpis,.ladder{grid-template-columns:repeat(2,1fr)}.cmp{grid-template-columns:1fr}.arr{display:none}.ck{font-size:15px}}
+@media print{.top,.ctrl,.toast{display:none}.mbody{display:block!important}.mentor{break-inside:avoid-page}}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.case{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:14px 16px;margin:10px 0}
+.case.ok{border-left-color:var(--green)}.case.wait{border-left-color:var(--amber)}
+.case h4{margin:0 0 4px;font-size:1.05em}.case .when{color:var(--sub);font-size:.86em;margin:0 0 8px}
+.case dl{display:grid;grid-template-columns:4.2em 1fr;gap:4px 10px;margin:0;font-size:.95em}
+.case dt{color:var(--sub);font-weight:700}.case dd{margin:0}
+.case .lens{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--blue-s);font-size:.93em}
+.case .lens b{color:var(--blue)}
+.case .src{margin-top:8px;font-size:.85em;color:var(--sub)}.case .src a{color:var(--sub)}
+.case.feature{border:2px solid var(--red);box-shadow:0 2px 10px rgba(163,58,58,.12)}
+.grp{margin:22px 0 4px;padding:6px 0;border-bottom:2px solid var(--line)}
+.grp h3{margin:0;font-size:1.12em}.grp p{margin:2px 0 0;color:var(--sub);font-size:.92em}
+.hd-fail{color:var(--red)}.hd-ok{color:var(--green)}.hd-wait{color:var(--amber)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0;background:var(--paper)}
+.pair>div{padding:12px 14px}.pair .pf{background:var(--red-s)}.pair .po{background:var(--green-s)}
+.pair .pk{grid-column:1/3;padding:10px 14px;border-top:1px solid var(--line);font-weight:700}
+.pair .t{font-size:.8em;font-weight:800;letter-spacing:.02em}
+@media(max-width:560px){.pair{grid-template-columns:1fr}.pair .pk{grid-column:1}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tools input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.tools button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:inherit;cursor:pointer;min-height:44px}
+.tools button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hide{display:none!important}
+table.sum{width:100%;border-collapse:collapse;background:var(--paper);font-size:.95em}
+table.sum th,table.sum td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.sum th{background:#efede6}
+.lenscard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.lenscard .n{font-weight:800;font-size:1.05em}.lenscard .w{color:var(--sub);font-size:.88em}
+</style></head><body>
+<div class="top"><div class="in"><a href="#s0">한눈에</a><a href="#harujogak">하루조각</a><a href="#s2">짝 비교</a><a href="#s3">망한 사례</a><a href="#s4">잘된 시도</a><a href="#s5">판정 전</a><a href="#s6">전문가 렌즈</a><a href="#s7">우리 조에 쓰기</a><a href="prd-retro-1221.html">PRD 회고 ↗</a></div><div class="bar" id="bar"></div></div>
+<div class="wrap">
+<header class="hero" id="s0"><p class="kicker">K-뉴딜 아카데미 AX 부트캠프 대전 1기 · 2026.12.21 · 강사 박기정</p>
+<h1>로컬 문제를 AI·디지털로 풀려던 시도들<br>잘된 것과 망한 것, 나란히 보기</h1>
+<div class="tldr"><p>1. 망한 쪽은 대부분 <b>새 앱을 만들고, 혜택(쿠폰·캐시백)으로 사람을 모으고, 다운로드 수로 성공을 말했어요.</b></p><p>2. 잘된 쪽은 대부분 <b>현장 사람이 매일 하는 일 하나를 골라, 이미 쓰는 도구 위에서, 시간이나 건수로 효과를 쟀어요.</b></p><p>3. 우리 조 PRD에 <b>"닮은 망한 사례 1개, 닮은 잘된 시도 1개"</b>를 넣고 무엇이 다른지 두 줄로 써요.</p></div>
+<div class="kpis"><div><b>32</b> <span>망한 사례</span></div><div><b>43</b> <span>잘된 시도</span></div><div><b>3</b> <span>아직 판정 전</span></div><div><b>98</b> <span>출처 링크</span></div></div>
+<div class="card"><p><b>비유:</b> 같은 골목에 먼저 문을 열었다가 닫은 가게와, 아직 손님이 줄 서는 가게를 나란히 보는 일이에요. 간판(기술)이 아니라 <span class="kw">손님이 다시 오는 이유</span>가 둘을 갈랐어요.</p>
+<p><b>읽는 법:</b> 모든 사례는 같은 칸(무엇 · 숫자 · 왜 · 전문가 렌즈 · 출처)으로 적었어요. 목표는 50개씩이었지만, <b>출처로 확인된 것만</b> 넣어서 망한 사례 32개, 잘된 시도 43개예요. 숫자를 찾지 못한 칸은 <code>[채울 곳]</code>으로 두었어요.</p>
+<p style="margin:0"><b>형광펜:</b> <mark class="hi">강사 박기정</mark> · <mark class="he">전문가</mark>. 파란 상자의 "렌즈"는 전문가가 그 사례를 직접 말한 것이 아니라, <b>전문가의 원칙을 사례에 대어 본 해설</b>이에요. 숫자는 기사 요약 기준이라, 발표에 인용할 때는 원문을 한 번 열어 확인해요.</p></div>
+<table class="sum"><tr><th>망한 사례 묶음</th><th>개수</th><th>잘된 시도 묶음</th><th>개수</th></tr>
+<tr><td>공공 배달·지역 플랫폼</td><td>12</td><td>공무원이 직접 만든 AI · 바이브 코딩</td><td>10</td></tr><tr><td>마이데이터·생활 기록</td><td>4</td><td>지자체 AI 행정 · 안전</td><td>5</td></tr><tr><td>메타버스·공공앱</td><td>7</td><td>돌봄 · 복지 AI</td><td>4</td></tr><tr><td>AI 행정·돌봄</td><td>6</td><td>민관 협력 · 이미 쓰는 앱 위에 얹기</td><td>5</td></tr><tr><td>지역화폐·시장 지원</td><td>3</td><td>해커톤 · 1인 창업 (바이브 코딩)</td><td>9</td></tr><tr><td></td><td>0</td><td>시장 · 관광 · 농촌</td><td>10</td></tr>
+</table>
+</header>
+
+<section id="feat"><h2 class="sh"><span class="num">1</span>반면교사 한 장: 하루조각</h2>
+<article class="case  feature" id="harujogak"  data-k="fail"><h4>하루조각 (LG CNS) ★ 반면교사</h4><p class="when">2022.3 시범 → 2025.8.21 신규 가입 중단 → 2025.9.19 종료</p>
+<dl><dt>무엇</dt><dd>결제·방문·검색·시청 기록을 모아 하루를 자동으로 기록해 주는 마이데이터 앱. 디자인 상도 받음</dd><dt>숫자</dt><dd>보도: "3년 반 만에 종료, 수익성 확보 실패". <b>강사 박기정 계산: 1년 적자 100억 원 이상</b> (보도된 숫자 아님)</dd><dt>왜</dt><dd>회사는 "AX(인공지능 전환) 사업 집중"을 이유로 들었어요. 예쁘고 편했지만, 누가 돈을 내는지가 끝까지 없었어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 상과 좋은 화면은 가치 위험을 지워 주지 않아요. "매주 다시 열 이유"와 "돈 낼 사람"이 PRD에 있었나요?</div><p class="v vi" style="margin-top:10px"><span class="vl">강사 박기정</span><mark class="hi">2조 "챙겼슈?"(온통대전 비서)는 하루조각과 아주 닮았어요. 데이터를 모아 똑똑하게 보여 주는 서비스는 예쁘게 만들기 쉽지만, 누가 돈을 내고 왜 매주 다시 여는지가 없으면 크게 적자가 나요.</mark></p><p style="margin:8px 0 0"><a href="prd-retro-1221.html#t2">→ 2조 PRD 카드의 "반면교사" 줄 보기</a></p>
+<p class="src">출처: <a href="https://www.ajunews.com/view/20250811161830506" target="_blank" rel="noopener">아주경제</a> · <a href="https://www.news1.kr/it-science/general-it/5875948" target="_blank" rel="noopener">뉴스1</a> · <a href="https://www.lg.co.kr/media/release/24557" target="_blank" rel="noopener">LG 시범 발표</a></p></article>
+</section>
+
+<section id="s2"><h2 class="sh"><span class="num">2</span>짝 비교: 비슷한 문제, 다른 결과</h2>
+<p>같은 도시, 같은 서비스, 같은 문제끼리 묶었어요. 오른쪽 아래 "갈린 지점"이 우리 조 PRD에 옮길 문장이에요.</p>
+<div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 배달</div><a href="#f-dongbaek"><b>부산 동백통 (공공 배달앱)</b></a><br>개발 44억 원, 운영 연 약 10억 원, 가맹점 약 1,800곳</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-seouldelivery"><b>서울배달 + 땡겨요 (2025)</b></a><br>매출 1,544억 원(3.6배), 점유율 약 2.3% → 약 7.5%, 수수료 2%, 가게 수수료 약 90억 원 절감 (서울시·보도)</div><div class="pk">갈린 지점: 새 앱을 만들었나 ↔ 손님이 이미 쓰는 앱에 얹었나</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 같은 서비스, 다른 해</div><a href="#f-ddanggyo26"><b>땡겨요 (2026)</b></a><br>쿠폰 650억 원을 썼는데 월간 이용자(MAU) 205만 명으로 42% 감소</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-seouldelivery"><b>서울배달 + 땡겨요 (2025)</b></a><br>매출 1,544억 원(3.6배), 점유율 약 2.3% → 약 7.5%, 수수료 2%, 가게 수수료 약 90억 원 절감 (서울시·보도)</div><div class="pk">갈린 지점: 쿠폰이 있을 때 ↔ 쿠폰이 줄었을 때. 혜택을 빼고 남는 사람이 진짜예요</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 같은 앱, 첫해와 그 뒤</div><a href="#f-daeguro"><b>대구로 (대구 공공 플랫폼)</b></a><br>할인 행사가 끝난 뒤 호출·주문 감소. 평균 배차 약 10초 (경쟁 앱 6.6초)</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-daeguro23"><b>대구로 (출시 1년)</b></a><br>누적 거래 590억 원, 가입 51만여 명</div><div class="pk">갈린 지점: 할인으로 모은 51만 명 ↔ 할인 뒤 느린 배차로 빠진 사람</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 온통대전</div><a href="#f-ontong-cb"><b>온통대전 캐시백 중단 ("고무줄 캐시백")</b></a><br>재정이 어려워 두 달 캐시백을 멈춤</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-ontong2"><b>온통대전 2.0</b></a><br>가입자 112.4만 → 116.2만. 9월 충전 779억 원(3월보다 약 21%↑), 하루 접속자 66,517 → 102,238명</div><div class="pk">갈린 지점: 캐시백 중단 ↔ 앱 개선 + 혜택 확대. 무엇이 숫자를 움직였는지 나눠 봐야 해요</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 인천 관광</div><a href="#f-incheonar"><b>인천 개항장 AR 앱</b></a><br>개발·관리비 6억 8천만 원</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-incheone"><b>인천e지 (스마트 관광)</b></a><br>누적 다운로드 28.6만, 회원 9.2만. 전국 9개 스마트관광도시 중 다운로드 1위</div><div class="pk">갈린 지점: 한 장면을 AR로 ↔ 여행 하루 전체를 한 앱으로</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 행정 AI</div><a href="#f-seoulai"><b>서울시 자체 AI 행정 서비스</b></a><br>35.6억 원. 이용률 18.3%, 한 달 접속 3회 미만</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-gwangju"><b>광주시 AI 행정 어시스턴트</b></a><br>한 달 약 1,500시간 절감 (시 발표). 업무 적용률 47.7%</div><div class="pk">갈린 지점: 위에서 깔아 준 도구 18.3% ↔ 현업 과제로 만든 도구 47.7%</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 행정 AI 2</div><a href="#f-metaseoul"><b>메타버스 서울</b></a><br>55억~60억 원 (보도마다 다름). 민원 이용 하루 1건 미만</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-adjudge"><b>강남구 애드저지 (옥외광고 심의)</b></a><br>심의 한 건 15분 → 1분, 별도 예산 없음</div><div class="pk">갈린 지점: 시민이 찾아가야 하는 새 공간 ↔ 공무원이 매일 하는 일 하나를 15분 → 1분</div></div><div class="pair"><div class="pf"><div class="t hd-fail">망한 쪽 · 어르신 창구</div><a href="#f-chatbot"><b>정부 민원 AI 챗봇</b></a><br>2년 사이 이용 약 31% 감소. 고용노동부 하루 3,329건 → 2,317건</div><div class="po"><div class="t hd-ok">잘된 쪽</div><a href="#s-call120"><b>서울 120 동행콜택시 (전화 호출)</b></a><br>약 1년 누적 약 4.4만 건</div><div class="pk">갈린 지점: 챗봇 이용 31% 감소 ↔ 앱 없이 전화로 4.4만 건</div></div>
+<table class="sum" style="margin-top:14px"><tr><th>망한 쪽에 자주 있던 것</th><th>잘된 쪽에 자주 있던 것</th></tr>
+<tr><td>새 앱·새 공간을 만들고 시민이 찾아오길 기다림</td><td>사람들이 이미 쓰는 앱·전화·업무 도구 위에 얹음</td></tr>
+<tr><td>쿠폰·캐시백·팬데믹 같은 "상황"이 숫자를 만듦</td><td>혜택 없이도 줄어드는 시간(15분 → 1분)이 숫자를 만듦</td></tr>
+<tr><td>다운로드·가입·배포 대수로 성공을 말함</td><td>다른 부서도 쓰는 수, 적용률, 다시 쓰는 사람으로 말함</td></tr>
+<tr><td>위에서 정한 기술(메타버스·AR·챗봇)에서 출발</td><td>현장 사람이 매일 하는 일 하나에서 출발</td></tr>
+<tr><td>만든 뒤 "살아 있나"를 확인하지 않음</td><td>시범 → 숫자 확인 → 넓히기 순서</td></tr></table>
+</section>
+
+<section id="s3"><h2 class="sh"><span class="num">3</span><span class="hd-fail">망한 사례 32개</span></h2>
+<div class="tools"><input id="q" placeholder="찾기: 배달, 캐시백, 대전, 챗봇…" aria-label="사례 찾기"><button data-f="all" class="on">전체</button><button data-f="fail">망한 사례만</button><button data-f="ok">잘된 시도만</button></div>
+<div class="grp"><h3 class="hd-fail">공공 배달·지역 플랫폼 <span style="color:var(--sub);font-weight:600">(12)</span></h3><p>배달앱 위에 세금을 얹은 서비스들</p></div>
+<article class="case " id="f-dongbaek" data-k="fail"><h4>부산 동백통 (공공 배달앱)</h4><p class="when">2024.5 종료</p>
+<dl><dt>무엇</dt><dd>부산시 공공 배달앱</dd><dt>숫자</dt><dd>개발 44억 원, 운영 연 약 10억 원, 가맹점 약 1,800곳</dd><dt>왜</dt><dd>민간 배달앱의 할인 경쟁을 예산으로 따라가지 못했어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · "수수료가 싸다"는 가게의 가치예요. 주문하는 손님이 이 앱을 고를 이유가 따로 있었나요?</div>
+<p class="src">출처: <a href="https://www.segye.com/newsView/20250402516474" target="_blank" rel="noopener">세계일보</a> · <a href="https://economist.co.kr/article/view/ecn202607240004" target="_blank" rel="noopener">이코노미스트</a></p></article>
+<article class="case " id="f-wolmae" data-k="fail"><h4>남원 월매요</h4><p class="when">2024.8 종료</p>
+<dl><dt>무엇</dt><dd>남원 공공 배달앱</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>작은 도시 하나만의 앱이라 주문이 모이지 않았어요 (보도 정리)</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 앱이 "있다"는 것과 "주문이 매주 들어온다"는 다른 숫자예요.</div>
+<p class="src">출처: <a href="https://m.go.seoul.co.kr/news/2024/10/31/20241031018003" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case " id="f-jinju" data-k="fail"><h4>진주 배달의진주 · 창원 누비고</h4><p class="when">2024.11 종료</p>
+<dl><dt>무엇</dt><dd>두 도시의 공공 배달앱</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>같은 시기에 함께 문을 닫았어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 지역 이름을 붙인 것만으로는 손님이 바꿔 탈 이유가 되지 않아요.</div>
+<p class="src">출처: <a href="https://m.go.seoul.co.kr/news/2024/10/31/20241031018003" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case " id="f-meokkaebi" data-k="fail"><h4>경북 먹깨비</h4><p class="when">2024년 말 계약 종료</p>
+<dl><dt>무엇</dt><dd>경북 공공 배달앱 (민간 위탁)</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>위탁 계약을 다시 맺지 않았어요</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 계약 기간이 끝나면 끝나는 서비스는, 처음부터 "누가 계속 돌보나"가 없었어요.</div>
+<p class="src">출처: <a href="https://www.segye.com/newsView/20250402516474" target="_blank" rel="noopener">세계일보</a></p></article>
+<article class="case " id="f-ildan" data-k="fail"><h4>강원 일단시켜</h4><p class="when">2023 종료</p>
+<dl><dt>무엇</dt><dd>강원도 공공 배달앱</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>팬데믹 특수가 끝난 뒤 주문이 줄었어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 팬데믹 때의 숫자는 "상황"이 만든 숫자예요.</div>
+<p class="src">출처: <a href="https://www.segye.com/newsView/20250402516474" target="_blank" rel="noopener">세계일보</a></p></article>
+<article class="case " id="f-whiparam" data-k="fail"><h4>대전 휘파람 (공공 배달앱)</h4><p class="when">종료 (정확한 날짜 확인 못 함)</p>
+<dl><dt>무엇</dt><dd>대전 공공 배달앱. 먼저 문 닫은 "부르심"을 흡수했다가 자신도 종료</dd><dt>숫자</dt><dd>2021.5 시작</dd><dt>왜</dt><dd>두 앱을 합쳐도 살아나지 않았어요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · "앱이 둘이라 약하다"가 진짜 원인이었나요? 문제를 잘못 정하면 합쳐도 안 돼요.</div>
+<p class="src">출처: <a href="https://economist.co.kr/article/view/ecn202607240004" target="_blank" rel="noopener">이코노미스트</a> · <a href="https://www.inews24.com/view/1457089" target="_blank" rel="noopener">아이뉴스24</a></p></article>
+<article class="case " id="f-myeongsu" data-k="fail"><h4>군산 배달의명수</h4><p class="when">매출 감소, 종료 예정 보도</p>
+<dl><dt>무엇</dt><dd>공공 배달앱의 대표 성공 사례였던 앱</dd><dt>숫자</dt><dd>매출 73억(2022) → 52억(2023) → 40억 원(2024)</dd><dt>왜</dt><dd>한정된 예산으로 민간의 할인 경쟁을 따라가기 어려웠어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 첫해의 성공 숫자만 보면 하락을 못 봐요. 해마다 같은 숫자를 이어 봐요.</div>
+<p class="src">출처: <a href="https://economist.co.kr/article/view/ecn202607240004" target="_blank" rel="noopener">이코노미스트</a> · <a href="https://www.segye.com/newsView/20250402516474" target="_blank" rel="noopener">세계일보</a></p></article>
+<article class="case " id="f-ulsan" data-k="fail"><h4>울산페달</h4><p class="when">이용자 감소 뒤 통합</p>
+<dl><dt>무엇</dt><dd>울산 공공 배달앱</dd><dt>숫자</dt><dd>이용자 63,700명 → 18,300명</dd><dt>왜</dt><dd>혜택이 줄자 이용자가 빠졌어요</dd></dl>
+<div class="lens"><b>PMF 40% 테스트</b> <span style="color:var(--sub)">(숀 엘리스 · 라훌 보라 (슈퍼휴먼))</span> · 혜택을 빼고도 "없으면 매우 아쉽다"는 사람이 몇 명이었을까요?</div>
+<p class="src">출처: <a href="https://www.segye.com/newsView/20250402516474" target="_blank" rel="noopener">세계일보</a></p></article>
+<article class="case " id="f-jeonju" data-k="fail"><h4>전주맛배달</h4><p class="when">2026.7 존폐 위기 보도</p>
+<dl><dt>무엇</dt><dd>전주 공공 배달앱</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>"독자 운영을 접고 광역형으로 가야 한다"는 주장이 나왔어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 도시마다 앱을 하나씩 만드는 것보다 단순한 방법이 있었는지 먼저 물어요.</div>
+<p class="src">출처: <a href="https://www.khan.co.kr/article/202607281134001" target="_blank" rel="noopener">경향신문</a></p></article>
+<article class="case " id="f-ddanggyo26" data-k="fail"><h4>땡겨요 (2026)</h4><p class="when">2026 하반기</p>
+<dl><dt>무엇</dt><dd>신한은행 배달앱. 2025년엔 서울배달과 함께 크게 성장</dd><dt>숫자</dt><dd>쿠폰 650억 원을 썼는데 월간 이용자(MAU) 205만 명으로 42% 감소</dd><dt>왜</dt><dd>쿠폰이 만든 성장은 쿠폰이 줄면 같이 줄어요</dd></dl>
+<div class="lens"><b>PMF 40% 테스트</b> <span style="color:var(--sub)">(숀 엘리스 · 라훌 보라 (슈퍼휴먼))</span> · 쿠폰을 빼고 남는 사람이 진짜 이용자예요. 오른쪽 "잘된 시도"의 2025년 땡겨요와 짝으로 봐요.</div>
+<p class="src">출처: <a href="https://view.asiae.co.kr/en/article/2026100715390112379" target="_blank" rel="noopener">아시아경제</a> · <a href="https://zdnet.co.kr/view?no=20261027171616" target="_blank" rel="noopener">지디넷코리아</a></p></article>
+<article class="case " id="f-daeguro" data-k="fail"><h4>대구로 (대구 공공 플랫폼)</h4><p class="when">침체 보도 (기사 날짜 확인 필요)</p>
+<dl><dt>무엇</dt><dd>택시 호출과 배달을 합친 대구시 공공 앱</dd><dt>숫자</dt><dd>할인 행사가 끝난 뒤 호출·주문 감소. 평균 배차 약 10초 (경쟁 앱 6.6초)</dd><dt>왜</dt><dd>할인이 끝나자 "느린 앱"이라는 약점이 드러났어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 공공이라도 손님은 "더 빨리 오는 택시"를 골라요. 기본 성능이 가치의 바닥이에요.</div>
+<p class="src">출처: <a href="https://v.daum.net/v/HkTXu2Lxye" target="_blank" rel="noopener">다음 뉴스</a></p></article>
+<article class="case " id="f-noke" data-k="fail"><h4>hy 노크 (배달 플랫폼)</h4><p class="when">2024.6 시작 → 약 1년 반 만에 종료</p>
+<dl><dt>무엇</dt><dd>서울 강서구에서 시작한 수수료 낮은 배달앱</dd><dt>숫자</dt><dd>투자 75억 원. 배달 대행사 부릉 영업손실 270억 원</dd><dt>왜</dt><dd>대기업이 해도 지역 배달은 주문 밀도가 없으면 버티지 못했어요</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 한 구에서 손으로 주문을 모으는 단계에서 "매주 다시 시키는 사람" 숫자를 먼저 봤어야 해요.</div>
+<p class="src">출처: <a href="https://biz.sbs.co.kr/amp/article/20000275083" target="_blank" rel="noopener">SBS Biz</a> · <a href="https://biz.sbs.co.kr/amp/article/20000275248" target="_blank" rel="noopener">SBS Biz</a></p></article>
+<div class="grp"><h3 class="hd-fail">마이데이터·생활 기록 <span style="color:var(--sub);font-weight:600">(4)</span></h3><p>"내 데이터를 모아 보여 줄게요"의 끝</p></div>
+<article class="case  feature" id="harujogak-list" data-k="fail"><h4>하루조각 (LG CNS) ★ 반면교사</h4><p class="when">2022.3 시범 → 2025.8.21 신규 가입 중단 → 2025.9.19 종료</p>
+<dl><dt>무엇</dt><dd>결제·방문·검색·시청 기록을 모아 하루를 자동으로 기록해 주는 마이데이터 앱. 디자인 상도 받음</dd><dt>숫자</dt><dd>보도: "3년 반 만에 종료, 수익성 확보 실패". <b>강사 박기정 계산: 1년 적자 100억 원 이상</b> (보도된 숫자 아님)</dd><dt>왜</dt><dd>회사는 "AX(인공지능 전환) 사업 집중"을 이유로 들었어요. 예쁘고 편했지만, 누가 돈을 내는지가 끝까지 없었어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 상과 좋은 화면은 가치 위험을 지워 주지 않아요. "매주 다시 열 이유"와 "돈 낼 사람"이 PRD에 있었나요?</div><p class="v vi" style="margin-top:10px"><span class="vl">강사 박기정</span><mark class="hi">2조 "챙겼슈?"(온통대전 비서)는 하루조각과 아주 닮았어요. 데이터를 모아 똑똑하게 보여 주는 서비스는 예쁘게 만들기 쉽지만, 누가 돈을 내고 왜 매주 다시 여는지가 없으면 크게 적자가 나요.</mark></p><p style="margin:8px 0 0"><a href="prd-retro-1221.html#t2">→ 2조 PRD 카드의 "반면교사" 줄 보기</a></p>
+<p class="src">출처: <a href="https://www.ajunews.com/view/20250811161830506" target="_blank" rel="noopener">아주경제</a> · <a href="https://www.news1.kr/it-science/general-it/5875948" target="_blank" rel="noopener">뉴스1</a> · <a href="https://www.lg.co.kr/media/release/24557" target="_blank" rel="noopener">LG 시범 발표</a></p></article>
+<article class="case " id="f-mydata25" data-k="fail"><h4>마이데이터 사업자 줄철수 (2025)</h4><p class="when">2025</p>
+<dl><dt>무엇</dt><dd>FN가이드, NHN페이코, KB핀테크, LG CNS, SK플래닛, LG유플러스가 사업을 접음</dd><dt>숫자</dt><dd>6곳</dd><dt>왜</dt><dd>데이터 전송 비용은 드는데, 다른 앱과 차이가 작았어요</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · "데이터를 모아 준다"는 해야 할 일이 아니에요. 사람이 그 데이터로 끝내고 싶은 일은 무엇이었나요?</div>
+<p class="src">출처: <a href="https://www.ajunews.com/view/20250812140736075" target="_blank" rel="noopener">아주경제</a> · <a href="https://www.inews24.com/view/1985714" target="_blank" rel="noopener">아이뉴스24</a></p></article>
+<article class="case " id="f-mydata26" data-k="fail"><h4>마이데이터 사업자 줄철수 (2026)</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>KT, SKT, 헥토, 유비벨록스, 동양저축은행이 사업을 접음</dd><dt>숫자</dt><dd>5곳</dd><dt>왜</dt><dd>같은 이유가 한 해 더 이어졌어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 대기업 통신사도 접었다면, "모아 보여 주기"만으로는 가치가 부족하다는 신호예요.</div>
+<p class="src">출처: <a href="https://economist.co.kr/article/view/ecn202610190044" target="_blank" rel="noopener">이코노미스트</a> · <a href="https://www.news1.kr/it-science/cc-newmedia/5932972" target="_blank" rel="noopener">뉴스1</a></p></article>
+<article class="case " id="f-kyobo" data-k="fail"><h4>교보생명 마이데이터 기능 종료</h4><p class="when">2025~2026</p>
+<dl><dt>무엇</dt><dd>보험사 앱 안의 마이데이터 기능</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>큰 회사 앱 안의 "덤 기능"도 접었어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 기능이 "있다"는 것은 지표가 아니에요.</div>
+<p class="src">출처: <a href="https://biz.sbs.co.kr/amp/article/20000311001" target="_blank" rel="noopener">SBS Biz</a></p></article>
+<div class="grp"><h3 class="hd-fail">메타버스·공공앱 <span style="color:var(--sub);font-weight:600">(7)</span></h3><p>시민이 일부러 찾아가야 하는 새 공간</p></div>
+<article class="case " id="f-metaseoul" data-k="fail"><h4>메타버스 서울</h4><p class="when">2024.10.16 종료</p>
+<dl><dt>무엇</dt><dd>서울시가 만든 가상 공간 민원·행정 서비스</dd><dt>숫자</dt><dd>55억~60억 원 (보도마다 다름). 민원 이용 하루 1건 미만</dd><dt>왜</dt><dd>시민이 민원을 넣으려고 가상 공간에 들어갈 이유가 없었어요</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 시민이 해야 할 일은 "민원을 빨리 끝내기"예요. 아바타로 걸어가는 단계는 일을 늘렸어요.</div>
+<p class="src">출처: <a href="https://www.segye.com/newsView/20241027504142" target="_blank" rel="noopener">세계일보</a> · <a href="https://www.bizhankook.com/bk/article/25473" target="_blank" rel="noopener">비즈한국</a></p></article>
+<article class="case " id="f-metalocal" data-k="fail"><h4>지자체 메타버스 (메타안산, 진주성, 수암골, 광한루원 등)</h4><p class="when">대부분 멈춤</p>
+<dl><dt>무엇</dt><dd>유행을 따라 여러 지자체가 만든 메타버스 관광·홍보 공간</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>유행이 지나자 들어오는 사람이 없었어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 개통식 날의 방문 수는 허영 지표예요.</div>
+<p class="src">출처: <a href="https://www.bizhankook.com/bk/article/28236" target="_blank" rel="noopener">비즈한국</a></p></article>
+<article class="case " id="f-nomad" data-k="fail"><h4>과기정통부 메타버스 노마드</h4><p class="when">2023</p>
+<dl><dt>무엇</dt><dd>메타버스 체험 사업</dd><dt>숫자</dt><dd>참여 약 300명</dd><dt>왜</dt><dd>예산에 비해 참여가 적었어요</dd></dl>
+<div class="lens"><b>맘 테스트</b> <span style="color:var(--sub)">(롭 피츠패트릭)</span> · "메타버스 좋아요?"가 아니라 "지난달 메타버스를 몇 번 켰어요?"를 물었어야 해요.</div>
+<p class="src">출처: <a href="https://biz.newdaily.co.kr/site/data/html/2023/07/25/2023072500053.amp.html" target="_blank" rel="noopener">뉴데일리</a></p></article>
+<article class="case " id="f-publicapp" data-k="fail"><h4>공공앱 126개 폐기 권고</h4><p class="when">2023 성과 측정 (2024.9 보도)</p>
+<dl><dt>무엇</dt><dd>행정안전부가 평가한 공공앱 673개 중 126개(약 19%)가 폐기 권고</dd><dt>숫자</dt><dd>개발비 합계 95억 원. 60점 미만이면 폐기 판정이지만 따르지 않아도 강제 못 함</dd><dt>왜</dt><dd>"보여 주기식" 사업이 많다는 전문가 해설이 붙었어요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · 앱을 만드는 것이 목표가 되면, 문제 정의 단계가 빠져요.</div>
+<p class="src">출처: <a href="https://m.seoul.co.kr/news/2024/09/04/20240904001005" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case " id="f-incheonar" data-k="fail"><h4>인천 개항장 AR 앱</h4><p class="when">2021 개발 → 2년 다운로드 6,131회</p>
+<dl><dt>무엇</dt><dd>개항장 거리를 AR(증강현실)로 재현한 관광 앱</dd><dt>숫자</dt><dd>개발·관리비 6억 8천만 원</dd><dt>왜</dt><dd>관광객이 걷다가 앱을 깔고 휴대폰을 들어 올릴 이유가 약했어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 오른쪽 "잘된 시도"의 인천e지와 같은 도시예요. 무엇이 갈랐는지 짝으로 봐요.</div>
+<p class="src">출처: <a href="https://m.seoul.co.kr/news/2024/09/04/20240904001005" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case " id="f-daeguar" data-k="fail"><h4>AR 대구근대골목투어</h4><p class="when">운영 중이나 이용 저조 보도</p>
+<dl><dt>무엇</dt><dd>대구 근대골목 AR 관광 앱</dd><dt>숫자</dt><dd>국비·시비 1억 원, 유지보수 연 940만 원</dd><dt>왜</dt><dd>만든 뒤에도 해마다 돈이 들어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 유지비는 해마다 나가는데, 이용 숫자는 매년 보고되나요?</div>
+<p class="src">출처: <a href="https://m.seoul.co.kr/news/2024/09/04/20240904001005" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case " id="f-mighty" data-k="fail"><h4>서울 마이티</h4><p class="when">정비 권고</p>
+<dl><dt>무엇</dt><dd>코로나 확진자 동선 안내 등을 위해 만든 서울시 앱</dd><dt>숫자</dt><dd>10억 원. 2년 6개월 누적 다운로드 1만 건 미만, 서울시 자체 점검 최하점</dd><dt>왜</dt><dd>팬데믹이 끝나자 쓸 이유도 끝났어요</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · "상황"에 붙은 일은 상황이 끝나면 사라져요.</div>
+<p class="src">출처: <a href="https://www.bizhankook.com/bk/article/25926" target="_blank" rel="noopener">비즈한국</a></p></article>
+<div class="grp"><h3 class="hd-fail">AI 행정·돌봄 <span style="color:var(--sub);font-weight:600">(6)</span></h3><p>AI를 붙였지만 쓰는 사람이 적은 곳</p></div>
+<article class="case " id="f-seoulai" data-k="fail"><h4>서울시 자체 AI 행정 서비스</h4><p class="when">2025.9 보도</p>
+<dl><dt>무엇</dt><dd>직원용 생성형 AI 행정 도구</dd><dt>숫자</dt><dd>35.6억 원. 이용률 18.3%, 한 달 접속 3회 미만</dd><dt>왜</dt><dd>위에서 깔아 준 도구가 직원의 하루 업무에 들어가지 못했어요</dd></dl>
+<div class="lens"><b>현장 배치 엔지니어 (FDE)</b> <span style="color:var(--sub)">(팔란티어에서 시작, 지금은 AI 회사들 (The Pragmatic Engineer))</span> · 만드는 사람이 직원 옆에 앉아 업무 하나를 같이 고쳤다면 달랐을까요? 오른쪽 광주·전남광주와 짝으로 봐요.</div>
+<p class="src">출처: <a href="https://news.bizwatch.co.kr/special/2025/view/202509150045" target="_blank" rel="noopener">비즈워치</a> · <a href="https://supple.kr/news/cmw6zl2ruvmeqal9pv8dusmjn" target="_blank" rel="noopener">서플</a></p></article>
+<article class="case " id="f-chatbot" data-k="fail"><h4>정부 민원 AI 챗봇</h4><p class="when">2026.4 보도</p>
+<dl><dt>무엇</dt><dd>부처 민원 상담 챗봇</dd><dt>숫자</dt><dd>2년 사이 이용 약 31% 감소. 고용노동부 하루 3,329건 → 2,317건</dd><dt>왜</dt><dd>답이 정확하지 않거나, 결국 사람에게 다시 물어야 했어요 (보도 정리)</dd></dl>
+<div class="lens"><b>평가 먼저</b> <span style="color:var(--sub)">(하멜 후세인 (AI 평가))</span> · 틀린 답의 유형을 세어 고치는 평가가 없으면, 사용자는 조용히 떠나요.</div>
+<p class="src">출처: <a href="https://v.daum.net/v/20260426210237574" target="_blank" rel="noopener">다음 뉴스</a></p></article>
+<article class="case " id="f-gganbeot" data-k="fail"><h4>경기도 AI 말벗 (노인 안부)</h4><p class="when">2026.4 보도</p>
+<dl><dt>무엇</dt><dd>AI가 주 1회 어르신께 전화해 안부를 묻는 서비스</dd><dt>숫자</dt><dd>예산 5.1억 원 중 2.6억 원이 간접비. 경기도 노인 243만 명 중 0.3%가 이용. (운영기관 만족도 4.8점)</dd><dt>왜</dt><dd>현장 홍보와 연결이 약했다는 보도예요. 만족도는 높아도 닿은 사람이 적었어요</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 만족한 0.3%가 있다면, 그 사람들을 손으로 넓히는 일이 먼저였어요.</div>
+<p class="src">출처: <a href="https://v.daum.net/v/20260424060210567" target="_blank" rel="noopener">다음 뉴스</a> · <a href="https://v.daum.net/v/20260424060110473" target="_blank" rel="noopener">다음 뉴스</a></p></article>
+<article class="case " id="f-carebot" data-k="fail"><h4>AI 돌봄 기기 배포 뒤 관리 부재</h4><p class="when">2026 보도</p>
+<dl><dt>무엇</dt><dd>지자체가 어르신께 나눠 준 AI 돌봄 기기·서비스</dd><dt>숫자</dt><dd>81개 지자체가 배포 뒤 이용 여부를 확인하지 않음. 돌봄기관 440곳 중 56%가 거부감 때문에 AI를 안 씀</dd><dt>왜</dt><dd>"나눠 줬다"를 성과로 봤어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 배포 대수는 허영 지표예요. 한 달 뒤에도 켜져 있는 기기 수가 행동 지표예요.</div>
+<p class="src">출처: <a href="https://bravo.etoday.co.kr/view/atc_view/20740" target="_blank" rel="noopener">브라보 마이 라이프</a> · <a href="https://v.daum.net/v/20260603060557832" target="_blank" rel="noopener">다음 뉴스</a></p></article>
+<article class="case " id="f-smartcity" data-k="fail"><h4>스마트시티 사업 무더기 중단</h4><p class="when">감사 결과 보도</p>
+<dl><dt>무엇</dt><dd>전국 스마트시티 사업</dd><dt>숫자</dt><dd>121개 사업 중 52개 중단</dd><dt>왜</dt><dd>기술을 먼저 정하고 쓸 사람을 나중에 찾았다는 해설이 많아요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · "어떤 기술을 넣을까"가 아니라 "누구의 어떤 문제인가"부터 써야 해요.</div>
+<p class="src">출처: <a href="https://www.tech42.co.kr/?p=119355" target="_blank" rel="noopener">테크42</a> · <a href="https://global.urbanscience.uos.ac.kr/news/smart-news/524" target="_blank" rel="noopener">서울시립대 스마트시티</a></p></article>
+<article class="case " id="f-gptsub" data-k="fail"><h4>지자체 생성형 AI 구독</h4><p class="when">2025.3 보도</p>
+<dl><dt>무엇</dt><dd>여러 지자체가 생성형 AI 구독료를 예산으로 냄</dd><dt>숫자</dt><dd>연 4억 원, 거의 다 챗GPT</dd><dt>왜</dt><dd>따로 만들 필요 없이 이미 있는 도구로 되는 일이 많다는 신호예요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · "챗GPT로도 되는 일"이라면 우리 서비스가 왜 필요한지 먼저 답해야 해요. 심사 피드백과 같은 질문이에요.</div>
+<p class="src">출처: <a href="https://www.ddaily.co.kr/page/view/2025030911350018124" target="_blank" rel="noopener">디지털데일리</a></p></article>
+<div class="grp"><h3 class="hd-fail">지역화폐·시장 지원 <span style="color:var(--sub);font-weight:600">(3)</span></h3><p>혜택에 기대는 구조</p></div>
+<article class="case " id="f-ontong-cb" data-k="fail"><h4>온통대전 캐시백 중단 ("고무줄 캐시백")</h4><p class="when">2026.7~8</p>
+<dl><dt>무엇</dt><dd>대전 지역화폐 캐시백</dd><dt>숫자</dt><dd>재정이 어려워 두 달 캐시백을 멈춤</dd><dt>왜</dt><dd>혜택이 멈추면 쓰는 사람도 흔들려요</dd></dl>
+<div class="lens"><b>PMF 40% 테스트</b> <span style="color:var(--sub)">(숀 엘리스 · 라훌 보라 (슈퍼휴먼))</span> · 캐시백이 없는 달에도 쓰는 사람이 몇 명인가요? 2조가 꼭 볼 숫자예요.</div>
+<p class="src">출처: <a href="https://m.go.seoul.co.kr/news/2026/09/04/20260904022001" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case " id="f-onnuri" data-k="fail"><h4>온누리상품권 통합 플랫폼 개통 지연</h4><p class="when">2025.1 보도</p>
+<dl><dt>무엇</dt><dd>전통시장 상품권을 한 앱으로 묶는 사업</dd><dt>숫자</dt><dd>[채울 곳: 지연 기간]</dd><dt>왜</dt><dd>여러 기관을 한 번에 묶으려다 늦어졌어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 한 시장, 한 기능부터 열었으면 더 빨리 배울 수 있었어요.</div>
+<p class="src">출처: <a href="https://www.segye.com/newsView/20250116526193" target="_blank" rel="noopener">세계일보</a></p></article>
+<article class="case " id="f-hanyu" data-k="fail"><h4>소상공인 지원 사업의 폐업 기업 지원</h4><p class="when">보도</p>
+<dl><dt>무엇</dt><dd>지원 기업 219곳이 이미 폐업한 상태였음</dd><dt>숫자</dt><dd>219곳</dd><dt>왜</dt><dd>지원 뒤 "살아 있나"를 확인하지 않았어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 지원 건수가 아니라 1년 뒤 살아 있는 가게 수를 봐야 해요.</div>
+<p class="src">출처: <a href="https://biz.sbs.co.kr/amp/article/20000332347" target="_blank" rel="noopener">SBS Biz</a></p></article>
+</section>
+<section id="s4"><h2 class="sh"><span class="num">4</span><span class="hd-ok">잘된 시도 43개</span></h2>
+<p>"잘됐다"는 망하지 않고 숫자나 상으로 확인된 시도예요. 아직 성과 숫자가 없는 곳은 <code>[채울 곳]</code>으로 적었어요. 상을 받은 것과 오래 쓰이는 것은 다를 수 있어요.</p>
+<div class="grp"><h3 class="hd-ok">공무원이 직접 만든 AI · 바이브 코딩 <span style="color:var(--sub);font-weight:600">(10)</span></h3><p>현장 사람이 자기 일을 고쳤어요</p></div>
+<article class="case ok" id="s-gwangjin" data-k="ok"><h4>광진구 주무관의 법령 도구</h4><p class="when">2026 (국무총리상)</p>
+<dl><dt>무엇</dt><dd>개발자가 아닌 주무관이 AI로 우회 코딩해 법령 비교·검색 도구(Lexdiff, korean-law-mcp, kordoc)를 만듦</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>자기가 매일 하는 일에서 출발했어요</dd></dl>
+<div class="lens"><b>현장 배치 엔지니어 (FDE)</b> <span style="color:var(--sub)">(팔란티어에서 시작, 지금은 AI 회사들 (The Pragmatic Engineer))</span> · 만드는 사람이 곧 현장 사람이에요. 현장 배치 엔지니어의 가장 짧은 형태예요.</div>
+<p class="src">출처: <a href="https://v.daum.net/v/20260415171602091" target="_blank" rel="noopener">다음 뉴스</a> · <a href="https://www.etnews.com/20260911000288" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-adjudge" data-k="ok"><h4>강남구 애드저지 (옥외광고 심의)</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>옥외광고물 심의를 돕는 AI 도구</dd><dt>숫자</dt><dd>심의 한 건 15분 → 1분, 별도 예산 없음</dd><dt>왜</dt><dd>하루에 여러 번 반복되는 일 하나만 골랐어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 업무 하나, 숫자 하나(분). 가장 단순한 성공 모양이에요.</div>
+<p class="src">출처: <a href="https://www.gangnam.go.kr/board/B_000031/1075162/view.do" target="_blank" rel="noopener">강남구</a></p></article>
+<article class="case ok" id="s-jeonnam" data-k="ok"><h4>전남·광주 바이브 코딩 도구 60종</h4><p class="when">2026.12 보도</p>
+<dl><dt>무엇</dt><dd>직원들이 바이브 코딩으로 업무 도구 60종을 만듦</dd><dt>숫자</dt><dd>그중 28종은 전 부서가 사용. 2030 AX 로드맵으로 이어짐</dd><dt>왜</dt><dd>만든 수보다 "다른 부서도 쓰는 수"를 셌어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 60개(만든 수)보다 28개(퍼진 수)가 행동 지표예요.</div>
+<p class="src">출처: <a href="https://m.etnews.com/20261215000168" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-seongnam" data-k="ok"><h4>성남 공문 자동화 · 군산 서무실록</h4><p class="when">2026.9 보도</p>
+<dl><dt>무엇</dt><dd>공문 작성과 서무 기록을 돕는 AI 도구</dd><dt>숫자</dt><dd>[채울 곳: 절감 시간]</dd><dt>왜</dt><dd>지루하고 자주 하는 일을 골랐어요</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 직원이 끝내고 싶은 일은 "공문을 빨리 끝내기"예요. 딱 그 일에 맞췄어요.</div>
+<p class="src">출처: <a href="https://zdnet.co.kr/view/?no=20260904110842" target="_blank" rel="noopener">지디넷코리아</a></p></article>
+<article class="case ok" id="s-lab" data-k="ok"><h4>행정안전부 AI 정부 실험실</h4><p class="when">2026.7</p>
+<dl><dt>무엇</dt><dd>공무원이 AI 업무 도구를 실험해 보는 공간</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>실험을 제도로 만들었어요</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 작게 실험하고 버리는 비용을 낮췄어요.</div>
+<p class="src">출처: <a href="https://v.daum.net/v/20260702120202627" target="_blank" rel="noopener">다음 뉴스</a></p></article>
+<article class="case ok" id="s-jeonbuk" data-k="ok"><h4>전북AI</h4><p class="when">2026.9 (대통령상)</p>
+<dl><dt>무엇</dt><dd>전북도의 행정 AI 서비스</dd><dt>숫자</dt><dd>기능 99개</dd><dt>왜</dt><dd>[채울 곳: 이용 숫자] 상은 받았지만, 몇 명이 매일 쓰는지 확인이 필요해요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 기능 99개는 만든 숫자예요. 매일 쓰는 기능 수를 함께 봐야 해요.</div>
+<p class="src">출처: <a href="https://zdnet.co.kr/view?no=20260916164540" target="_blank" rel="noopener">지디넷코리아</a></p></article>
+<article class="case ok" id="s-busan" data-k="ok"><h4>부산 AI 부기주무관</h4><p class="when">2026.9 보도</p>
+<dl><dt>무엇</dt><dd>부산시 행정 AI 비서</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>수상·발표 사례로 소개됐어요</dd></dl>
+<div class="lens"><b>평가 먼저</b> <span style="color:var(--sub)">(하멜 후세인 (AI 평가))</span> · 발표 뒤 "틀린 답 몇 개"를 공개하면 신뢰가 더 커져요.</div>
+<p class="src">출처: <a href="https://www.etnews.com/20260911000288" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-suseong" data-k="ok"><h4>대구 수성구 예방 행정 AI 3종</h4><p class="when">2026.9 보도</p>
+<dl><dt>무엇</dt><dd>문제가 생기기 전에 알려 주는 행정 AI</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>"사후 처리"가 아니라 "미리 알기"로 문제를 바꿨어요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · 문제를 다르게 정의하면 같은 데이터로 다른 가치가 나와요.</div>
+<p class="src">출처: <a href="https://www.etnews.com/20260911000288" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-gimhae" data-k="ok"><h4>김해 AI 에이전트 6종</h4><p class="when">2026.9 보도</p>
+<dl><dt>무엇</dt><dd>김해시 업무용 AI 에이전트</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>업무별로 나눠 만들었어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 에이전트 하나가 다 하는 것보다, 일 하나에 하나씩이 단순해요.</div>
+<p class="src">출처: <a href="https://www.etnews.com/20260911000288" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-sejong" data-k="ok"><h4>세종 SIREN</h4><p class="when">2026.9 보도</p>
+<dl><dt>무엇</dt><dd>세종시 안전·재난 관련 AI</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>안전처럼 "놓치면 큰일"인 일에 썼어요</dd></dl>
+<div class="lens"><b>평가 먼저</b> <span style="color:var(--sub)">(하멜 후세인 (AI 평가))</span> · 놓치면 큰일인 일일수록 평가 기준(놓친 건수)이 먼저예요.</div>
+<p class="src">출처: <a href="https://www.etnews.com/20260911000288" target="_blank" rel="noopener">전자신문</a></p></article>
+<div class="grp"><h3 class="hd-ok">지자체 AI 행정 · 안전 <span style="color:var(--sub);font-weight:600">(5)</span></h3><p>업무 시간을 숫자로 줄였어요</p></div>
+<article class="case ok" id="s-onset" data-k="ok"><h4>대전시 온셋 (자동 복구)</h4><p class="when">2026.11 보도</p>
+<dl><dt>무엇</dt><dd>대전시가 직접 만든 시스템 장애 자동 복구 도구</dd><dt>숫자</dt><dd>[채울 곳: 복구 시간]</dd><dt>왜</dt><dd>외주 없이 직접 만들어 현장 사정을 알았어요</dd></dl>
+<div class="lens"><b>현장 배치 엔지니어 (FDE)</b> <span style="color:var(--sub)">(팔란티어에서 시작, 지금은 AI 회사들 (The Pragmatic Engineer))</span> · 시스템을 매일 지키는 사람이 만들었어요.</div>
+<p class="src">출처: <a href="https://m.seoul.co.kr/news/society/2026/11/02/20261102500162" target="_blank" rel="noopener">서울신문</a></p></article>
+<article class="case ok" id="s-dcc" data-k="ok"><h4>대전도시공사 AI 안전비서</h4><p class="when">2026 (적극행정 최우수)</p>
+<dl><dt>무엇</dt><dd>현장 안전 점검을 돕는 AI 비서</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>같은 대전, 현장 안전이라는 분명한 일</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 현장 직원이 끝내야 하는 일 "안전 점검"에 바로 붙었어요.</div>
+<p class="src">출처: <a href="https://www.wikitree.co.kr/articles/1166070" target="_blank" rel="noopener">위키트리</a></p></article>
+<article class="case ok" id="s-seocho" data-k="ok"><h4>서초구 AI전트</h4><p class="when">2025.12 보도</p>
+<dl><dt>무엇</dt><dd>서초구 업무용 AI 에이전트</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>구청 업무에 맞춘 에이전트</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 범용 챗봇이 아니라 구청 일에 맞춘 점이 차이예요.</div>
+<p class="src">출처: <a href="https://www.heraldk.com/article/2025121413153655375" target="_blank" rel="noopener">헤럴드경제</a></p></article>
+<article class="case ok" id="s-gwangju" data-k="ok"><h4>광주시 AI 행정 어시스턴트</h4><p class="when">2025 AI 챌린지 성과 공유</p>
+<dl><dt>무엇</dt><dd>광주시 직원용 행정 AI</dd><dt>숫자</dt><dd>한 달 약 1,500시간 절감 (시 발표). 업무 적용률 47.7%</dd><dt>왜</dt><dd>적용률을 따로 셌어요. 왼쪽 서울시 18.3%와 짝이에요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · "절감 시간"과 "적용률" 두 숫자를 함께 봤어요.</div>
+<p class="src">출처: <a href="https://smartcity.go.kr/?p=49636" target="_blank" rel="noopener">스마트시티 코리아</a> · <a href="https://smartcity.go.kr/?p=48229" target="_blank" rel="noopener">스마트시티 코리아</a></p></article>
+<article class="case ok" id="s-119" data-k="ok"><h4>경기소방 AI 119 신고 접수</h4><p class="when">2025 AI 챌린지 과제 완료</p>
+<dl><dt>무엇</dt><dd>119 신고 접수를 돕는 AI</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>몇 초가 중요한 일에 썼어요</dd></dl>
+<div class="lens"><b>평가 먼저</b> <span style="color:var(--sub)">(하멜 후세인 (AI 평가))</span> · 잘못 알아들은 신고 수를 세는 것이 품질 기준이에요.</div>
+<p class="src">출처: <a href="https://smartcity.go.kr/?p=49636" target="_blank" rel="noopener">스마트시티 코리아</a></p></article>
+<div class="grp"><h3 class="hd-ok">돌봄 · 복지 AI <span style="color:var(--sub);font-weight:600">(4)</span></h3><p>외로운 사람에게 닿았어요</p></div>
+<article class="case ok" id="s-carecall" data-k="ok"><h4>서울 AI 안부 전화 (클로바 케어콜)</h4><p class="when">운영 중</p>
+<dl><dt>무엇</dt><dd>AI가 홀로 사는 어르신께 전화해 안부를 묻고, 필요하면 사람에게 연결</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>AI가 다 하지 않고 사람에게 넘기는 길을 만들었어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · AI는 듣고, 판단은 사람이 해요. 역할 나누기가 단순해요.</div>
+<p class="src">출처: <a href="https://news.seoul.go.kr/welfare/archives/574354" target="_blank" rel="noopener">서울시</a></p></article>
+<article class="case ok" id="s-gangnamcare" data-k="ok"><h4>강남구 AI 안부 확인</h4><p class="when">운영 중</p>
+<dl><dt>무엇</dt><dd>강남구 홀몸 어르신 AI 안부 확인</dd><dt>숫자</dt><dd>850가구</dd><dt>왜</dt><dd>대상 가구를 정확히 정했어요</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · "안부 확인"이라는 하나의 일에만 맞췄어요.</div>
+<p class="src">출처: <a href="https://www.gangnam.go.kr/board/B_000031/1073380/view.do?mid=ID01" target="_blank" rel="noopener">강남구</a></p></article>
+<article class="case ok" id="s-carestudy" data-k="ok"><h4>서울 AI 안부 서비스 효과 연구</h4><p class="when">서울시 발표</p>
+<dl><dt>무엇</dt><dd>AI 안부 서비스 이용 뒤 변화를 조사</dd><dt>숫자</dt><dd>이용 뒤 우울감이 낮아졌다고 발표</dd><dt>왜</dt><dd>"써 봤다"가 아니라 "달라졌다"를 쟀어요</dd></dl>
+<div class="lens"><b>PMF 40% 테스트</b> <span style="color:var(--sub)">(숀 엘리스 · 라훌 보라 (슈퍼휴먼))</span> · 결과(우울감)를 재면 예산을 지킬 근거가 생겨요.</div>
+<p class="src">출처: <a href="https://mediahub.seoul.go.kr/archives/2016457" target="_blank" rel="noopener">내 손안에 서울</a></p></article>
+<article class="case ok" id="s-bucheon" data-k="ok"><h4>부천 온마음 AI 복지콜</h4><p class="when">2025 AI 챌린지 과제 완료</p>
+<dl><dt>무엇</dt><dd>복지 상담 전화를 돕는 AI</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>상담 인력이 모자란 곳에 붙었어요</dd></dl>
+<div class="lens"><b>현장 배치 엔지니어 (FDE)</b> <span style="color:var(--sub)">(팔란티어에서 시작, 지금은 AI 회사들 (The Pragmatic Engineer))</span> · 상담원 옆에서 만든 도구는 상담원이 써요.</div>
+<p class="src">출처: <a href="https://smartcity.go.kr/?p=49636" target="_blank" rel="noopener">스마트시티 코리아</a></p></article>
+<div class="grp"><h3 class="hd-ok">민관 협력 · 이미 쓰는 앱 위에 얹기 <span style="color:var(--sub);font-weight:600">(5)</span></h3><p>새 앱 대신 사람들이 있는 곳으로 갔어요</p></div>
+<article class="case ok" id="s-seouldelivery" data-k="ok"><h4>서울배달 + 땡겨요 (2025)</h4><p class="when">2025</p>
+<dl><dt>무엇</dt><dd>서울시가 공공 앱을 따로 만들지 않고 민간 배달앱(땡겨요)과 손잡음</dd><dt>숫자</dt><dd>매출 1,544억 원(3.6배), 점유율 약 2.3% → 약 7.5%, 수수료 2%, 가게 수수료 약 90억 원 절감 (서울시·보도)</dd><dt>왜</dt><dd>손님이 이미 쓰는 앱 구조를 빌렸어요. 단, 2026년엔 쿠폰이 줄자 이용자가 빠졌어요 (왼쪽 짝)</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 앱을 새로 만드는 대신 있는 앱에 얹었어요. 가장 단순한 길이었어요.</div>
+<p class="src">출처: <a href="https://www.etoday.co.kr/news/view/2536355" target="_blank" rel="noopener">이투데이</a> · <a href="https://mediahub.seoul.go.kr/archives/2016092" target="_blank" rel="noopener">내 손안에 서울</a> · <a href="https://view.asiae.co.kr/article/2026012609050147311" target="_blank" rel="noopener">아시아경제</a></p></article>
+<article class="case ok" id="s-ontong2" data-k="ok"><h4>온통대전 2.0</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>앱 연결, QR 간편결제 시범, 결제 데이터 상권 분석, 걷기 적립 기준 완화, 시민·소상공인 리빙랩</dd><dt>숫자</dt><dd>가입자 112.4만 → 116.2만. 9월 충전 779억 원(3월보다 약 21%↑), 하루 접속자 66,517 → 102,238명</dd><dt>왜</dt><dd>같은 시기 캐시백·충전 한도도 커져서, 앱 개선 효과인지 혜택 효과인지 나눌 수 없어요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 좋은 숫자일수록 "무엇 때문에 늘었나"를 나눠 봐야 해요. 2조가 꼭 볼 짝이에요.</div>
+<p class="src">출처: <a href="https://www.daejeon.go.kr/drh/drhStoryDaejeonView.do?ntatcSeq=1524952642" target="_blank" rel="noopener">대전시</a> · <a href="https://www.venturesquare.net/1004786" target="_blank" rel="noopener">벤처스퀘어</a></p></article>
+<article class="case ok" id="s-incheone" data-k="ok"><h4>인천e지 (스마트 관광)</h4><p class="when">2025.7 기준</p>
+<dl><dt>무엇</dt><dd>인천 여행 전체(길찾기·예약·할인)를 한 앱으로</dd><dt>숫자</dt><dd>누적 다운로드 28.6만, 회원 9.2만. 전국 9개 스마트관광도시 중 다운로드 1위</dd><dt>왜</dt><dd>한 장면(AR)이 아니라 여행 전체 과정을 맡았어요. 왼쪽 개항장 AR과 짝이에요</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 관광객이 끝내고 싶은 일은 "하루 여행을 막힘없이"예요.</div>
+<p class="src">출처: <a href="https://www.heraldk.com/article/2025080323004395560" target="_blank" rel="noopener">헤럴드경제</a></p></article>
+<article class="case ok" id="s-call120" data-k="ok"><h4>서울 120 동행콜택시 (전화 호출)</h4><p class="when">2025.7 시작</p>
+<dl><dt>무엇</dt><dd>앱이 어려운 어르신이 전화로 택시를 부름</dd><dt>숫자</dt><dd>약 1년 누적 약 4.4만 건</dd><dt>왜</dt><dd>"앱을 더 잘 만들기" 대신 "앱이 필요 없게" 했어요</dd></dl>
+<div class="lens"><b>맘 테스트</b> <span style="color:var(--sub)">(롭 피츠패트릭)</span> · 어르신이 실제로 어떻게 택시를 부르는지(전화) 보고 그 길을 그대로 썼어요.</div>
+<p class="src">출처: <a href="https://news.seoul.go.kr/traffic/archives/517963" target="_blank" rel="noopener">서울시</a></p></article>
+<article class="case ok" id="s-daeguro23" data-k="ok"><h4>대구로 (출시 1년)</h4><p class="when">2023.12 보도</p>
+<dl><dt>무엇</dt><dd>택시·배달을 합친 대구 공공 플랫폼의 첫해</dd><dt>숫자</dt><dd>누적 거래 590억 원, 가입 51만여 명</dd><dt>왜</dt><dd>첫해 숫자는 좋았어요. 왼쪽 "침체"와 짝으로 봐요</dd></dl>
+<div class="lens"><b>PMF 40% 테스트</b> <span style="color:var(--sub)">(숀 엘리스 · 라훌 보라 (슈퍼휴먼))</span> · 할인이 끝난 뒤에도 남는 사람을 따로 셌다면 위험을 먼저 봤을 거예요.</div>
+<p class="src">출처: <a href="https://kbmaeil.com/article/202312260380342" target="_blank" rel="noopener">경북매일</a></p></article>
+<div class="grp"><h3 class="hd-ok">해커톤 · 1인 창업 (바이브 코딩) <span style="color:var(--sub);font-weight:600">(9)</span></h3><p>비개발자도 며칠 만에 만들었어요</p></div>
+<article class="case ok" id="s-10kstores" data-k="ok"><h4>구글 딥마인드 해커톤 1위 "만 개의 가게"</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>비개발자 사업 매니저가 만든, 가게를 계약하기 전에 1만 번 장사를 시뮬레이션해 보는 도구</dd><dt>숫자</dt><dd>1위</dd><dt>왜</dt><dd>자기가 잘 아는 문제(창업 실패)에서 출발했어요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · "어디에 차릴까"라는 결정 하나를 돕는다고 문제를 좁혔어요.</div>
+<p class="src">출처: <a href="https://blog.google/intl/ko-kr/company-news/inside-google/gdm-hackathon-2026-ten-thousand-stores/" target="_blank" rel="noopener">구글 블로그</a></p></article>
+<article class="case ok" id="s-eodi" data-k="ok"><h4>구글 딥마인드 해커톤 "어디예요?"</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>같은 해커톤의 위치 찾기 도구</dd><dt>숫자</dt><dd>수상작</dd><dt>왜</dt><dd>[채울 곳: 무엇을 해결했는지 한 줄]</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 누가 어떤 순간에 쓰는지가 분명한가요?</div>
+<p class="src">출처: <a href="https://blog.google/intl/ko-kr/company-news/inside-google/gdm-hackathon-2026-eodiyeyo/" target="_blank" rel="noopener">구글 블로그</a></p></article>
+<article class="case ok" id="s-saju" data-k="ok"><h4>사주아이 (바이브 코딩 1인 창업)</h4><p class="when">인터뷰</p>
+<dl><dt>무엇</dt><dd>바이브 코딩으로 혼자 만든 사주 서비스</dd><dt>숫자</dt><dd>회원 150만 명 (인터뷰)</dd><dt>왜</dt><dd>재미와 반복 방문 이유가 분명한 주제를 골랐어요</dd></dl>
+<div class="lens"><b>PMF 40% 테스트</b> <span style="color:var(--sub)">(숀 엘리스 · 라훌 보라 (슈퍼휴먼))</span> · 혼자서도 "다시 오는 이유"가 있으면 커요.</div>
+<p class="src">출처: <a href="https://fastcampus.co.kr/story_interview_sajuvibecoding" target="_blank" rel="noopener">패스트캠퍼스 인터뷰</a></p></article>
+<article class="case ok" id="s-sauna" data-k="ok"><h4>AI로 만든 사우나</h4><p class="when">2026.11 보도</p>
+<dl><dt>무엇</dt><dd>AI로 기획·제작한 사우나 서비스</dd><dt>숫자</dt><dd>6만 명</dd><dt>왜</dt><dd>[채울 곳: 다시 온 사람 수]</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 6만 명 다음엔 "두 번 온 사람"을 세요.</div>
+<p class="src">출처: <a href="https://news.mtn.co.kr/article/2026111214392996468" target="_blank" rel="noopener">머니투데이방송</a></p></article>
+<article class="case ok" id="s-cheongdo" data-k="ok"><h4>청도 바이브 코딩 해커톤</h4><p class="when">2026.11.5~6</p>
+<dl><dt>무엇</dt><dd>농촌 지역 문제를 바이브 코딩으로 푸는 해커톤</dd><dt>숫자</dt><dd>대상 "갈렙", 최우수 "하루설계". 출품작에 "청도 농가 AI 사무장", "감스닥"</dd><dt>왜</dt><dd>지역 사람의 실제 일(농가 사무)을 주제로 삼았어요</dd></dl>
+<div class="lens"><b>현장 배치 엔지니어 (FDE)</b> <span style="color:var(--sub)">(팔란티어에서 시작, 지금은 AI 회사들 (The Pragmatic Engineer))</span> · 농가 사무실에 들어가 만든 도구가 가장 오래 살아요.</div>
+<p class="src">출처: <a href="https://www.imaeil.com/page/view/2026110616470276249" target="_blank" rel="noopener">매일신문</a> · <a href="https://www.imaeil.com/page/view/2026110615153929853" target="_blank" rel="noopener">매일신문</a></p></article>
+<article class="case ok" id="s-jeju" data-k="ok"><h4>제주 AI Re-local 해커톤</h4><p class="when">2026.7</p>
+<dl><dt>무엇</dt><dd>제주 지역 문제 바이브 코딩 해커톤</dd><dt>숫자</dt><dd>혁신상 "고찌봄"(복약 안부), 창의상 "아강"(다문화 산모)</dd><dt>왜</dt><dd>대상을 아주 좁게 정했어요 (복약하는 어르신, 다문화 산모)</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 좁은 대상일수록 해야 할 일이 선명해져요.</div>
+<p class="src">출처: <a href="https://www.fnnews.com/news/202607071629213207" target="_blank" rel="noopener">파이낸셜뉴스</a></p></article>
+<article class="case ok" id="s-cursor" data-k="ok"><h4>커서 해커톤 서울 3회</h4><p class="when">2026.7</p>
+<dl><dt>무엇</dt><dd>공공 데이터를 쓰는 AI 해커톤</dd><dt>숫자</dt><dd>166명, 29개 팀. 특별상 "받을지도"(복지 혜택 추천)</dd><dt>왜</dt><dd>복지 혜택 추천은 2조 주제와 가까워요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · "받을 수 있는 걸 모른다"가 진짜 문제인지 사용자에게 확인했나요?</div>
+<p class="src">출처: <a href="https://www.mt.co.kr/future/2026/07/14/2026071411070261121" target="_blank" rel="noopener">머니투데이</a></p></article>
+<article class="case ok" id="s-honam" data-k="ok"><h4>호남 ICT 생성형 AI 지역 문제 해결</h4><p class="when">2026.8</p>
+<dl><dt>무엇</dt><dd>호남 지역 문제를 생성형 AI로 푸는 사업</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>지역을 주제로 삼았어요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · 지역 이름보다 "누구의 어떤 순간"이 먼저예요.</div>
+<p class="src">출처: <a href="https://news.mtn.co.kr/news-detail/2026082117013416741" target="_blank" rel="noopener">머니투데이방송</a></p></article>
+<article class="case ok" id="s-mois10" data-k="ok"><h4>행안부 AI·공공데이터 창업 경진 (대통령상 등 10팀)</h4><p class="when">2025.12</p>
+<dl><dt>무엇</dt><dd>공공 데이터로 만든 AI 창업 아이디어</dd><dt>숫자</dt><dd>10팀 수상</dd><dt>왜</dt><dd>공공 데이터를 "재료"로 썼어요</dd></dl>
+<div class="lens"><b>가치 위험</b> <span style="color:var(--sub)">(마티 케이건 (SVPG))</span> · 데이터가 있다는 것은 가치가 아니에요. 그 데이터로 누가 무엇을 끝내나요?</div>
+<p class="src">출처: <a href="https://www.ddaily.co.kr/page/view/2025120316101564183" target="_blank" rel="noopener">디지털데일리</a></p></article>
+<div class="grp"><h3 class="hd-ok">시장 · 관광 · 농촌 <span style="color:var(--sub);font-weight:600">(10)</span></h3><p>가게와 동네 사정에 맞췄어요</p></div>
+<article class="case ok" id="s-triplet" data-k="ok"><h4>트리플렛 전통시장 방문객 실측</h4><p class="when">2026.12 보도</p>
+<dl><dt>무엇</dt><dd>망원·해운대·수원 남문 시장의 방문객을 실제로 재는 사업 (한국관광공사)</dd><dt>숫자</dt><dd>[채울 곳: 결과 숫자]</dd><dt>왜</dt><dd>추측 대신 실제로 쟀어요</dd></dl>
+<div class="lens"><b>맘 테스트</b> <span style="color:var(--sub)">(롭 피츠패트릭)</span> · "손님 많아요?"가 아니라 센서로 센 숫자예요.</div>
+<p class="src">출처: <a href="https://www.etnews.com/20261214000348" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-maetan" data-k="ok"><h4>구매탄시장 AI 숏폼</h4><p class="when">2026 보도</p>
+<dl><dt>무엇</dt><dd>시장 상인이 AI로 짧은 홍보 영상을 만듦</dd><dt>숫자</dt><dd>117개 점포 중 24곳 참여</dd><dt>왜</dt><dd>상인이 직접 쓰는 도구를 골랐어요</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 24곳을 손으로 도운 뒤 넓히는 순서예요.</div>
+<p class="src">출처: <a href="https://www.kyeongin.com/article/1770054" target="_blank" rel="noopener">경인일보</a></p></article>
+<article class="case ok" id="s-junggu" data-k="ok"><h4>중구 AI 착용 이미지 (시장 옷가게)</h4><p class="when">2026.5</p>
+<dl><dt>무엇</dt><dd>AI로 옷을 입은 모습 이미지를 만들어 판매에 씀</dd><dt>숫자</dt><dd>참여 70명</dd><dt>왜</dt><dd>가게 매출과 바로 이어지는 일</dd></dl>
+<div class="lens"><b>해야 할 일 (JTBD)</b> <span style="color:var(--sub)">(클레이튼 크리스텐슨 (HBR))</span> · 상인이 끝내고 싶은 일 "사진 찍기 귀찮다"에 맞췄어요.</div>
+<p class="src">출처: <a href="https://www.heraldk.com/article/2026051302522561809" target="_blank" rel="noopener">헤럴드경제</a></p></article>
+<article class="case ok" id="s-gangnammarket" data-k="ok"><h4>강남 전통시장 챗GPT 출장 교육</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>상인을 찾아가 생성형 AI 쓰는 법을 가르침</dd><dt>숫자</dt><dd>[채울 곳: 참여 수]</dd><dt>왜</dt><dd>새 앱 대신 이미 있는 도구를 가르쳤어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 만들지 않고 가르치는 것도 해결책이에요.</div>
+<p class="src">출처: <a href="https://www.gangnam.go.kr/board/B_000031/1074770/view.do?mid=ID01" target="_blank" rel="noopener">강남구</a></p></article>
+<article class="case ok" id="s-porter" data-k="ok"><h4>성남 AI 포터 로봇 (시장 짐 나르기)</h4><p class="when">2026.5 시범</p>
+<dl><dt>무엇</dt><dd>시장에서 짐을 나르는 AI 로봇</dd><dt>숫자</dt><dd>시범 단계</dd><dt>왜</dt><dd>[채울 곳: 시범 결과]</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 시범 뒤 "몇 번 불렀나"가 판정 숫자예요.</div>
+<p class="src">출처: <a href="https://www.asiae.co.kr/en/article/2026050707483372664" target="_blank" rel="noopener">아시아경제</a></p></article>
+<article class="case ok" id="s-creatrip" data-k="ok"><h4>크리에이트립 AI 여행 일정 (외국인)</h4><p class="when">2025.12</p>
+<dl><dt>무엇</dt><dd>외국인 관광객에게 AI로 한국 여행 일정을 짜 줌</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>이미 외국인 손님이 있는 앱에 붙였어요</dd></dl>
+<div class="lens"><b>가장 단순한 것부터</b> <span style="color:var(--sub)">(앤트로픽 (효과적인 에이전트 만들기))</span> · 손님이 있는 곳에 기능을 붙였어요.</div>
+<p class="src">출처: <a href="https://www.mt.co.kr/future/2025/12/16/2025121610213280802" target="_blank" rel="noopener">머니투데이</a></p></article>
+<article class="case ok" id="s-drt" data-k="ok"><h4>농촌 AI 수요응답형 교통 (DRT) 실증</h4><p class="when">2026~2027</p>
+<dl><dt>무엇</dt><dd>버스가 드문 농촌에서 부르면 오는 교통</dd><dt>숫자</dt><dd>실증 진행 중</dd><dt>왜</dt><dd>[채울 곳: 실증 결과]</dd></dl>
+<div class="lens"><b>맘 테스트</b> <span style="color:var(--sub)">(롭 피츠패트릭)</span> · 어르신이 지금 실제로 어떻게 읍내에 가는지부터 봐요.</div>
+<p class="src">출처: <a href="https://www.mafra.go.kr/bbs/home/792/578538/artclView.do" target="_blank" rel="noopener">농림축산식품부</a></p></article>
+<article class="case ok" id="s-nongup" data-k="ok"><h4>농업e지</h4><p class="when">2026.12 보도</p>
+<dl><dt>무엇</dt><dd>농업인 행정·지원을 한곳에 모은 플랫폼</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>[채울 곳]</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 가입자 수 다음에 "신청까지 간 사람"을 세요.</div>
+<p class="src">출처: <a href="https://www.etnews.com/20261216000388" target="_blank" rel="noopener">전자신문</a></p></article>
+<article class="case ok" id="s-translate" data-k="ok"><h4>지자체 AI 통번역 (경주·울주·용산·시흥)</h4><p class="when">2026 도입</p>
+<dl><dt>무엇</dt><dd>외국인 주민·관광객을 위한 AI 통번역 (경주 120개 언어, 용산 13개 언어, 시흥 키오스크)</dd><dt>숫자</dt><dd>대부분 도입 단계, 성과 숫자 없음</dd><dt>왜</dt><dd>필요가 분명한 곳(외국인 주민)에 썼어요</dd></dl>
+<div class="lens"><b>평가 먼저</b> <span style="color:var(--sub)">(하멜 후세인 (AI 평가))</span> · 도입 뒤 "잘못 통역한 건수"를 재야 다음 해 예산을 지켜요.</div>
+<p class="src">출처: <a href="https://www.twig24.com/news/2026/02/06/20260206500309" target="_blank" rel="noopener">트위그24</a> · <a href="https://www.ddaily.co.kr/page/view/2026032710222419453" target="_blank" rel="noopener">디지털데일리</a></p></article>
+<article class="case ok" id="s-gangnamstartup" data-k="ok"><h4>강남구 AI 사회문제 해결 기업 9곳 육성</h4><p class="when">2026</p>
+<dl><dt>무엇</dt><dd>지역 사회 문제를 AI로 푸는 기업을 키움</dd><dt>숫자</dt><dd>9곳</dd><dt>왜</dt><dd>[채울 곳: 1년 뒤 결과]</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 9곳의 첫 고객 10명을 손으로 찾게 돕는 게 핵심이에요.</div>
+<p class="src">출처: <a href="https://www.gangnam.go.kr/board/B_000031/1075273/view.do?mid=ID01" target="_blank" rel="noopener">강남구</a></p></article>
+</section>
+<section id="s5"><h2 class="sh"><span class="num">5</span><span class="hd-wait">아직 판정 전 3개 (반짝 유행)</span></h2>
+<p>크게 반짝했지만, 오래 남을지는 아직 몰라요. 망했다고 쓰지 않았어요.</p>
+<article class="case wait" id="w-sansa" data-k="wait"><h4>산사 (온라인 절)</h4><p class="when">2026.10 말 공개</p>
+<dl><dt>무엇</dt><dd>취업준비생이 AI 바이브 코딩으로 만든 무료 온라인 절. 로그인 없이 링크로 들어감</dd><dt>숫자</dt><dd>사흘 60만 명, 일주일 100만 명 (보도). 트래픽이 몰려 공양미(후원) 기능이 막힘</dd><dt>왜</dt><dd>폭발은 확인됐고, 남는지는 아직 몰라요</dd></dl>
+<div class="lens"><b>허영 지표</b> <span style="color:var(--sub)">(에릭 리스 (린 스타트업))</span> · 방문 수는 이미 증명됐어요. 4주, 12주 뒤 다시 오는 사람 수가 다음 숫자예요.</div>
+<p class="src">출처: <a href="https://www.inews24.com/v/2021537" target="_blank" rel="noopener">아이뉴스24</a> · <a href="https://toss.im/apps-in-toss/blog/sansa" target="_blank" rel="noopener">토스 앱인토스</a> · <a href="https://newneek.co/@gosum_beat/article/49077" target="_blank" rel="noopener">뉴닉</a></p></article>
+<article class="case wait" id="w-yajang" data-k="wait"><h4>야장 지도</h4><p class="when">2026.8 보도 기준 운영 중</p>
+<dl><dt>무엇</dt><dd>야외 술자리(야장)를 모은 지도 서비스</dd><dt>숫자</dt><dd>등록 615곳</dd><dt>왜</dt><dd>계절 유행이에요. 615곳은 누가 계속 채우나요?</dd></dl>
+<div class="lens"><b>확장 안 되는 일부터</b> <span style="color:var(--sub)">(폴 그레이엄 (와이 콤비네이터))</span> · 처음 615곳은 손으로 모았을 거예요. 그 손이 멈추면?</div>
+<p class="src">출처: <a href="https://v.daum.net/v/20260804101528061" target="_blank" rel="noopener">다음 뉴스</a> · <a href="https://www.segye.com/newsView/20260804506965" target="_blank" rel="noopener">세계일보</a></p></article>
+<article class="case wait" id="w-bungeo" data-k="wait"><h4>붕어빵 지도 (당근)</h4><p class="when">2024.11.26 시작, 겨울철만 운영</p>
+<dl><dt>무엇</dt><dd>겨울 간식 가게 지도</dd><dt>숫자</dt><dd>[채울 곳: 이용 숫자]</dd><dt>왜</dt><dd>처음부터 "철"을 정해 둔 서비스예요. 끝났다고 실패는 아니에요</dd></dl>
+<div class="lens"><b>문제 정의 · 이슈 트리</b> <span style="color:var(--sub)">(맥킨지 7단계 문제 해결 (찰스 콘))</span> · 우리 서비스의 "철"과 끝난 뒤 남는 것을 PRD에 적었나요?</div>
+<p class="src">출처: <a href="https://www.kyeonggi.com/article/20241201580229" target="_blank" rel="noopener">경기일보</a> · <a href="https://lady.khan.co.kr/issue/article/202411261045001" target="_blank" rel="noopener">레이디경향</a></p></article>
+</section>
+
+<section id="s6"><h2 class="sh"><span class="num">6</span>전문가 렌즈 10개</h2>
+<p>서비스 기획, 스타트업, PMF(Product-Market Fit, 제품-시장 적합성), PM(Product Manager, 제품 관리자), FDE(Forward Deployed Engineer, 현장 배치 엔지니어), 컨설팅에서 자주 쓰는 원칙이에요. 위 사례마다 하나씩 대어 봤어요.</p>
+<div class="lenscard"><span class="n">가치 위험</span> <span class="w">마티 케이건 (SVPG)</span><p style="margin:6px 0"><mark class="he">고객이 쓰기로 고를 만큼 가치가 있나? 만들 수 있나보다 먼저 물어요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 8개 · <a href="https://www.svpg.com/four-big-risks/" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">허영 지표</span> <span class="w">에릭 리스 (린 스타트업)</span><p style="margin:6px 0"><mark class="he">다운로드·가입·방문처럼 늘기만 하는 숫자는 결정을 바꾸지 못해요. 다시 쓰는 행동을 봐요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 16개 · <a href="https://theleanstartup.com/principles" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">맘 테스트</span> <span class="w">롭 피츠패트릭</span><p style="margin:6px 0"><mark class="he">"좋아요?"가 아니라 "지난번에 실제로 어떻게 했어요?"를 물어요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 4개 · <a href="https://www.momtestbook.com/" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">해야 할 일 (JTBD)</span> <span class="w">클레이튼 크리스텐슨 (HBR)</span><p style="margin:6px 0"><mark class="he">사람은 제품을 사는 게 아니라, 해야 할 일을 하려고 제품을 "고용"해요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 10개 · <a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">PMF 40% 테스트</span> <span class="w">숀 엘리스 · 라훌 보라 (슈퍼휴먼)</span><p style="margin:6px 0"><mark class="he">"이 서비스가 없어지면 매우 아쉽다"가 40%를 넘는지 재요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 6개 · <a href="https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">확장 안 되는 일부터</span> <span class="w">폴 그레이엄 (와이 콤비네이터)</span><p style="margin:6px 0"><mark class="he">처음엔 손으로 한 명씩 데려오고 붙잡아요. 자동화는 그다음이에요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 7개 · <a href="https://paulgraham.com/ds.html" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">현장 배치 엔지니어 (FDE)</span> <span class="w">팔란티어에서 시작, 지금은 AI 회사들 (The Pragmatic Engineer)</span><p style="margin:6px 0"><mark class="he">만드는 사람이 고객 현장에 들어가 그 업무 안에서 만들고, 배운 것을 제품으로 가져가요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 5개 · <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">가장 단순한 것부터</span> <span class="w">앤트로픽 (효과적인 에이전트 만들기)</span><p style="margin:6px 0"><mark class="he">에이전트는 단순한 방법으로 안 될 때만 써요. 복잡함은 비용이에요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 10개 · <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">평가 먼저</span> <span class="w">하멜 후세인 (AI 평가)</span><p style="margin:6px 0"><mark class="he">AI 답을 사람이 직접 읽고 틀린 유형을 세는 것이 개선의 시작이에요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 5개 · <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">원문</a></p></div><div class="lenscard"><span class="n">문제 정의 · 이슈 트리</span> <span class="w">맥킨지 7단계 문제 해결 (찰스 콘)</span><p style="margin:6px 0"><mark class="he">문제를 한 문장으로 정하고 가지로 쪼갠 뒤, 중요한 가지만 분석해요.</mark></p><p class="w" style="margin:0">이 페이지에서 이 렌즈로 본 사례 7개 · <a href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-to-master-the-seven-step-problem-solving-process" target="_blank" rel="noopener">원문</a></p></div>
+</section>
+
+<section id="s7"><h2 class="sh"><span class="num">7</span>우리 조 PRD에 옮기기 (15분)</h2>
+<div class="card"><p><b>워크플로우:</b> 입력(이 페이지) → 처리(닮은 사례 고르기, 갈린 지점 적기) → 출력(PRD 비교표 두 줄) → 검증(짝에게 "이 두 줄이 우리 서비스에 정말 해당하나요?" 묻기)</p>
+<ol><li>찾기 칸에 우리 주제 낱말(배달, 캐시백, 관광, 복지, 시장…)을 넣어 <b>닮은 망한 사례 1개</b>를 골라요.</li>
+<li>같은 방법으로 <b>닮은 잘된 시도 1개</b>를 골라요.</li>
+<li>둘이 갈린 지점을 한 줄로 적고, 우리 서비스는 어느 쪽인지 한 줄로 적어요.</li>
+<li>혜택(쿠폰·할인)을 빼도 쓰는지, 이미 쓰는 앱 위에 얹을 수 있는지, 다운로드가 아니라 어떤 행동을 셀지 PRD의 "성과 지표" 칸에 적어요.</li>
+<li><a href="prd-retro-1221.html#s8">PRD 개정 기록 템플릿</a>의 "왜 굳이 우리" 칸에 붙여 넣어요.</li></ol>
+<p class="v vi"><span class="vl">강사 박기정</span><mark class="hi">돈이 안 되는 문제, 담당자만 좋아하는 문제, 예쁜 껍데기만 남는 서비스는 지난 10년 동안 수없이 만들어지고 사라졌어요. 여러분은 그 목록을 미리 읽은 사람이에요. 같은 길을 가지 않을 수 있어요.</mark></p></div>
+<p style="color:var(--sub);font-size:.9em">조사: 2026-12-21, 웹 검색으로 기사와 기관 발표를 확인. 2024~2026년을 중심으로, 맥락이 필요한 일부는 2023년을 넣었어요. 해외 사례는 넣지 않았어요.</p>
+</section>
+</div>
+<script>
+const bar=document.getElementById('bar');addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+let f='all';const q=document.getElementById('q');
+function apply(){const t=q.value.trim();document.querySelectorAll('#s3 .case,#s4 .case').forEach(c=>{const k=c.dataset.k;const okK=f==='all'||f===k;const okT=!t||c.textContent.includes(t);c.classList.toggle('hide',!(okK&&okT))})}
+q.addEventListener('input',apply);
+document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tools button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply()}));
+</script></body></html>
