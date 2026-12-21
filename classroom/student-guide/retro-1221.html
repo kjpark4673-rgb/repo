@@ -103,6 +103,23 @@ a.link::after{content:" ↗";color:var(--blue)}
 .theme{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:25;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:17px;padding:14px 22px;border-radius:999px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:14px;font-weight:700;font-size:19px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90%;text-align:center}
 .toast.show{opacity:1}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:4px;align-items:center;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.22);max-width:calc(100% - 16px)}
+.fab button{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:999px;padding:10px 14px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;min-height:44px}
+.fab button:hover{background:rgba(127,127,127,.25)}
+.fab button.main{background:var(--blue);color:#fff}
+.fab button:disabled{opacity:.4;cursor:default;background:transparent}
+.fab .stat{display:flex;flex-direction:column;line-height:1.2;font-size:12px;padding:0 8px 0 10px;white-space:nowrap;opacity:.9}
+.fab .stat b{font-size:13px}
+.fab .stat .warn{color:var(--warn)}
+@media(max-width:600px){.fab{gap:2px}.fab button{font-size:14px;padding:10px 9px}.fab .stat{padding:0 2px 0 8px}.fab .stat b{font-size:12px}#fab-cnt{font-size:11px}.fab .w{display:none}}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+details.stepbox{padding:0 28px}
+details.stepbox>summary{font-size:22px}
+details.stepbox>summary .cnt{margin-left:auto;font-size:15px;font-weight:800;color:var(--sub);background:var(--bg);border-radius:999px;padding:4px 12px;white-space:nowrap}
+details.stepbox>summary .cnt.full{color:var(--ok);background:var(--ok-soft)}
+details.stepbox>.card{background:transparent;padding:0 0 24px;margin:0}
+@media print{.fab{display:none}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .field textarea{font:inherit;font-size:20px;color:var(--ink);background:var(--code);border:2px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;min-height:110px;resize:vertical;line-height:1.6}
 .field textarea:focus{outline:none;border-color:var(--blue)}
@@ -515,7 +532,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <li><b>6조 오늘 오정 (예상):</b> 상인이 지금 쓰는 무료 장부 앱에서 옮겨 올 만큼 아픈가요? · 가상 상인 1,000명 시뮬레이션은 검증인가요? · 하루에 몇 분, 얼마를 아껴 주나요?</li>
 </ul></details>
 
-<h3 class="gap">① 질문 은행: 30초 답 3개 (22일)</h3>
+<details class="stepbox" open><summary><span>① 질문 은행: 30초 답 3개 (22일)</span><span class="cnt"></span></summary>
 <div class="card"><p>프로 팀은 발표 전에 <b>예상 질문 리허설</b>을 해요. 팀원이 심사위원 역할을 맡아 아픈 질문만 던지고, 답이 막힌 곳을 고쳐요. 30초 답은 네 칸으로 만들어요.</p>
 <p class="sub"><b>주장</b> 한 줄 → <b>근거</b>(숫자나 화면 위치) → <b>한계</b>를 먼저 말하기 → <b>다음 확인</b>(언제 무엇으로)</p>
 <div class="rvs"><div class="rv"><p class="rv-d">우리 반 답을 고쳐 본 예 (질문 2)</p><p><b>그때:</b> "저희는 검증된 정보만 주니까 차별화가 있다고 생각해요."</p><p><b>다시:</b> "가게 정보와 숫자는 직접 확인한 431곳 데이터에서만 나와요(주장·근거). AI는 말을 알아듣고 문장을 쓰는 일만 해요. 다만 말을 잘못 알아들을 수는 있어서(한계), 가상 손님 68명과 나눈 대화에서 오류를 찾아 고쳤어요. 다음 주에는 같은 질문 5개를 챗GPT와 우리 서비스에 넣어 비교한 표를 보여 드릴게요(다음 확인)."</p><p class="rv-l">숫자 431과 68은 그 조의 장표에 있는 숫자예요. 근거가 없는 숫자는 쓰지 않아요.</p></div></div>
@@ -532,8 +549,8 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="q-3b">30초 다시 답</label><textarea id="q-3b" data-s></textarea></div>
 <div class="field"><label for="q-3e">근거가 있는 곳 / 없음</label><textarea id="q-3e" data-s></textarea></div>
 <p class="sub">근거가 "없음"인 답은 부끄러운 게 아니에요. 그게 이번 주 <a href="#verify">확인 과제</a>예요.</p></div>
-
-<h3 class="gap">② AI · 코드 · 사람 역할표 (22일)</h3>
+</details>
+<details class="stepbox"><summary><span>② AI · 코드 · 사람 역할표 (22일)</span><span class="cnt"></span></summary>
 <div class="card"><p>"왜 AI인가"에 가장 잘 답하는 방법은 <b>AI가 하지 않는 일을 먼저 말하는 것</b>이에요. 우리 반에서도 좋은 문장이 나왔어요.</p>
 <ul><li>"AI가 조합하고, 코드가 확인하고, 영양사가 확정해요."</li><li>"고르는 일은 규칙, 말은 AI."</li><li>"숫자는 데이터베이스가 계산하고, AI는 설명하고, 사람이 승인해요."</li></ul>
 <p class="sub"><b>프로의 원칙:</b> 가장 단순한 방법을 먼저 찾고, 꼭 필요할 때만 복잡하게 만들어요. AI 에이전트를 만든 회사도 "에이전트를 안 만드는 것이 답일 수도 있다"고 적었어요(아래 근거 1). AI는 규칙으로 적기 어려운 칸, 예를 들어 사람의 말을 조건으로 바꾸기, 애매한 판단, 문장 쓰기에 둬요. 계산과 검사는 코드가 더 싸고, 빠르고, 정확해요.</p>
@@ -542,8 +559,8 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="q-r3">AI가 틀리면 누가, 어떻게 잡나요?</label><textarea id="q-r3" data-s placeholder="예: 데이터에 없는 가게 이름이 나오면 코드가 지워요 / 영양사가 확정 전에 봐요"></textarea></div>
 <div class="field"><label for="q-r4">모델과 비용 한 줄: 어떤 크기의 모델을 왜 골랐고, 한 번에 시간과 돈이 얼마나 드나요? (모르면 "재 볼 것")</label><textarea id="q-r4" data-s placeholder="예: 가게는 데이터에서 찾고 AI는 말만 다뤄서 작은 모델로 충분해요. 한 번 답에 약 [채울 곳]초, [채울 곳]원"></textarea></div>
 <div class="field"><label for="q-r5">사용자의 전문성은 어디에 남나요? AI가 그렇게 판단한 이유를 화면에서 보여 주나요?</label><textarea id="q-r5" data-s placeholder="예: 맛의 어울림과 최종 확정은 영양사가 해요. 특식 옆에 '이 사업장은 20대가 많아서'처럼 이유를 띄워요"></textarea></div></div>
-
-<h3 class="gap">③ 품질 증거표: 시험 문제지로 보여 주기 (23일)</h3>
+</details>
+<details class="stepbox"><summary><span>③ 품질 증거표: 시험 문제지로 보여 주기 (23일)</span><span class="cnt"></span></summary>
 <div class="card"><p>AI 서비스의 품질은 "해 봤더니 잘 되더라"가 아니라 <b>시험 문제지와 점수</b>로 보여 줘요. AI 제품을 만드는 사람들은 이걸 평가 세트(eval, evaluation set)라고 불러요. 통과율이 꼭 100%일 필요는 없어요. 몇 %면 내보낼지는 팀이 정하는 제품 결정이에요(아래 근거 2).</p>
 <p class="sub"><b>우리 반의 좋은 예:</b> 가상 손님 68명과 대화해 오류 135건을 고친 조가 있었고, 처음 보는 조건 문장 14개 중 14개를 바르게 읽었다고 적은 조도 있었어요. <b>주의:</b> 가상 손님 시험은 <b>고장을 찾는</b> 증거예요. <b>사람들이 원한다</b>는 증거는 아니에요. 그건 <a href="#verify">1~2주 검증</a>에서 실제 사람으로 봐요.</p>
 <div class="field"><label for="q-e1">시험 문제지: 몇 개이고, 어디서 왔나요? (실제 사용자의 말 / 우리가 만든 말)</label><textarea id="q-e1" data-s placeholder="예: 30개. 실제 손님 말 10개 + 우리가 만든 이상한 말 20개"></textarea></div>
@@ -551,8 +568,8 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="q-e3">결과: N개 중 M개 통과</label><textarea id="q-e3" data-s placeholder="예: 30개 중 24개"></textarea></div>
 <div class="field"><label for="q-e4">자주 틀린 유형 3가지와 고친 것</label><textarea id="q-e4" data-s placeholder="예: 동네 이름을 못 알아들음 6건 → 동 이름 목록 추가"></textarea></div>
 <div class="field"><label for="q-e5">고친 뒤 같은 문제지로 다시 돌렸나요? 점수는요?</label><textarea id="q-e5" data-s placeholder="예: 12/23 다시 돌려 30개 중 28개 / 아직 안 함"></textarea></div></div>
-
-<h3 class="gap">④ 이야기 맞추기와 결정 기록 (23일)</h3>
+</details>
+<details class="stepbox"><summary><span>④ 이야기 맞추기와 결정 기록 (23일)</span><span class="cnt"></span></summary>
 <div class="card"><p>심사위원이 헷갈린 큰 이유 하나는 <b>장표, 시연, 답변이 서로 다른 이야기를 할 때</b>예요. 우리 반에서도 나왔어요.</p>
 <ul><li>한 조는 발표에서 "관광공사 같은 공공기관에게는 진통제"라고 하고, 한계로는 "이걸 보고 실제로 방문하지는 않을 것 같다"고 말했어요. 심사위원은 이걸 한계가 아니라 <b>먼저 풀어야 할 문제</b>라고 짚었어요.</li>
 <li>한 조는 12/17 장표 파일에 "작은 언어 모델과 수식 계산, 큰 AI 사용 0"이라고 쓰고, 발표 날 설명에서는 "큰 AI가 주간 식단을 짠다"고 말했어요. 구조가 바뀌었다면 바꾼 이유를 한 줄로 말해야 해요.</li></ul>
@@ -563,8 +580,8 @@ a.link::after{content:" ↗";color:var(--blue)}
 <div class="field"><label for="q-s4">셋이 다르면, 하나로 맞춘 문장</label><textarea id="q-s4" data-s placeholder="예: 위탁급식 영양사가 매주 목요일 식단 초안을 30분 안에 끝내게 돕는다. AI는 조건을 읽고, 코드는 기준을 검사하고, 영양사는 확정한다"></textarea></div>
 <div class="field"><label for="q-d1">결정 1: 날짜 · 정한 것 · 버린 대안 · 이유 · 다시 볼 조건</label><textarea id="q-d1" data-s placeholder="예: 12/16 · 추천은 규칙으로, 말만 AI로 · 버린 대안: 전부 AI에게 맡기기 · 이유: 같은 질문에 답이 바뀜 · 다시 볼 조건: 규칙이 못 알아듣는 말이 10개 중 3개를 넘으면"></textarea></div>
 <div class="field"><label for="q-d2">결정 2</label><textarea id="q-d2" data-s></textarea></div></div>
-
-<h3 class="gap">⑤ 피드백 나누기와 사전 부검 (24일)</h3>
+</details>
+<details class="stepbox"><summary><span>⑤ 피드백 나누기와 사전 부검 (24일)</span><span class="cnt"></span></summary>
 <div class="card"><p>피드백은 크기로 나눠요. <b>작은 것</b>(하루)은 바로 고치고, <b>중간</b>(2~3일)은 이번 주에, <b>큰 것</b>(방향을 바꾸는 것)은 고치기 전에 증거부터 모아요.</p>
 <p class="sub"><b>우리 반의 좋은 예:</b> 한 조는 발표 다음 월요일 오전에 작은 피드백(글씨 크기, 로그인하면 좋아지는 점 안내, 왜 더 묻는지 알려 주기)을 고쳐 저장소에 올렸어요. 피드백을 성장으로 바꾸는 가장 빠른 길이에요.</p>
 <div class="field"><label for="q-t1">작은 피드백: 오늘 고칠 것</label><textarea id="q-t1" data-s placeholder="예: 가장 작은 글씨를 13px 이상으로, AI가 도는 동안 진행 표시"></textarea></div>
@@ -573,6 +590,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <p><b>사전 부검(pre-mortem):</b> "1월 4일 서울 발표가 끝났고, '아쉬웠다'는 말을 들었다"고 상상해요. 왜 그랬을지 각자 적고 모아요. 일이 끝난 뒤가 아니라 <b>끝나기 전에</b> 실패 이유를 찾는 방법이에요(아래 근거 4).</p>
 <div class="field"><label for="q-m1">아쉬웠던 이유 3가지 (상상)</label><textarea id="q-m1" data-s placeholder="예: 1. '왜 AI'에 또 막혔다 2. 시연 중 화면이 멈췄다 3. 실제 사용자 숫자가 없었다"></textarea></div>
 <div class="field"><label for="q-m2">막는 행동 3가지 (누가, 언제)</label><textarea id="q-m2" data-s placeholder="예: 1. 30초 답을 12/30까지 두 번 리허설 2. 시연 영상을 미리 녹화 3. 1~2주 검증 결과를 장표 한 장으로"></textarea></div></div>
+</details>
 
 <p class="hint" id="q-hint"></p>
 <p class="hint ok" id="q-win"></p>
@@ -717,6 +735,7 @@ a.link::after{content:" ↗";color:var(--blue)}
 <details><summary>적은 글이 사라졌어요</summary><div class="body">글은 <b>지금 쓰는 기기의 이 브라우저</b>에만 저장돼요. 다른 기기나 다른 브라우저에서는 안 보여요. 처음 쓴 기기로 다시 열어 보세요.</div></details>
 </section>
 </div>
+<div class="fab" id="fab" role="toolbar" aria-label="빠른 도구"><span class="stat" id="fab-stat"><b id="fab-saved">✓ 자동 저장</b><span id="fab-cnt"></span></span><button class="main" id="fab-copy" type="button">이 구역 복사</button><button id="fab-md" type="button" title="내 기록 전체를 마크다운 파일로 받기">.md 받기</button><button id="fab-pdf" type="button" title="내 기록 전체를 PDF로 저장">PDF</button><button id="fab-top" type="button" aria-label="맨 위로">↑<span class="w"> 위로</span></button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -986,6 +1005,30 @@ $('x-pdf').addEventListener('click',()=>{const r=xCount(),h=xHtml(r.md,xName(r.t
   fr.onload=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){show('인쇄 창이 안 열렸어요. HTML 파일을 받아 열고 인쇄해요')}};fr.srcdoc=h;document.body.appendChild(fr);show('인쇄 창에서 "PDF로 저장"을 골라요')});
 $('x-prev-d').addEventListener('toggle',xCount);
 document.addEventListener('input',xCount);document.addEventListener('change',xCount);$('clearYes').addEventListener('click',()=>setTimeout(xCount,0));
+/* 떠 있는 도구 막대와 자동 저장 표시 */
+(function(){const secs=[...document.querySelectorAll('main section[id], body section[id]')];
+ const portfolio=['kpt','star','pair','copy','oneone'];
+ const copyOf=sec=>{if(!sec)return null;if(portfolio.includes(sec.id))return $('copyBtn');return sec.querySelector('button[id$="-copy"]')};
+ let cur=null;
+ function pick(){const y=innerHeight*0.4;let c=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<y)c=s});return c}
+ function cnt(sec){const t=sec?[...sec.querySelectorAll('textarea[data-s]')]:[];return [t.filter(x=>x.value.trim()).length,t.length]}
+ function upd(){cur=pick();const b=copyOf(cur),fc=$('fab-copy');fc.disabled=!b;fc.textContent=b?'이 구역 복사':'복사할 글 없음';
+  const [n,m]=cnt(cur);$('fab-cnt').textContent=m?'이 구역 '+n+'/'+m+'칸':'';}
+ let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{upd();tick=0})}},{passive:true});
+ $('fab-copy').addEventListener('click',()=>{const b=copyOf(cur);if(b)b.click()});
+ $('fab-md').addEventListener('click',()=>$('x-md').click());
+ $('fab-pdf').addEventListener('click',()=>$('x-pdf').click());
+ $('fab-top').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+ let last=0;const sv=$('fab-saved');
+ function saved(){if(!store){sv.textContent='⚠ 저장 안 됨';sv.className='warn';sv.title='이 브라우저는 저장을 막았어요. 파일로 받아 두세요';return}
+  if(!last){sv.textContent='✓ 자동 저장';return}const s=(Date.now()-last)/1000;sv.textContent='✓ 저장됨 · '+(s<60?'방금':Math.floor(s/60)+'분 전')}
+ document.addEventListener('input',e=>{if(e.target.matches('textarea,input,select')){last=Date.now();saved();upd();steps()}});
+ document.addEventListener('change',()=>{last=Date.now();saved();upd()});
+ setInterval(saved,20000);
+ function steps(){document.querySelectorAll('details.stepbox').forEach(d=>{const t=[...d.querySelectorAll('textarea[data-s]')],n=t.filter(x=>x.value.trim()).length,c=d.querySelector('.cnt');c.textContent='채운 칸 '+n+'/'+t.length;c.classList.toggle('full',n===t.length&&n>0)})}
+ $('clearYes').addEventListener('click',()=>setTimeout(()=>{steps();upd()},0));
+ steps();upd();saved();window.__fabUpd=upd;})();
+
 hints();out();bar();xCount();
 }
 </script>
